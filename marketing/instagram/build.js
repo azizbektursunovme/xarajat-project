@@ -199,7 +199,9 @@ html,body{height:auto;background:#fff;color:#000;font-family:Inter,sans-serif}
 const FONTS = `<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">`;
 const html = body => `<!doctype html><html><head><meta charset="utf-8">${FONTS}<style>${CSS}</style></head><body><div class="page">${body}</div></body></html>`;
 
-(async () => {
+module.exports = { LOGO, EDGE, CSS, FONTS, BOT };
+
+if (require.main === module) (async () => {
   fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch({ executablePath: '/usr/bin/google-chrome', args: ['--no-sandbox'] });
   const page = await b.newPage({ viewport: { width: 1080, height: 1350 } });

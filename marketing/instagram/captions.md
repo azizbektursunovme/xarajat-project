@@ -6,7 +6,7 @@ Rasmlar: `posts/` (1080×1350). Profil koʻrinishi: `profil-korinishi.png`. Qayt
 
 | Maydon | Qiymat |
 |---|---|
-| Username | `xarajat.daftar` (band boʻlsa: `xarajat.app`, `xarajat_daftar`) |
+| Username | `xarajat.app` (instagram.com/xarajat.app) |
 | Ism (Name) | Xarajat — pul daftari |
 | Kategoriya | App page |
 | Havola | https://t.me/xarajatttbot |
@@ -118,3 +118,11 @@ Boshlash uchun: profildagi havola yoki Telegramda @xarajatttbot 👆
 
 #xarajat #byudjet #moliya #pul #telegram
 ```
+
+## Holat (2026-11-17)
+
+- Profil: @xarajat.app, bio qoʻyildi, avatar bor. **Havola hali yoʻq**: Instagram uni faqat telefondan qoʻshishga ruxsat beradi (Edit profile → Links → https://t.me/xarajatttbot).
+- Joylandi: 06-boshlash, 05-yozing-tushunadi, 04-kredit (karusel, 4 rasm).
+- Hikoyalar joylandi (`stories/`, `node marketing/instagram/stories.js`): 1-kredit-testi, 2-bitta-start, 3-siz-yozasiz.
+- Qoldi: 03-qarz-unutilmaydi, 02-bugun-qancha, 01-pul-qayerga-ketdi. Ertadan kuniga 2 tadan, kreativroq qayta chizilgan holda.
+- Brauzerdan joylash: Instagram faylni faqat kompyuterdagi fayl oynasidan oladi, faylni egasi tanlaydi. Post uchun kesishni **4:5** ga oʻtkazish kerak (sukut boʻyicha 1:1 kesadi). Hikoya uchun sahifa mobil 9:16 oʻlchamda (450×800) ochilgan boʻlishi kerak, aks holda muharrir rasm chetlarini kesadi.
