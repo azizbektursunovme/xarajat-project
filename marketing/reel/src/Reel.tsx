@@ -1,7 +1,7 @@
 // Xarajat Reel (1080×1920, 30fps): "Cheklar yo‘qoladi. Daftar esa qoladi."
 // Paper world: remocn crumple-toss, paper-tear, hatch-shade and paper-plane, plus a Daftar receipt
 // card drawn on the same stop-motion clock. Brand: paper #F1ECE1, ink #1C1A16, one accent #2436C9.
-import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { AbsoluteFill, Audio, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import { TransitionSeries, linearTiming } from "@remotion/transitions";
 import { fade } from "@remotion/transitions/fade";
 import { loadFont as loadNewsreader } from "@remotion/google-fonts/Newsreader";
@@ -12,6 +12,8 @@ import { paperTear } from "@/components/remocn/paper-tear";
 import { HatchShade } from "@/components/remocn/hatch-shade";
 import { PaperPlane } from "@/components/remocn/paper-plane";
 import { paperJitter, steppedRamp, steppedSpring } from "@/lib/remocn/stop-motion";
+// one source of truth for every beat: scripts/make_audio.py reads the same file to place the sounds
+import T from "./timing.json";
 
 const { fontFamily: SERIF } = loadNewsreader("normal", { weights: ["400", "500"], subsets: ["latin", "latin-ext"] });
 loadNewsreader("italic", { weights: ["400"], subsets: ["latin", "latin-ext"] });
@@ -26,11 +28,11 @@ const RULE = "#DDD5C4";
 const ACCENT = "#2436C9";
 const EXP = "#B3261E";
 
-export const SCENE_A = 240;
-export const SCENE_B = 190; // hatch-shade settles at ~128f; hold the caption ~2s
-export const SCENE_C = 260; // plane lands at 184f; hold the handle to read
-export const TEAR = 36;
-export const FADE = 15;
+export const SCENE_A = T.sceneA;
+export const SCENE_B = T.sceneB; // hatch-shade runs at 2.4× speed: drawn and captioned by ~53f
+export const SCENE_C = T.sceneC; // plane runs at 1.5× speed: lands at ~123f, then the handle holds
+export const TEAR = T.tear;
+export const FADE = T.fade;
 export const REEL_FRAMES = SCENE_A + SCENE_B + SCENE_C - TEAR - FADE;
 
 /* ───────── old paper receipt (gets crumpled) ───────── */
@@ -90,12 +92,12 @@ const Edge = ({ flip }: { flip?: boolean }) => (
 );
 
 const ROWS = [
-  { t: "Oziq-ovqat", s: "Naqd, 09:10", a: "−60 000", at: 84 },
-  { t: "Taksi", s: "Humo, 08:20", a: "−18 000", at: 98 },
-  { t: "Tushlik", s: "Humo, 13:05", a: "−45 000", at: 112 },
-  { t: "Kofe", s: "Naqd, 16:40", a: "−22 000", at: 126 },
+  { t: "Oziq-ovqat", s: "Naqd, 09:10", a: "−60 000", at: T.rows[0] },
+  { t: "Taksi", s: "Humo, 08:20", a: "−18 000", at: T.rows[1] },
+  { t: "Tushlik", s: "Humo, 13:05", a: "−45 000", at: T.rows[2] },
+  { t: "Kofe", s: "Naqd, 16:40", a: "−22 000", at: T.rows[3] },
 ];
-const TOTAL_AT = 144;
+const TOTAL_AT = T.total;
 
 const DaftarCard = ({ frame, fps }: { frame: number; fps: number }) => {
   const show = steppedRamp(frame, 56, 68);
@@ -146,7 +148,7 @@ const DaftarCard = ({ frame, fps }: { frame: number; fps: number }) => {
 
 /* ───────── headline that swaps from the problem to the answer ───────── */
 const Headline = ({ frame, fps }: { frame: number; fps: number }) => {
-  const swap = 66;
+  const swap = T.swap;
   const outP = steppedRamp(frame, swap - 6, swap);
   const inP = steppedSpring({ frame, fps, delay: swap, config: { damping: 15, stiffness: 150 } });
   const style: React.CSSProperties = { position: "absolute", left: 0, right: 0, fontFamily: SERIF, fontSize: 120, lineHeight: 1.0, letterSpacing: "-0.02em", color: INK };
@@ -178,7 +180,7 @@ const SceneA = () => {
             <DaftarCard frame={frame} fps={fps} />
           </div>
           <div style={{ position: "absolute", top: 40, transform: "rotate(-3deg)" }}>
-            <CrumpleToss width={RECEIPT_W} height={RECEIPT_H} at={34} direction={-55} distance={1300}>
+            <CrumpleToss width={RECEIPT_W} height={RECEIPT_H} at={T.crumpleAt} direction={-55} distance={1300}>
               <OldReceipt />
             </CrumpleToss>
           </div>
@@ -201,6 +203,7 @@ const SceneB = () => (
       theme="light"
       scale={0.62}
       grain={false}
+      speed={T.hatchSpeed}
     />
   </AbsoluteFill>
 );
@@ -210,7 +213,7 @@ const SceneB = () => (
 // the 9:16 frame, then put the handle underneath in a size a phone can read.
 const BAND = { width: 1080, height: 608 };
 const BAND_TOP = 380;
-const CTA_AT = 188; // just after the plane lands (184f)
+const CTA_AT = T.ctaAt; // just after the plane lands (184f / speed)
 const SceneC = () => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -229,6 +232,7 @@ const SceneC = () => {
           fontFamily={SERIF}
           theme="light"
           grain={false}
+          speed={T.planeSpeed}
         />
       </div>
       <div style={{ position: "absolute", left: 90, right: 90, top: 950, display: "flex", flexDirection: "column", alignItems: "center", gap: 26, opacity: p, transform: `translateY(${(1 - p) * 30}px)` }}>
@@ -241,6 +245,8 @@ const SceneC = () => {
 
 export const XarajatReel = () => (
   <AbsoluteFill style={{ background: PAPER }}>
+    {/* original music + paper sounds, generated by scripts/make_audio.py from timing.json */}
+    <Audio src={staticFile("sound/reel.wav")} />
     <TransitionSeries>
       <TransitionSeries.Sequence durationInFrames={SCENE_A}>
         <SceneA />

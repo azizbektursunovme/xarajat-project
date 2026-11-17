@@ -1,0 +1,17 @@
+{
+  "fps": 30,
+  "sceneA": 190,
+  "sceneB": 88,
+  "sceneC": 172,
+  "tear": 36,
+  "fade": 12,
+  "crumpleAt": 34,
+  "crumpleEnd": 61,
+  "swap": 60,
+  "rows": [72, 82, 92, 102],
+  "total": 114,
+  "hatchSpeed": 2.4,
+  "planeSpeed": 1.5,
+  "planeLand": 184,
+  "ctaAt": 127
+}

@@ -130,6 +130,7 @@ Boshlash uchun: profildagi havola yoki Telegramda @xarajatttbot 👆
 ## Reel: "Cheklar yoʻqoladi. Daftar esa qoladi." (`reel-1/`)
 
 - Manba: `marketing/reel/` (Remotion + remocn: crumple-toss, paper-tear, hatch-shade, paper-plane). Chiqarish: `cd marketing/reel && npx remotion render XarajatReel out/xarajat-reel.mp4 --browser-executable="C:\Program Files\Google\Chrome\Application\chrome.exe"` (loyiha yoʻli uzun boʻlgani uchun Remotion'ning oʻz brauzeri ishga tushmaydi).
-- Tayyor fayllar: `reel-1/video/xarajat-reel.mp4` (21 s, 1080×1920, ovozsiz), muqova `reel-1/reel/cover.jpg`. Tekshiruv: `ig_check.py` — xato yoʻq, faqat "ovoz yoʻq" ogohlantirishi.
+- Tayyor fayllar: `reel-1/video/xarajat-reel.mp4` (13,4 s, 1080×1920, ovozli), muqova `reel-1/reel/cover.jpg`. Tekshiruv: `ig_check.py` — hammasi oʻtdi.
+- Ovoz: oʻzimiz yaratgan musiqa va qogʻoz effektlari (`marketing/reel/scripts/make_audio.py`, litsenziya muammosi yoʻq). Barcha vaqtlar `marketing/reel/src/timing.json` da: video ham, ovoz ham shu fayldan oʻqiydi. Oʻzgartirgach: avval `py scripts/make_audio.py`, keyin render.
 - Reja: 2026-11-19, 20:00 (Toshkent) — vaqt hozircha shartli, akkauntda hali Insights yoʻq.
 - Izoh: `reel-1/plan.json` ichida.
