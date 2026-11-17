@@ -11,10 +11,133 @@
  "sections": {},
  "groups": [
   "Postlar",
+  "3D shakllar",
   "Logo",
-  "Ekranlar"
+  "Ekranlar",
+  "Arxiv v2"
  ],
  "assetGroups": {
+  "Postlar": {
+   "name": "Postlar",
+   "tile": "l",
+   "order": [
+    "v3-01-pul-qayerga.jpg",
+    "v3-02-qarz.jpg",
+    "v3-03-byudjet.jpg",
+    "v3-04-har-kuni.jpg",
+    "v3-05-nima-bor.jpg",
+    "v3-06-boshlash.jpg",
+    "v3-story-qarz.jpg"
+   ],
+   "files": {
+    "v3-01-pul-qayerga.jpg": {
+     "name": "v3-01-pul-qayerga.jpg",
+     "blob": "d9a7a3e03c155a656bd6ddf534faac31",
+     "size": 99142,
+     "type": "image/jpeg"
+    },
+    "v3-02-qarz.jpg": {
+     "name": "v3-02-qarz.jpg",
+     "blob": "12c3c15b123f68ad958f346fe2c14bdb",
+     "size": 127590,
+     "type": "image/jpeg"
+    },
+    "v3-03-byudjet.jpg": {
+     "name": "v3-03-byudjet.jpg",
+     "blob": "6356b96d69523d18d65d2bf20aaaaa5d",
+     "size": 103822,
+     "type": "image/jpeg"
+    },
+    "v3-04-har-kuni.jpg": {
+     "name": "v3-04-har-kuni.jpg",
+     "blob": "efe7dacf8ace2cec3598485aaf3e5a78",
+     "size": 111442,
+     "type": "image/jpeg"
+    },
+    "v3-05-nima-bor.jpg": {
+     "name": "v3-05-nima-bor.jpg",
+     "blob": "331ff84a17445bcaaf4cd8d5b9177a8f",
+     "size": 93332,
+     "type": "image/jpeg"
+    },
+    "v3-06-boshlash.jpg": {
+     "name": "v3-06-boshlash.jpg",
+     "blob": "5d702092de566e426af18359eff8e853",
+     "size": 100036,
+     "type": "image/jpeg"
+    },
+    "v3-story-qarz.jpg": {
+     "name": "v3-story-qarz.jpg",
+     "blob": "2d37c96547d2799d6003a4045953712d",
+     "size": 132079,
+     "type": "image/jpeg"
+    }
+   }
+  },
+  "3D shakllar": {
+   "name": "3D shakllar",
+   "tile": "m",
+   "order": [
+    "3d-star.png",
+    "3d-check.png",
+    "3d-receipt.png",
+    "3d-coins.png",
+    "3d-arrow.png",
+    "3d-plus.png",
+    "3d-minus.png",
+    "3d-loop.png"
+   ],
+   "files": {
+    "3d-star.png": {
+     "name": "3d-star.png",
+     "blob": "7a6f42ac88e9679ded22c91bf5b8a44c",
+     "size": 133018,
+     "type": "image/png"
+    },
+    "3d-check.png": {
+     "name": "3d-check.png",
+     "blob": "6242a082f6e8721c5c240dfa10a92b95",
+     "size": 139470,
+     "type": "image/png"
+    },
+    "3d-receipt.png": {
+     "name": "3d-receipt.png",
+     "blob": "014c9964449632a89d6c8d8097babe96",
+     "size": 183290,
+     "type": "image/png"
+    },
+    "3d-coins.png": {
+     "name": "3d-coins.png",
+     "blob": "32930297545c561b271ce18a7cc9ebd8",
+     "size": 138528,
+     "type": "image/png"
+    },
+    "3d-arrow.png": {
+     "name": "3d-arrow.png",
+     "blob": "e8fcf6b429289fbda771a36337bbfd51",
+     "size": 83032,
+     "type": "image/png"
+    },
+    "3d-plus.png": {
+     "name": "3d-plus.png",
+     "blob": "aa83b581fb773dc08d1c0648fe6060bf",
+     "size": 128250,
+     "type": "image/png"
+    },
+    "3d-minus.png": {
+     "name": "3d-minus.png",
+     "blob": "3733c5f9a48342fc06ba3d5ebef22ba6",
+     "size": 93577,
+     "type": "image/png"
+    },
+    "3d-loop.png": {
+     "name": "3d-loop.png",
+     "blob": "769682fb9031e618f2bd0b8ca6ff4d60",
+     "size": 193139,
+     "type": "image/png"
+    }
+   }
+  },
   "Logo": {
    "name": "Logo",
    "tile": "m",
@@ -44,9 +167,45 @@
     }
    }
   },
-  "Postlar": {
-   "name": "Postlar",
-   "tile": "l",
+  "Ekranlar": {
+   "name": "Ekranlar",
+   "tile": "m",
+   "order": [
+    "ekran-tun-asosiy.jpg",
+    "ekran-tun-qarzlar.jpg",
+    "ekran-tun-kreditlar.jpg",
+    "ekran-kun-asosiy.jpg"
+   ],
+   "files": {
+    "ekran-tun-asosiy.jpg": {
+     "name": "ekran-tun-asosiy.jpg",
+     "blob": "20c0a2ad7da6ba4eb175afde8cd5483f",
+     "size": 193688,
+     "type": "image/jpeg"
+    },
+    "ekran-tun-qarzlar.jpg": {
+     "name": "ekran-tun-qarzlar.jpg",
+     "blob": "121a087ea4737ce6943ee29f6be81d13",
+     "size": 206181,
+     "type": "image/jpeg"
+    },
+    "ekran-tun-kreditlar.jpg": {
+     "name": "ekran-tun-kreditlar.jpg",
+     "blob": "f111c5ed74b68e3dc2441fcc5cdf8ca2",
+     "size": 188587,
+     "type": "image/jpeg"
+    },
+    "ekran-kun-asosiy.jpg": {
+     "name": "ekran-kun-asosiy.jpg",
+     "blob": "5df33d228cc1120c6d323e49813959de",
+     "size": 190973,
+     "type": "image/jpeg"
+    }
+   }
+  },
+  "Arxiv v2": {
+   "name": "Arxiv v2",
+   "tile": "s",
    "order": [
     "post-qarz.jpg",
     "post-byudjet.jpg",
@@ -86,42 +245,6 @@
      "type": "image/jpeg"
     }
    }
-  },
-  "Ekranlar": {
-   "name": "Ekranlar",
-   "tile": "m",
-   "order": [
-    "ekran-tun-asosiy.jpg",
-    "ekran-tun-qarzlar.jpg",
-    "ekran-tun-kreditlar.jpg",
-    "ekran-kun-asosiy.jpg"
-   ],
-   "files": {
-    "ekran-tun-asosiy.jpg": {
-     "name": "ekran-tun-asosiy.jpg",
-     "blob": "20c0a2ad7da6ba4eb175afde8cd5483f",
-     "size": 193688,
-     "type": "image/jpeg"
-    },
-    "ekran-tun-qarzlar.jpg": {
-     "name": "ekran-tun-qarzlar.jpg",
-     "blob": "121a087ea4737ce6943ee29f6be81d13",
-     "size": 206181,
-     "type": "image/jpeg"
-    },
-    "ekran-tun-kreditlar.jpg": {
-     "name": "ekran-tun-kreditlar.jpg",
-     "blob": "f111c5ed74b68e3dc2441fcc5cdf8ca2",
-     "size": 188587,
-     "type": "image/jpeg"
-    },
-    "ekran-kun-asosiy.jpg": {
-     "name": "ekran-kun-asosiy.jpg",
-     "blob": "5df33d228cc1120c6d323e49813959de",
-     "size": 190973,
-     "type": "image/jpeg"
-    }
-   }
   }
  },
  "blobs": {},
@@ -130,8 +253,8 @@
  },
  "lastChange": {
   "by": "Claude",
-  "at": "2026-11-17T17:26:25Z",
+  "at": "2026-11-17T20:47:03Z",
   "via": "Claude Code",
-  "note": "Birinchi versiya: tun/kun tokenlari, shriftlar, 4 komponent, post namunalari"
+  "note": "v3: referens uslubi (3D pufak shakllar, ulkan so‘z, quti) ilova ranglarida; kun/tun/ko‘k temalari"
  }
 }

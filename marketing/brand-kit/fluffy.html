@@ -1,0 +1,183 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Fluffy shapes</title>
+<style>html,body{margin:0;background:transparent;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<script type="module">
+// Xarajat "fluffy" 3D shapes: inflated, glossy, in the app's own colours. Transparent PNG, so a shape sits on cream, ink or blue posts.
+// ?shape=star|heart|receipt|coins|arrow|plus|loop|minus&rx=..&ry=..&rz=..&size=1200
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const q = new URLSearchParams(location.search);
+const SIZE = +(q.get('size') || 1200);
+const SHAPE = q.get('shape') || 'star';
+const deg = v => (+v) * Math.PI / 180;
+
+const APP = { blue: 0x2436c9, paper: 0xfbf8f1, ink: 0x1c1a16, red: 0xb3261e, green: 0x1b7a3b };
+
+const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+renderer.setSize(SIZE, SIZE);
+renderer.setPixelRatio(1);
+renderer.setClearColor(0x000000, 0);
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.0;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.03).texture;
+
+const camera = new THREE.PerspectiveCamera(28, 1, 0.1, 100);
+camera.position.set(0, 0, 10);
+
+// inflated plastic: glossy coat over a soft body, like a balloon
+const gloss = (color, o = {}) => new THREE.MeshPhysicalMaterial(Object.assign({
+  color, roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.06,
+  sheen: 0.25, sheenRoughness: 0.5, sheenColor: new THREE.Color(0xc7d0ff), envMapIntensity: 0.95,
+}, o));
+const BLUE = gloss(APP.blue);
+const PAPER = gloss(APP.paper, { sheenColor: new THREE.Color(0xffffff), roughness: 0.4 });
+const RED = gloss(APP.red, { sheenColor: new THREE.Color(0xffc2b8) });
+const INK = gloss(APP.ink, { sheenColor: new THREE.Color(0x8e9cff), roughness: 0.28 });
+const CHROME = new THREE.MeshPhysicalMaterial({ color: 0x8e9cff, metalness: 1, roughness: 0.12, clearcoat: 1, envMapIntensity: 1.6 });
+
+// "inflate" a flat outline: a thin body with a deep round bevel reads as a pillow / balloon
+const puff = (shape, depth = 0.25, bevel = 0.42, segs = 14) => {
+  const g = new THREE.ExtrudeGeometry(shape, { depth, bevelEnabled: true, bevelThickness: bevel, bevelSize: bevel * 0.9, bevelSegments: segs, curveSegments: 64 });
+  g.center(); g.computeVertexNormals(); return g;
+};
+const group = new THREE.Group();
+const add = (geo, mat, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); group.add(m); return m; };
+
+// balloon parts: a teardrop (wide base, round tip) turned on a lathe, and plain spheres; overlapping parts read as one balloon
+function teardrop(base = 0.78, tip = 0.3, len = 1.7) {
+  const pts = [];
+  for (let i = 0; i <= 12; i++) { const a = -Math.PI / 2 + Math.PI / 2 * i / 12; pts.push(new THREE.Vector2(base * Math.cos(a), base * Math.sin(a))); } // round bottom
+  for (let i = 1; i <= 24; i++) { const t = i / 24, r = base + (tip - base) * Math.pow(t, 0.85); pts.push(new THREE.Vector2(r, len * t)); }
+  for (let i = 1; i <= 12; i++) { const a = Math.PI / 2 * i / 12; pts.push(new THREE.Vector2(tip * Math.cos(a), len + tip * Math.sin(a))); }
+  return new THREE.LatheGeometry(pts, 64);
+}
+const ball = r => new THREE.SphereGeometry(r, 64, 48);
+function puffyStar(mat) {
+  const g = new THREE.Group();
+  for (let i = 0; i < 5; i++) { const m = new THREE.Mesh(teardrop(1.0, 0.46, 1.45), mat); m.rotation.z = -i * 2 * Math.PI / 5; g.add(m); }
+  g.add(new THREE.Mesh(ball(1.12), mat)); g.scale.z = 0.7; return g;
+}
+function puffyHeart(mat) {
+  const g = new THREE.Group();
+  const l = new THREE.Mesh(ball(1.0), mat); l.position.set(-0.68, 0.38, 0); g.add(l);
+  const r = new THREE.Mesh(ball(1.0), mat); r.position.set(0.68, 0.38, 0); g.add(r);
+  const t = new THREE.Mesh(teardrop(1.38, 0.26, 2.05), mat); t.rotation.z = Math.PI; t.position.set(0, 0.6, 0); g.add(t);
+  const c = new THREE.Mesh(ball(0.92), mat); c.position.set(0, 0.05, 0); g.add(c);
+  g.scale.z = 0.7; return g;
+}
+function puffyBar(mat, len = 2.2, r = 0.55, vertical = false) {
+  const m = new THREE.Mesh(new THREE.CapsuleGeometry(r, len, 24, 64), mat); m.rotation.z = vertical ? 0 : Math.PI / 2; return m;
+}
+function puffyCheck(mat) { // two capsules meeting at the bottom of a tick
+  const g = new THREE.Group();
+  const s = new THREE.Mesh(new THREE.CapsuleGeometry(0.5, 1.0, 24, 64), mat); s.rotation.z = Math.PI / 4; s.position.set(-0.95, 0.05, 0); g.add(s);
+  const l = new THREE.Mesh(new THREE.CapsuleGeometry(0.5, 2.3, 24, 64), mat); l.rotation.z = -Math.PI / 5.2; l.position.set(0.62, 0.62, 0); g.add(l);
+  g.scale.z = 0.8; return g;
+}
+function puffyPlus(mat) { const g = new THREE.Group(); g.add(puffyBar(mat)); g.add(puffyBar(mat, 2.2, 0.55, true)); g.scale.z = 0.8; return g; }
+function star(R = 1.9, r = 0.95, n = 5) {
+  const s = new THREE.Shape();
+  for (let i = 0; i <= n * 2; i++) {
+    const a = Math.PI / 2 + i * Math.PI / n, rad = i % 2 ? r : R;
+    const p = [Math.cos(a) * rad, Math.sin(a) * rad];
+    i ? s.lineTo(...p) : s.moveTo(...p);
+  }
+  return s;
+}
+function heart(k = 0.95) {
+  const s = new THREE.Shape();
+  s.moveTo(0, -1.6 * k);
+  s.bezierCurveTo(-0.6 * k, -1.0 * k, -2.0 * k, -0.3 * k, -2.0 * k, 0.6 * k);
+  s.bezierCurveTo(-2.0 * k, 1.5 * k, -1.2 * k, 1.9 * k, -0.6 * k, 1.9 * k);
+  s.bezierCurveTo(-0.2 * k, 1.9 * k, 0, 1.6 * k, 0, 1.3 * k);
+  s.bezierCurveTo(0, 1.6 * k, 0.2 * k, 1.9 * k, 0.6 * k, 1.9 * k);
+  s.bezierCurveTo(1.2 * k, 1.9 * k, 2.0 * k, 1.5 * k, 2.0 * k, 0.6 * k);
+  s.bezierCurveTo(2.0 * k, -0.3 * k, 0.6 * k, -1.0 * k, 0, -1.6 * k);
+  return s;
+}
+function receipt(w = 1.25, h = 2.0, teeth = 6, td = 0.22) {
+  const s = new THREE.Shape(); s.moveTo(-w, -h);
+  for (let i = 0; i < teeth; i++) { const x0 = -w + 2 * w * i / teeth, st = 2 * w / teeth; s.lineTo(x0 + st / 2, -h - td); s.lineTo(x0 + st, -h); }
+  s.lineTo(w, h);
+  for (let i = 0; i < teeth; i++) { const x0 = w - 2 * w * i / teeth, st = 2 * w / teeth; s.lineTo(x0 - st / 2, h + td); s.lineTo(x0 - st, h); }
+  s.lineTo(-w, -h); return s;
+}
+const rect = (w, h) => { const s = new THREE.Shape(); s.moveTo(-w / 2, -h / 2); s.lineTo(w / 2, -h / 2); s.lineTo(w / 2, h / 2); s.lineTo(-w / 2, h / 2); s.lineTo(-w / 2, -h / 2); return s; };
+function cross(a = 2.6, t = 0.95) { // a plus sign as one outline
+  const h = a / 2, k = t / 2, s = new THREE.Shape();
+  [[-k, h], [k, h], [k, k], [h, k], [h, -k], [k, -k], [k, -h], [-k, -h], [-k, -k], [-h, -k], [-h, k], [-k, k]].forEach((p, i) => (i ? s.lineTo(...p) : s.moveTo(...p)));
+  return s;
+}
+function arrow() { // a pointer arrow, like a cursor
+  const s = new THREE.Shape();
+  [[0, 2.0], [1.55, -0.7], [0.45, -0.35], [0.95, -1.75], [0.35, -1.95], [-0.15, -0.6], [-1.05, -1.4]].forEach((p, i) => (i ? s.lineTo(...p) : s.moveTo(...p)));
+  return s;
+}
+function coin(r = 1.25, h = 0.36) { // lathe profile with a rounded rim
+  const pts = [], rr = h / 2;
+  pts.push(new THREE.Vector2(0, -h / 2));
+  for (let i = 0; i <= 16; i++) { const a = -Math.PI / 2 + Math.PI * i / 16; pts.push(new THREE.Vector2(r - rr + Math.cos(a) * rr, Math.sin(a) * rr)); }
+  pts.push(new THREE.Vector2(0, h / 2));
+  return new THREE.LatheGeometry(pts, 96);
+}
+
+switch (SHAPE) {
+  case 'star': group.add(puffyStar(BLUE)); break;
+  case 'heart': group.add(puffyHeart(BLUE)); break;
+  case 'check': group.add(puffyCheck(BLUE)); break;
+  case 'plus': group.add(puffyPlus(BLUE)); break;
+  case 'minus': { const m = puffyBar(RED, 2.3, 0.55); m.scale.z = 0.8; group.add(m); break; }
+  case 'arrow': add(puff(arrow(), 0.18, 0.36), BLUE); break;
+  case 'receipt': {
+    add(puff(receipt(), 0.15, 0.36, 12), PAPER);
+    const z = 0.62;
+    add(puff(cross(0.9, 0.3), 0.06, 0.1, 6), BLUE, -0.55, 1.05, z);
+    add(puff(rect(0.95, 0.28), 0.06, 0.1, 6), INK, 0.55, 1.05, z);
+    add(puff(rect(0.9, 0.28), 0.06, 0.1, 6), RED, -0.55, 0.2, z);
+    add(puff(rect(0.95, 0.28), 0.06, 0.1, 6), INK, 0.55, 0.2, z);
+    add(puff(rect(2.0, 0.14), 0.04, 0.07, 6), INK, 0, -0.55, z);
+    add(puff(rect(1.2, 0.42), 0.06, 0.1, 6), BLUE, 0.35, -1.25, z);
+    break;
+  }
+  case 'coins': {
+    const g = coin();
+    [[0, -1.0, 0, 0], [0.12, -0.55, 0.05, 0.12], [-0.05, -0.1, 0.1, -0.08]].forEach(([x, y, z, tilt]) => {
+      const m = add(g, BLUE, x, y, z); m.rotation.set(Math.PI / 2 - 0.35, 0, tilt);
+    });
+    const top = add(g, BLUE, 0.9, 1.0, 0.3); top.rotation.set(0.25, 0.9, 0.3);
+    break;
+  }
+  case 'loop': add(new THREE.TorusKnotGeometry(1.25, 0.42, 320, 64, 2, 3), BLUE); break;
+}
+
+group.rotation.set(deg(q.get('rx') || 14), deg(q.get('ry') || -22), deg(q.get('rz') || -8));
+// fit: scale the group so its bounding sphere fills ~80% of the frame
+const box = new THREE.Box3().setFromObject(group), sph = box.getBoundingSphere(new THREE.Sphere());
+const viewH = 2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)) * camera.position.z;
+group.scale.setScalar((viewH * 0.47) / sph.radius);
+group.position.sub(sph.center.multiplyScalar(group.scale.x));
+scene.add(group);
+
+scene.add(new THREE.HemisphereLight(0xffffff, 0x2436c9, 0.6));
+const key = new THREE.DirectionalLight(0xffffff, 2.4); key.position.set(-3, 5, 6); scene.add(key);
+const rim = new THREE.DirectionalLight(0x8e9cff, 2.2); rim.position.set(5, -1, -4); scene.add(rim);
+const fill = new THREE.DirectionalLight(0xfff3e0, 0.8); fill.position.set(4, -3, 5); scene.add(fill);
+
+renderer.render(scene, camera);
+renderer.render(scene, camera);
+window.__done = true;
+</script>
+</body>
+</html>

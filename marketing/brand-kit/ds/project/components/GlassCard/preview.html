@@ -1,23 +1,16 @@
-<!-- @dsCard group="Elementlar" height=220 subtitle="Telefon yonidagi shisha kartochka" -->
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<!-- @dsCard group="Elementlar" height=170 subtitle="Telefon yonidagi kartochka" -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800;900&family=Newsreader:ital,opsz,wght@1,6..72,500&family=JetBrains+Mono:wght@500;700&display=swap">
 <div class="wrap">
   <div class="glass">
-    <div class="row"><span class="name">Ali Karimov</span><span class="v inc">+1 200 000</span></div>
-    <div class="k">Qaytarishi kerak edi: 15-noyabr</div>
-    <span class="stamp exp">2 kun o‘tdi</span>
-  </div>
-  <div class="glass small">
-    <div class="k">Bugun yana</div><div class="v">431 500 so‘m</div>
+    <div class="row"><span class="name">Ali Karimov</span><span class="v">+1 200 000</span></div>
+    <span class="stamp">2 kun o‘tdi</span>
   </div>
 </div>
 <style>
-.wrap{display:flex;gap:20px;align-items:flex-start;flex-wrap:wrap;padding:28px;background:radial-gradient(60% 80% at 70% 60%, rgba(61,91,255,.35), transparent 70%), var(--ground)}
-.glass{border-radius:var(--radius-card);padding:20px 24px;background:var(--glass);border:1.5px solid var(--glass-line);box-shadow:var(--shadow-glass);color:var(--text);font-family:Inter,system-ui,sans-serif;min-width:300px}
-.glass.small{min-width:0}
+.wrap{padding:24px 28px;background:radial-gradient(60% 80% at 70% 60%, rgba(36,54,201,.35), transparent 70%), var(--ground)}
+.glass{display:inline-block;min-width:320px;border-radius:var(--radius-card);padding:18px 22px;background:var(--glass);border:1.5px solid var(--glass-line);box-shadow:var(--shadow-glass);color:var(--text);font-family:Inter,system-ui,sans-serif}
 .row{display:flex;justify-content:space-between;gap:20px;align-items:center}
 .name{font:600 20px/1.1 Inter,system-ui,sans-serif}
-.k{font:500 15px/1.3 Inter,system-ui,sans-serif;color:var(--muted);margin-top:8px}
-.v{font:700 24px/1.1 Inter,system-ui,sans-serif;font-variant-numeric:tabular-nums;margin-top:4px}
-.inc{color:var(--income)} .exp{color:var(--expense)}
-.stamp{display:inline-block;margin-top:12px;border:2px solid currentColor;border-radius:6px;padding:5px 9px 4px;font:700 12px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-3deg)}
+.v{font:700 22px/1 Inter,system-ui,sans-serif;color:var(--income);font-variant-numeric:tabular-nums}
+.stamp{display:inline-block;margin-top:12px;color:var(--expense);border:2px solid currentColor;border-radius:6px;padding:5px 9px 4px;font:700 12px/1 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;transform:rotate(-3deg)}
 </style>

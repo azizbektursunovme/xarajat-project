@@ -1,94 +1,84 @@
 # Xarajat brend kiti
 
-Tungi daftar: qora fon, bitta ko‘k nur, shisha va yirtilgan chek. Instagram postlari, hikoyalar va Reel muqovalari uchun 2026-yil noyabrdan boshlab shu uslub ishlatiladi.
+Ilova ranglarida agentlik uslubi: 3D pufak shakllar, ulkan so‘zlar, ingichka va qalin so‘zlar aralash sarlavha, bitta ko‘k urg‘u. Instagram postlari, hikoyalar va Reel muqovalari 2026-yil 18-noyabrdan shu uslubda chiqadi.
 
-Bu kit fintech ilovalaridagi zamonaviy janrdan foydalanadi: qora fon, yorqin bitta rang, shisha kartochkalar, ilova ekrani tushirilgan telefon. Lekin rangi, belgisi va imzo elementlari faqat Xarajat'niki. Raqobatchimiz Hamyon laym-yashil rangni ishlatadi, shuning uchun biz u rangga yaqinlashmaymiz: odamlar ikki ilovani adashtirmasligi kerak.
+Uslub uchta referensdan olingan (Rimer, Coach Link, Monade): oq va to‘q fon almashadi, markazda bitta katta 3D obyekt, sarlavhada bitta so‘z rangli qutida yoki kursivda. Ranglar esa faqat Xarajat ilovasiniki: krem qog‘oz, iliq qora va ilovadagi signal ko‘k. Shu sabab post ochilganda ilovaning o‘zi bilan bir oila bo‘lib ko‘rinadi.
 
 ## Kim uchun va qanday gapiramiz
 
-**Auditoriya.** O‘zbekistondagi 20–40 yoshli, Telegram'dan har kuni foydalanadigan odam. Oylik maoshini oy oxirigacha yetkazishni xohlaydi, do‘stlariga qarz beradi, kredit yoki nasiya to‘laydi.
+**Auditoriya.** O‘zbekistondagi 20–40 yoshli, Telegram'ni har kuni ochadigan odam: maoshini oy oxirigacha yetkazmoqchi, do‘stlariga qarz beradi, kredit yoki nasiya to‘laydi.
 
 **Ovoz.**
-- "Siz" deb murojaat qilamiz. Qisqa gaplar, oddiy so‘zlar, bank tili yo‘q.
-- Bitta post, bitta g‘oya. Sarlavha 8 so‘zdan oshmaydi.
-- Sarlavhada bitta so‘z `glow` rangida ajratiladi. Bu odatda javob yoki natija so‘zi bo‘ladi: *Unutilmaydi*, *bitta*, *ketdi?*
-- O‘zbek lotin yozuvi. `o‘` va `g‘` uchun ‘ belgisi (U+2018) ishlatiladi. Manrope shriftida ʻ belgisi xira chiqadi.
-- Raqamlar faqat ilovaning haqiqiy ekranidan olinadi, masalan "431 500 so‘m" `ekran-tun-asosiy.jpg`dan. Uydirma sharh, foydalanuvchilar soni yoki natija yozilmaydi.
-- Emoji izohda me'yorida ishlatiladi, rasm ustiga qo‘yilmaydi.
+- "Siz" deb murojaat. Qisqa gaplar, bank tili yo‘q. Bitta post, bitta g‘oya.
+- Sarlavha 2 qator, 8 so‘zgacha. Oddiy so‘zlar ingichka (`headline-light`), asosiy so‘z qalin (`headline-bold`), javob so‘zi kursiv (`accent`) yoki quti ichida (`box`). Bir sarlavhada faqat bitta kursiv yoki bitta quti.
+- O‘zbek lotin; `o‘`, `g‘` uchun ‘ (U+2018).
+- Raqamlar ilovaning haqiqiy ekranidan (`Ekranlar` guruhi). Uydirma sharh, reyting yoki foydalanuvchilar soni yo‘q.
 
-**Namuna sarlavhalar:** "Qarz berdingizmi? *Unutilmaydi.*" · "Pul qayerga *ketdi?*" · "Hammasi *bitta* daftarda."
+**Namunalar:** "**Pul** qayerga *ketdi?*" · "Qarz **berdingizmi?** [Unutilmaydi.]" · "Yuklab olish [shart emas.]" · "Daftarda **nima** *bor?*"
 
-## Vizual asoslar
+## Ranglar
 
-### Ranglar
-Ikki tema bor: **Tun** asosiy, **Kun** esa to‘rda ritm berish uchun ishlatiladi (har 3–4 postdan bittasi).
+Uchta tema, hammasi ilovadan:
 
-| Token | Nima uchun |
-|---|---|
-| `ground` | Post foni. Tunda deyarli qora ko‘k, kunda chek qog‘ozi rangi. |
-| `ground-2` | Fon ichidagi ikkinchi sath: chiziqlar orasi, ichki bloklar. |
-| `signal` | Yagona urg‘u: tugma, logotip foni, fondagi nur. Matn uchun emas, to‘ldirish uchun. |
-| `glow` | Sarlavhadagi ajratilgan so‘z va yorliq nuqtasi. Tunda yorug‘ ko‘k, kunda `signal`. |
-| `glass`, `glass-line` | Shisha kartochka foni va qirrasi. |
-| `stub`, `stub-ink` | Pastdagi chek bo‘lagi (CTA) foni va matni. |
-| `text`, `muted` | Asosiy va ikkinchi darajali matn. |
-| `income`, `expense` | Faqat ilova raqamlari ichida: kirim +, chiqim −. Bezak uchun ishlatilmaydi. |
+| Tema | Fon | Urg‘u | Qachon |
+|---|---|---|---|
+| **Kun** | krem `#F1ECE1` (ilovaning kunduzgi foni) | signal ko‘k `#2436C9` | Savol, ro‘yxat, CTA postlari |
+| **Tun** | iliq qora `#121110` (ilovaning tungi foni) + ko‘k nur | `#8E9CFF` (ilovaning tungi ko‘ki) | Telefon ekrani bor postlar |
+| **Ko‘k** | to‘liq signal ko‘k, chetlari quyuqroq | krem `#FBF8F1` | Katta raqam, e‘lon |
 
-**Qoida: bitta urg‘u.** Bir postda `signal`/`glow` dan boshqa yorqin rang bo‘lmaydi. Qizil va yashil faqat pul ma'nosini bildiradi.
+**Qoidalar.** Bir postda bitta urg‘u rangi. Qizil va yashil faqat pul ma‘nosida (chiqim, kirim). To‘rda temalar almashadi: kun, tun, ko‘k; bir xil tema yonma-yon ikkitadan oshmaydi.
 
-### Fon
-Fon uch qatlamdan iborat:
-1. `ground` rangi.
-2. Asosiy obyekt ortida `signal` rangidagi yumshoq radial nur (42% shaffoflik, ekranning 60% kengligida).
-3. 28 px qadamli juda xira nuqtali to‘r.
+## Shriftlar
 
-Katta gradient fonlar, neon qirralar va kamalak ishlatilmaydi.
+Ilovaning o‘z shriftlari:
+- **Inter** 300 / 800 / 900: sarlavha (ingichka + qalin), katta raqam, ulkan so‘z, takroriy qatorlar.
+- **Newsreader** kursiv 500: sarlavhadagi bitta urg‘u so‘zi va "so‘m". Ilovadagi sarlavhalar ham shu shriftda.
+- **JetBrains Mono**: yorliqlar (katta harflar, keng oraliq), @xarajatttbot, muhrlar.
 
-### Shriftlar
-- **Manrope 800:** sarlavhalar va katta raqamlar.
-- **Inter:** matn, kartochka yozuvlari.
-- **JetBrains Mono:** @xarajatttbot, chek ichidagi raqamlar, muhrlar ("2 KUN O‘TDI").
+## Kompozitsiya (1080 × 1350)
 
-Uchala shrift Google Fonts'da bepul. O‘lchamlar `tokens.json`dagi Typography bo‘limida.
+- **Yuqorida (60 px):** chapda logotip va "Xarajat", o‘ngda 2 qatorli mono yorliq ("OYLIK BYUDJET / HAR KUNI").
+- **190 px dan:** sarlavha va izoh.
+- **O‘rtada:** bitta asosiy 3D shakl (yoki telefon + 3D shakl), ortida `giant` so‘z chetdan kesilib turadi.
+- **Pastda:** 116 px tasma, unda logotip, ikki qatorli izoh va `@xarajatttbot`.
+- **Fonda:** 4 × 4 ingichka to‘r (`line`).
 
-### Tarmoq (1080 × 1350 post)
-- Chet: 72 px.
-- Tepada (64 px): logotip + "Xarajat" chapda, `@xarajatttbot` o‘ngda.
-- 178 px dan: yorliqlar, sarlavha, 1–2 qatorli izoh.
-- O‘rtada: asosiy vizual (telefon, katta raqam yoki shisha chek) va 1–3 ta shisha kartochka.
-- Pastda: 150 px balandlikdagi chek bo‘lagi (CTA).
+**Hikoya (1080 × 1920):** yuqoridagi 230 px va pastdagi 250 px Instagram interfeysi ostida qoladi; tasma pastdan 250 px yuqorida turadi.
 
-**Hikoya (1080 × 1920):** yuqoridagi 230 px va pastdagi 250 px Instagram interfeysi ostida qoladi. Muhim narsa shu oraliqda turadi.
+## 3D pufak shakllar
 
-## Imzo elementlari
+8 ta shakl (`3D shakllar` guruhi): yulduz, ✓ belgi, chek (logotipdagi), tangalar, strelka, plyus, minus (qizil), halqa. Hammasi ilovaning ko‘kida, yaltiroq "shishirilgan" plastik, shaffof fonda: kun, tun va ko‘k postga birday qo‘yiladi.
 
-1. **Chek bo‘lagi (CTA).** Har bir post pastida yirtilgan qirrali chek qog‘ozi: chapda qalin bir gap va izoh, o‘ngda `signal` rangidagi `@xarajatttbot →` tugmasi. Bu bizning imzomiz. Hamyon'da do‘kon nishonlari turadi, bizda chek.
-2. **Shisha chek.** Logotipdagi yirtilgan chek qalin, ichidan nurlangan shisha bo‘lak sifatida chiziladi. "Pul qayerga ketdi?" kabi hisobot postlarida asosiy obyekt bo‘ladi.
-3. **Haqiqiy ekran.** Telefon ichida doim ilovaning haqiqiy ekrani turadi (`screens.js` bilan olinadi). Uydirma interfeys chizilmaydi.
-4. **Shisha kartochkalar.** Ekrandan bitta muhim qatorni olib, telefon yonida kattaroq ko‘rsatadi: "Ali Karimov +1 200 000 · 2 KUN O‘TDI".
-5. **Yorliqlar.** Sarlavha ustida 1–3 ta kichik yorliq: "Bepul", "Telegram ichida", "Oylik byudjet".
-6. **Muhr.** Muddat holati qiyshiq muhr shaklida chiqadi, xuddi ilovadagidek: qizil "O‘TDI", ko‘k "QOLDI".
+- Postda bitta katta shakl (400–600 px) va ko‘pi bilan 2 ta kichik yordamchi shakl.
+- Shakl ma‘noga mos: chek va tangalar — xarajat, ✓ — tasdiq va ro‘yxat, plyus — boshlash/qo‘shish, minus — chiqim, yulduz — odat va natija, strelka — ko‘rsatish, halqa — bezak.
+- Shakl 6–20° qiya, soyasi `shadow-shape`. Matn ustiga tushmaydi.
+- Yangi shakl kerak bo‘lsa: `marketing/brand-kit/fluffy.html` ga qo‘shiladi va `render-fluffy.js` bilan chiziladi. AI'da chizilgan odam yoki boshqa brend logotipi ishlatilmaydi.
 
 ## Shablonlar
 
 `Postlar` guruhidagi namunalar:
-- `post-qarz.jpg`: **Funksiya.** Sarlavha, telefon ekrani va ikkita shisha kartochka.
-- `post-byudjet.jpg`: **Katta raqam.** Bitta raqam markazda, ostida shisha kartochkada izoh.
-- `post-pul-qayerga.jpg`: **Savol va obyekt.** Shisha chek va atrofida kategoriya kartochkalari.
-- `post-kunduzgi.jpg`: **Kun temasi.** To‘rda ritm uchun.
-- `hikoya-qarz.jpg`: **Hikoya.** Yangi postga ishora qiladi.
 
-**To‘r ritmi.** Tun, tun, kun. Ikkita "katta raqam" posti yonma-yon turmaydi.
+| Fayl | Tema | Tuzilishi |
+|---|---|---|
+| `v3-01-pul-qayerga.jpg` | Kun | Savol sarlavha, ulkan "XARAJAT", 3D chek + tangalar + minus |
+| `v3-02-qarz.jpg` | Tun | Quti ichidagi so‘z, haqiqiy ekranli telefon, 3D ✓, shisha kartochka |
+| `v3-03-byudjet.jpg` | Ko‘k | Katta raqam, 3D tangalar, shisha kartochka |
+| `v3-04-har-kuni.jpg` | Kun | Takroriy "TEJANG." qatorlari, 3D yulduz |
+| `v3-05-nima-bor.jpg` | Tun | Shisha ro‘yxat (✓), 3D strelka |
+| `v3-06-boshlash.jpg` | Kun | CTA: 3 qadam, 3D plyus |
+| `v3-story-qarz.jpg` | Tun | Hikoya: yangi postga ishora |
 
 ## Qilinmaydi
-- Laym-yashil, binafsha-ko‘k gradient va gradientli matn.
-- Bitta sarlavhada bir nechta rangli so‘z.
-- AI'da chizilgan odam yuzi, maskot yoki boshqa ilova logotiplari.
-- Ilovada yo‘q funksiyani ko‘rsatish. Premium funksiya bo‘lsa, "Premium" deb yoziladi.
-- Uydirma sharh, reyting, foydalanuvchilar soni.
-- Mayda matn: eng kichik yozuv 22 px (1080 kenglikda).
+
+- Ilovada yo‘q ranglar: laym-yashil, binafsha, gradientli matn.
+- Bir sarlavhada ikkita kursiv yoki ikkita quti.
+- 3D shakl ustida yozuv, uchtadan ortiq shakl bir postda.
+- Ilovada yo‘q funksiya. Premium funksiya "Premium" deb yoziladi.
+- 22 px dan kichik matn.
 
 ## Fayllar
-- Shablon kodi: `marketing/brand-kit/kit.js`. Postlar `node -r <win-shim.js> marketing/brand-kit/kit.js` bilan `out/` papkasiga chiqadi.
-- Ilova ekranlari: `marketing/brand-kit/screens.js`. Tun va kun temalarida, demo ma'lumot bilan olinadi.
-- Logotip: `brand/` papkasida va shu kitning `Logo` guruhida.
+
+- Shablonlar: `marketing/brand-kit/kit3.js` (`node -r <win-shim.js> marketing/brand-kit/kit3.js` → `out3/`).
+- 3D shakllar: `fluffy.html` + `render-fluffy.js` → `shapes/`.
+- Ilova ekranlari: `screens.js` → `screens/`.
+- Oldingi "Tungi daftar" versiyasi (v2) `Arxiv v2` guruhida.
