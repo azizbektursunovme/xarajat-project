@@ -686,6 +686,68 @@ async function run() {
   await hook(msg(OWNER, '/refund charge-gift2'));
   check('unredeemed gift refund voids the code', !(await DB.prepare('SELECT 1 FROM gifts WHERE code = ?').bind(g2.code).first()));
 
+  console.log('\n# owner: free Premium (API + bot)');
+  {
+    const NODIRA = { id: 1050, first_name: 'Nodira', username: 'Nodira_X', language_code: 'ru' };
+    const UMID = { id: 1051, first_name: 'Umid', language_code: 'uz' };
+    const VALI = { id: 1052, first_name: 'Vali', username: 'vali', language_code: 'uz' };
+    await hook(msg(NODIRA, '/start')); await hook(msg(UMID, '/start')); await hook(msg(VALI, '/start'));
+    await api(NODIRA, 'GET', '/api/me?lang=ru'); // her app language is stored; bot messages follow it
+    const n3 = addMonths(TODAY, 3), n5 = addMonths(n3, 2), n6 = addMonths(n5, 1);
+    reset();
+    r = await api(BOBUR, 'POST', '/api/admin/premium', { user: '@nodira_x', months: 3 });
+    check('admin grant: non-owner → 403 owner', r.status === 403 && r.json.error === 'owner', J(r.json));
+    r = await api(BOBUR, 'POST', '/api/admin/gift', { months: 1 });
+    check('admin gift: non-owner → 403 owner', r.status === 403 && r.json.error === 'owner', J(r.json));
+    check('non-owner attempts change nothing', !(await user(1050)).premium_until && !(await DB.prepare('SELECT 1 FROM gifts WHERE from_user = 1002 AND order_id IS NULL').first()));
+    r = await api(OWNER, 'POST', '/api/admin/premium', { user: '@nobody_here', months: 1 });
+    check('admin grant: unknown user → 404 user_404', r.status === 404 && r.json.error === 'user_404', J(r.json));
+    const badStatuses = [];
+    for (const bad of [0, 37, 1.5, 'x']) badStatuses.push((await api(OWNER, 'POST', '/api/admin/premium', { user: '@nodira_x', months: bad })).status);
+    check('admin grant: months outside whole 1..36 → 400', badStatuses.every(s => s === 400), J(badStatuses));
+    reset();
+    r = await api(OWNER, 'POST', '/api/admin/premium', { user: '@NODIRA_x', months: 3 });
+    check('admin grant: by username (any case) → Premium for 3 months', r.status === 200 && r.json.until === n3 && (await user(1050)).premium_until === n3 && r.json.user.name === '@Nodira_X', J(r.json));
+    const told = sentTo(1050)[0];
+    check('admin grant: the person is told in the bot, in their language, with an open button', /3 месяца/.test(textOf(told)) && buttons(told).some(b => b.web_app), textOf(told));
+    check('admin grant: no payment or order recorded', !(await DB.prepare('SELECT 1 FROM payments WHERE user_id = 1050').first()) && !(await DB.prepare('SELECT 1 FROM orders WHERE user_id = 1050').first()));
+    r = await api(OWNER, 'POST', '/api/admin/premium', { user: '1051', months: 1 });
+    check('admin grant: by numeric id', r.status === 200 && (await user(1051)).premium_until === addMonths(TODAY, 1), J(r.json));
+    r = await api(OWNER, 'POST', '/api/admin/premium', { user: 1050, months: 2 });
+    check('admin grant: a second grant extends from the current end', (await user(1050)).premium_until === n5, (await user(1050)).premium_until);
+    reset();
+    r = await api(OWNER, 'POST', '/api/admin/gift', { months: 6 });
+    const fg = r.json && r.json.code ? await DB.prepare('SELECT * FROM gifts WHERE code = ?').bind(r.json.code).first() : null;
+    check('admin gift: link + stored code with no order', r.status === 200 && /^https:\/\/t\.me\/xarajattt_bot\?start=gift_[A-Z2-9]{8}$/.test(r.json.link) && fg && fg.order_id === null && fg.months === 6 && fg.from_user === 1001, J(r.json));
+    await hook(msg(UMID, '/start gift_' + r.json.code));
+    check('admin gift: redeemed through /start, Premium +6 months', (await user(1051)).premium_until === addMonths(addMonths(TODAY, 1), 6), (await user(1051)).premium_until);
+    reset();
+    await hook(msg(BOBUR, '/berish @nodira_x 12'));
+    check('bot /berish from a non-owner does nothing', (await user(1050)).premium_until === n5 && sentTo(1050).length === 0);
+    reset();
+    await hook(msg(OWNER, '/berish'));
+    check('bot /berish without arguments → admin help', /Admin buyruqlari/.test(textOf(sentTo(1001)[0])), textOf(sentTo(1001)[0]));
+    reset();
+    await hook(msg(OWNER, '/berish @nodira_x 1'));
+    check('bot /berish → done for the owner, message to the person', /berildi/.test(textOf(sentTo(1001)[0])) && sentTo(1050).length === 1 && (await user(1050)).premium_until === n6, textOf(sentTo(1001)[0]));
+    reset();
+    await hook(msg(OWNER, '/berish @nobody_here 1'));
+    check('bot /berish unknown person → not found', /topilmadi/.test(textOf(sentTo(1001)[0])));
+    reset();
+    await hook(msg(OWNER, '/kod 2'));
+    const kod = sentTo(1001)[0];
+    check('bot /kod → gift receipt with a share link', /gift_[A-Z2-9]{8}/.test(textOf(kod) + J(buttons(kod))), textOf(kod));
+    reset();
+    await hook(msg(OWNER, '/olish @nodira_x 1'));
+    check('bot /olish → shortened by a month', /qisqartirildi/.test(textOf(sentTo(1001)[0])) && (await user(1050)).premium_until === n5, textOf(sentTo(1001)[0]));
+    reset();
+    await hook(msg(OWNER, '/olish @vali 1'));
+    check('bot /olish on someone without Premium → says so, changes nothing', /Premium yoʻq/.test(textOf(sentTo(1001)[0])) && !(await user(1052)).premium_until, textOf(sentTo(1001)[0]));
+    reset();
+    await hook(msg(OWNER, '/admin'));
+    check('bot /admin → the command list', /\/berish/.test(textOf(sentTo(1001)[0])) && /\/kod/.test(textOf(sentTo(1001)[0])));
+  }
+
   console.log('\n# AI switched off');
   const { ANTHROPIC_API_KEY, ...noKey } = ENV;
   const off = await makeMf(noKey);

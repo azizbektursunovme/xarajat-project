@@ -25,7 +25,9 @@ const ERR = {
   bad_json: [400, 'Soʻrov notoʻgʻri yuborildi.'],
   bad_request: [400, 'Maʼlumotlar notoʻgʻri.'],
   premium: [403, 'Bu imkoniyat faqat Premium foydalanuvchilar uchun.'],
+  owner: [403, 'Bu amal faqat ilova egasi uchun.'],
   not_found: [404, 'Topilmadi.'],
+  user_404: [404, 'Bunday foydalanuvchi topilmadi. U avval botda «Start» ni bosgan boʻlishi kerak.'],
   method: [405, 'Bu usul qoʻllanmaydi.'],
   limit: [429, `Bugungi limit tugadi (${DEBT_DAILY_LIMIT} ta). Ertaga yana urinib koʻring.`],
   server: [500, 'Serverda xatolik. Birozdan keyin urinib koʻring.'],
@@ -225,6 +227,13 @@ const TXT = {
     bot_description: 'Xarajat — choʻntagingizdagi daftar.\n\n📒 Xarajat, kirim, qarz va kreditlarni oson yozing\n🔒 Maʼlumotlar faqat Telegram hisobingizda saqlanadi\n✦ Premium: bank SMS xabaridan avtomatik yozuv, toʻliq tarix, eslatmalar\n\nBoshlash uchun «Start» tugmasini bosing 👇',
     bot_short: 'Xarajat, qarz va kreditlar daftari. Maʼlumotlar faqat sizning Telegram hisobingizda.',
     cmd_start: 'Daftarni ochish', cmd_premium: 'Premium tariflari', cmd_gift: 'Doʻstga Premium sovgʻa qilish', cmd_help: 'Yordam',
+    // owner only: free Premium
+    admin_usage: '👑 <b>Admin buyruqlari</b>\n\n<code>/berish @username 6</code> — Premium berish (1–36 oy, tekin)\n<code>/kod 6</code> — bepul sovgʻa havolasi\n<code>/olish @username 1</code> — Premiumdan oy olib tashlash\n\nUsername oʻrniga Telegram ID ham boʻladi. Odam avval botda «Start» ni bosgan boʻlishi kerak.',
+    grant_done: '✅ {name}: {period} Premium berildi. Muddati: {until} gacha.',
+    grant_got: '🎁 Sizga <b>{period}</b> Premium berildi.\nMuddati: <b>{until}</b> gacha.',
+    user_404: 'Bunday foydalanuvchi topilmadi. U avval botda «Start» ni bosgan boʻlishi kerak.',
+    take_done: '↩️ {name}: Premium {period} qisqartirildi. Yangi muddat: {until}.',
+    take_none: '{name} da Premium yoʻq.',
     // owner only
     stats: '📊 <b>Statistika</b>\n\n👥 Foydalanuvchilar: <b>{users}</b> (7 kunda faol: {active})\n⭐ Faol Premium: <b>{premium}</b>\n💫 Stars shu oy: <b>{month}</b> · jami: <b>{total}</b>\n🧾 Toʻlovlar: {paid} (qaytarilgan: {refunded})\n🎁 Sovgʻalar: {gifts} (olingan: {redeemed})',
     refund_usage: 'Foydalanish: <code>/refund CHARGE_ID</code>\n\nOxirgi toʻlovlar:\n{list}',
@@ -288,6 +297,12 @@ const TXT = {
     bot_description: 'Xarajat — карманный блокнот.\n\n📒 Расходы, доходы, долги и кредиты в одном месте\n🔒 Данные хранятся только в вашем аккаунте Telegram\n✦ Premium: записи из банковских SMS, полная история, напоминания\n\nНажмите «Start», чтобы начать 👇',
     bot_short: 'Блокнот расходов, долгов и кредитов. Данные хранятся только в вашем Telegram.',
     cmd_start: 'Открыть блокнот', cmd_premium: 'Тарифы Premium', cmd_gift: 'Подарить Premium другу', cmd_help: 'Помощь',
+    admin_usage: '👑 <b>Команды админа</b>\n\n<code>/berish @username 6</code> — выдать Premium (1–36 мес., бесплатно)\n<code>/kod 6</code> — бесплатная подарочная ссылка\n<code>/olish @username 1</code> — убрать месяцы Premium\n\nВместо username можно Telegram ID. Человек должен сначала нажать «Start» в боте.',
+    grant_done: '✅ {name}: выдан Premium на {period}. До {until}.',
+    grant_got: '🎁 Вам выдан Premium на <b>{period}</b>.\nДействует до <b>{until}</b>.',
+    user_404: 'Пользователь не найден. Он должен сначала нажать «Start» в боте.',
+    take_done: '↩️ {name}: Premium сокращён на {period}. Новый срок: {until}.',
+    take_none: 'У {name} нет Premium.',
   },
 };
 
@@ -382,6 +397,89 @@ async function shortenPremium(env, userId, months) {
   return until;
 }
 
+/* ───────────── owner: free Premium ───────────── */
+
+/** '@name', 'name' or a numeric Telegram id → the users row; the person must have opened the bot or the app once. */
+async function findUser(env, ref) {
+  const s = String(ref == null ? '' : ref).trim().replace(/^@/, '');
+  if (/^\d{3,15}$/.test(s)) return env.DB.prepare('SELECT * FROM users WHERE id = ?').bind(Number(s)).first();
+  if (!/^[A-Za-z0-9_]{3,32}$/.test(s)) return null;
+  return env.DB.prepare('SELECT * FROM users WHERE lower(username) = lower(?) ORDER BY seen_at DESC LIMIT 1').bind(s).first();
+}
+/** months for a free grant: 1 by default, whole 1..36 */
+const grantMonths = v => { const n = v == null || v === '' ? 1 : Number(v); return Number.isInteger(n) && n >= 1 && n <= 36 ? n : null; };
+const userLabel = u => (u.username ? '@' + u.username : u.first_name || String(u.id));
+
+/** Free Premium from the owner: extend it, then tell the person in the bot (a failed message doesn't undo the grant). */
+async function grantPremium(env, target, months) {
+  const until = await extendPremium(env, target.id, months);
+  const tl = langOf(target, null);
+  try {
+    await send(env, target.id, t(tl, 'grant_got', { period: period(tl, months), until: fmtDate(tl, until) }),
+      { inline_keyboard: [[openAppButton({ env, lang: tl })]] });
+  } catch (e) { console.error('grant notify', e && e.stack || e); }
+  return until;
+}
+
+/** A gift code nobody paid for (no order): redeemed through the normal /start gift_CODE flow. */
+async function createFreeGift(env, owner, months) {
+  for (let i = 0; i < 5; i++) {
+    const code = randomId(8, CODE_ABC);
+    const r = await env.DB.prepare('INSERT OR IGNORE INTO gifts (code, order_id, from_user, from_name, months, note, created_at) VALUES (?, NULL, ?, ?, ?, NULL, ?)')
+      .bind(code, owner.id, owner.first_name, months, nowIso()).run();
+    if (r.meta.changes) return code;
+  }
+  throw new Error('createFreeGift: no unused code');
+}
+
+/** POST /api/admin/premium {user: '@name' | id, months}: owner only */
+async function apiAdminPremium({ env, body, user }) {
+  if (!isOwner(env, user.username)) throw new ApiError('owner');
+  const months = grantMonths(body.months);
+  if (!months) throw new ApiError('bad_request');
+  const target = await findUser(env, body.user);
+  if (!target) throw new ApiError('user_404');
+  const until = await grantPremium(env, target, months);
+  return { user: { id: target.id, name: userLabel(target) }, months, until };
+}
+
+/** POST /api/admin/gift {months}: owner only; a free gift link to send to anyone */
+async function apiAdminGift({ env, body, user }) {
+  if (!isOwner(env, user.username)) throw new ApiError('owner');
+  const months = grantMonths(body.months);
+  if (!months) throw new ApiError('bad_request');
+  const code = await createFreeGift(env, user, months);
+  return { code, months, link: botLink(await botUsername(env), 'gift_' + code) };
+}
+
+// bot: /berish @username 6 · /kod 6 · /olish @username 1 (owner only)
+async function ownerGrant(c, arg) {
+  const [ref, m] = arg.split(/\s+/);
+  const months = grantMonths(m);
+  if (!ref || !months) return send(c.env, c.chatId, t(c.lang, 'admin_usage'));
+  const target = await findUser(c.env, ref);
+  if (!target) return send(c.env, c.chatId, t(c.lang, 'user_404'));
+  const until = await grantPremium(c.env, target, months);
+  return send(c.env, c.chatId, t(c.lang, 'grant_done', { name: esc(userLabel(target)), period: period(c.lang, months), until: fmtDate(c.lang, until) }));
+}
+async function ownerCode(c, arg) {
+  const months = grantMonths(arg.split(/\s+/)[0]);
+  if (!months) return send(c.env, c.chatId, t(c.lang, 'admin_usage'));
+  const code = await createFreeGift(c.env, c.user, months);
+  return sendGiftReceipt(c, code, { months, note: null });
+}
+async function ownerTake(c, arg) {
+  const [ref, m] = arg.split(/\s+/);
+  const months = grantMonths(m);
+  if (!ref || !months) return send(c.env, c.chatId, t(c.lang, 'admin_usage'));
+  const target = await findUser(c.env, ref);
+  if (!target) return send(c.env, c.chatId, t(c.lang, 'user_404'));
+  const name = esc(userLabel(target));
+  const until = target.premium_until && target.premium_until >= today() ? await shortenPremium(c.env, target.id, months) : null;
+  if (!until) return send(c.env, c.chatId, t(c.lang, 'take_none', { name }));
+  return send(c.env, c.chatId, t(c.lang, 'take_done', { name, period: period(c.lang, months), until: fmtDate(c.lang, until) }));
+}
+
 /* ───────────── Mini App API ───────────── */
 
 async function verifyInitData(initData, botToken) {
@@ -428,6 +526,8 @@ const ROUTES = {
   'POST /api/debt-share': apiDebtShare,
   'GET /api/debt-shares': apiDebtShares,
   'POST /api/reminders': apiReminders,
+  'POST /api/admin/premium': apiAdminPremium,
+  'POST /api/admin/gift': apiAdminGift,
 };
 
 async function handleApi(req, env, url) {
@@ -751,6 +851,10 @@ async function onText(c, text) {
     case 'gift': return showGiftMenu(c);
     case 'stats': if (c.owner) return ownerStats(c); break;
     case 'refund': if (c.owner) return ownerRefund(c, arg); break;
+    case 'admin': if (c.owner) return send(c.env, c.chatId, t(c.lang, 'admin_usage')); break;
+    case 'berish': if (c.owner) return ownerGrant(c, arg); break;
+    case 'kod': if (c.owner) return ownerCode(c, arg); break;
+    case 'olish': if (c.owner) return ownerTake(c, arg); break;
   }
   return showHelp(c);
 }

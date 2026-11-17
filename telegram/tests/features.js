@@ -401,6 +401,7 @@ const color = (page, sel) => page.evaluate(s => { const e = document.querySelect
     await onboard(page); await sleep(300);
     // buy Premium
     await page.goto(APP + '#sozlamalar'); await sleep(150);
+    check('non-owner: no admin "Premium berish" button', await page.locator('[data-act="adminGrant"]').count() === 0);
     await page.locator('#app .btn[data-act="premium"]').click(); await sleep(100);
     check('premium sheet shows 3 plans: 100 / 350 / 500 ⭐', await page.locator('.layer .plan').count() === 3 && /100/.test(await page.locator('.layer .plan').nth(0).textContent()) && /350/.test(await page.locator('.layer .plan').nth(1).textContent()) && /500/.test(await page.locator('.layer .plan').nth(2).textContent()));
     check('yearly plan preselected and marked best value', /500 ⭐/.test(await page.locator('.layer [data-act="premBuy"]').textContent()) && /eng foydali/.test(await page.locator('.layer .plan').nth(2).textContent()));
@@ -473,6 +474,52 @@ const color = (page, sel) => page.evaluate(s => { const e = document.querySelect
     await page.locator('[data-act="remToggle"]').click(); await sleep(150);
     const bodyTxt = await page.evaluate(() => [...document.querySelectorAll('.layer, .toast')].map(e => e.innerText).join(' | '));
     check('server down: reminders toggle explains instead of failing', /Premium/.test(bodyTxt) && !/Server javob bermadi/.test(bodyTxt), (bodyTxt.match(/.{0,60}Server javob bermadi.{0,20}/) || [''])[0] + ' | layers=' + await page.locator('.layer').count());
+    await ctx.close();
+  }
+
+  /* ---------- 12. owner: free Premium for other people ---------- */
+  {
+    const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
+    await installTelegram(ctx, { scheme: 'light', username: 'azizbektursunovv' });
+    await ctx.addInitScript(() => { window.__XARAJAT_API = 'https://api.test'; });
+    const srv = { grants: [], gifts: [] };
+    await ctx.route('https://api.test/**', async route => {
+      const u = new URL(route.request().url()), body = route.request().postData() ? JSON.parse(route.request().postData()) : null;
+      const reply = (status, o) => route.fulfill({ status, contentType: 'application/json', headers: { 'access-control-allow-origin': '*' }, body: JSON.stringify(o) });
+      if (u.pathname === '/api/me') return reply(200, { ok: true, user: { id: 1, first_name: 'Azizbek', username: 'azizbektursunovv' }, premium: { active: true, until: null, owner: true }, bot: { username: 'xarajattt_bot' }, plans: [], reminders: { enabled: false }, gifts: [] });
+      if (u.pathname === '/api/admin/premium') {
+        srv.grants.push(body);
+        if (body.user === '@nobody') return reply(404, { ok: false, error: 'user_404', message: 'Bunday foydalanuvchi topilmadi.' });
+        return reply(200, { ok: true, user: { id: 5, name: '@ali' }, months: body.months, until: '2027-05-18' });
+      }
+      if (u.pathname === '/api/admin/gift') { srv.gifts.push(body); return reply(200, { ok: true, code: 'FREE1', months: body.months, link: 'https://t.me/xarajattt_bot?start=gift_FREE1' }); }
+      if (u.pathname === '/api/debt-shares') return reply(200, { ok: true, mine: [], toMe: [] });
+      return reply(404, { ok: false });
+    });
+    const page = await ctx.newPage(); page.setDefaultTimeout(5000);
+    page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+    await page.goto(APP); await sleep(300);
+    await page.evaluate(async d => { await window.__xarajat.reset(); window.__xarajat.setToday(d); }, TODAY);
+    await onboard(page); await sleep(400);
+    await page.goto(APP + '#sozlamalar'); await sleep(200);
+    check('owner sees the admin "Premium berish" button', await page.locator('#app [data-act="adminGrant"]').count() === 1);
+    await page.locator('#app [data-act="adminGrant"]').click(); await sleep(150);
+    await page.locator('.layer input[data-k="who"]').fill('@nobody');
+    await page.locator('.layer [data-act="agGo"]').click(); await sleep(300);
+    check('admin grant to an unknown person: the server message, no success screen', /topilmadi/.test(await page.locator('.toast').last().textContent()) && !/berildi/.test(await page.locator('.layer').textContent()));
+    await page.locator('.layer input[data-k="who"]').fill('@ali');
+    await page.locator('.layer [data-act="agMonths"][data-n="6"]').click();
+    await page.locator('.layer [data-act="agGo"]').click(); await sleep(300);
+    const g = srv.grants[srv.grants.length - 1];
+    check('admin grant sent: the person and 6 months', !!g && g.user === '@ali' && g.months === 6, JSON.stringify(g));
+    const done = await page.locator('.layer').textContent();
+    check('admin grant done: name, period, end date', /@ali/.test(done) && /6 oy/.test(done) && /berildi/.test(done), done.slice(0, 200));
+    await page.locator('.layer [data-act="agMode"][data-m="link"]').click();
+    await page.locator('.layer [data-act="agMonths"][data-n="12"]').click();
+    await page.locator('.layer [data-act="agGo"]').click(); await sleep(300);
+    check('admin free gift link: 12 months, link shown', srv.gifts.length === 1 && srv.gifts[0].months === 12 && /start=gift_FREE1/.test(await page.locator('#agLink').textContent()));
+    await page.locator('.layer [data-act="agShare"]').click(); await sleep(80);
+    check('admin free gift link shared through Telegram', (await X(page, () => window.__tgLinks || [])).some(l => decodeURIComponent(l).includes('start=gift_FREE1')));
     await ctx.close();
   }
 
