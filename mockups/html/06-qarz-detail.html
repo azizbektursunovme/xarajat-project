@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ali Karimov</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F6F2; --card:#FFFFFF; --line:#E8E6E0; --line-2:#F0EEE9; --track:#ECEAE4;
+  --ink:#111111; --ink-2:#3A3935; --muted:#6E6C66; --faint:#A3A19A;
+  --accent:#1D5C4B; --accent-soft:#E6EFEB; --accent-line:#C9DDD5;
+  --danger:#B4372B; --danger-soft:#FBEAE7;
+  --r-lg:16px; --r-md:12px; --r-sm:10px;
+}
+html,body{background:var(--bg)}
+body{position:relative;width:390px;min-height:844px;font-family:Inter,system-ui,sans-serif;color:var(--ink);
+  font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased;padding-bottom:120px}
+body.sheet-open{height:844px;overflow:hidden;padding-bottom:0}
+svg{display:block;flex:none}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.disp{font-family:"Inter Display",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-0.03em}
+.muted{color:var(--muted)} .faint{color:var(--faint)} .acc{color:var(--accent)} .dng{color:var(--danger)}
+.wrap{padding:0 20px}
+.stack>*+*{margin-top:16px}
+
+/* status bar */
+.status{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 32px;font-size:15px;font-weight:600}
+.status .sb{display:flex;gap:6px;align-items:center}
+
+/* headers */
+.topbar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 20px}
+.topbar.nav{padding:0 12px}
+.h1{font-size:28px;font-weight:600;letter-spacing:-0.02em}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.icon-btn.bordered{border:1px solid var(--line);background:var(--card)}
+.month{display:flex;align-items:center;gap:4px}
+.month .t{font-size:17px;font-weight:600;padding:0 4px;letter-spacing:-0.01em}
+.month .icon-btn{width:32px;height:32px;color:var(--muted)}
+
+/* text */
+.label{font-size:13px;color:var(--muted)}
+.title{font-size:17px;font-weight:600;letter-spacing:-0.01em}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:28px 0 12px}
+.link{font-size:13px;font-weight:500;color:var(--accent);display:inline-flex;align-items:center;gap:2px}
+.hero{display:flex;align-items:baseline;gap:8px}
+.hero .v{font-size:44px;line-height:1.05}
+.hero .u{font-size:17px;color:var(--muted);font-weight:500}
+
+/* surfaces */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg)}
+.pad{padding:16px}
+.divide>*+*{border-top:1px solid var(--line-2)}
+
+/* category marker */
+.cat{border-radius:50%;display:grid;place-items:center;flex:none}
+
+/* rows */
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.row .mid{flex:1;min-width:0}
+.row .t{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .s{font-size:13px;color:var(--muted);margin-top:1px;white-space:nowrap}
+.row .r{text-align:right}
+.amt{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.amt.in{color:var(--accent)}
+
+/* chips & badges */
+.chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--line);
+  border-radius:999px;background:var(--card);font-size:13px;white-space:nowrap}
+.chip .n{color:var(--muted)} .chip .a{font-weight:600;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.badge.dng{background:var(--danger-soft);color:var(--danger)}
+.badge.acc{background:var(--accent-soft);color:var(--accent)}
+.badge.grey{background:var(--line-2);color:var(--muted)}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:var(--line-2);font-size:12px;color:var(--ink-2);font-weight:500}
+
+/* segmented */
+.seg{display:flex;background:#EDEBE5;border-radius:var(--r-md);padding:3px}
+.seg>div{flex:1;height:34px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:14px;font-weight:500;color:var(--muted);border-radius:9px}
+.seg>div.on{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+
+/* progress */
+.bar{height:6px;border-radius:3px;background:var(--track);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.bar.thin{height:4px}
+
+/* buttons */
+.btn{height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600;white-space:nowrap}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.secondary{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.btn.ghost{border:1px dashed #CFCCC4;color:var(--ink-2);background:transparent}
+.btn.sm{height:44px;font-size:14px;border-radius:12px}
+
+/* avatar */
+.ava{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;flex:none;letter-spacing:0.01em}
+
+/* tab bar */
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:86px;background:rgba(255,255,255,0.97);border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px 0;z-index:10}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:var(--faint)}
+.tab.on{color:var(--accent)}
+.fab{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;margin:-2px auto 0}
+.homebar{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--ink);z-index:11}
+</style></head>
+<body class="">
+
+
+<div class="status"><span class="num">9:41</span><span class="sb">
+  <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+  <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0M4 7a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1" fill="currentColor" stroke="none"/></svg>
+  <svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="23.8" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".4"/></svg>
+</span></div>
+<div class="topbar nav"><div class="icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M19 12H5M11 6l-6 6 6 6"/></svg></div><span style="font-size:15px;font-weight:600">Qarz</span><div class="icon-btn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><circle cx="5.5" cy="12" r="1.1"/><circle cx="12" cy="12" r="1.1"/><circle cx="18.5" cy="12" r="1.1"/></svg></div></div>
+<div class="wrap">
+  <div style="display:flex;align-items:center;gap:12px;margin-top:8px">
+    <div class="ava" style="width:52px;height:52px;font-size:17px;background:#EFE7DC;color:#7A5A2E">AK</div>
+    <div><div style="font-size:22px;font-weight:600;letter-spacing:-0.02em">Ali Karimov</div><div class="label num">+998 90 123 45 67</div></div>
+  </div>
+
+  <div style="margin-top:28px">
+    <div class="label" style="color:var(--accent);font-weight:500">Sizga qarzdor</div>
+    <div class="hero" style="margin-top:6px"><span class="v disp num">1 200 000</span><span class="u">soʻm</span></div>
+  </div>
+  <div style="margin-top:16px">
+    <div class="bar"><i style="width:40%"></i></div>
+    <div style="display:flex;justify-content:space-between;margin-top:8px;font-size:13px">
+      <span class="num"><b style="font-weight:600">800 000</b><span class="muted"> / 2 000 000 qaytarildi</span></span><span class="num muted">40%</span>
+    </div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;margin-top:16px;font-size:14px">
+    <span class="muted"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><span>Muddat: 14-noyabr</span><span class="badge dng">2 kun oʻtdi</span>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1.35fr 1fr 1fr;gap:8px;margin-top:24px">
+    <div class="btn primary sm" style="gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14M5 12h14"/></svg>Toʻlov qoʻshish</div>
+    <div class="btn secondary sm" style="gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M6.5 16V11a5.5 5.5 0 0 1 11 0v5l1.5 2H5z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></svg>Eslatma</div>
+    <div class="btn secondary sm" style="gap:6px"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><rect x="4" y="9" width="16" height="4" rx="1"/><path d="M5.5 13v6.5h13V13M12 9v10.5"/><path d="M12 9c-2.6 0-4.2-.9-4.2-2.3S9.6 4.2 12 9c2.4-4.8 4.2-3.7 4.2-2.3S14.6 9 12 9z"/></svg>Kechirish</div>
+  </div>
+
+  <div class="sec"><span class="title">Tarix</span><span class="label">3 ta yozuv</span></div>
+  <div class="card pad">
+    <div style="display:flex;gap:14px;position:relative">
+      <div style="width:24px;display:flex;flex-direction:column;align-items:center;flex:none">
+        <div style="width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+        <div style="flex:1;width:1.5px;background:var(--line);margin:4px 0"></div>
+      </div>
+      <div style="flex:1;padding-bottom:20px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <span style="font-size:15px;font-weight:500">Qaytardi</span>
+          <span class="amt in">+300 000</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:2px">
+          <span>10-noyabr, Naqd</span><span class="num">qoldiq 1 200 000</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:14px;position:relative">
+      <div style="width:24px;display:flex;flex-direction:column;align-items:center;flex:none">
+        <div style="width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14M6 13l6 6 6-6"/></svg></div>
+        <div style="flex:1;width:1.5px;background:var(--line);margin:4px 0"></div>
+      </div>
+      <div style="flex:1;padding-bottom:20px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <span style="font-size:15px;font-weight:500">Qaytardi</span>
+          <span class="amt in">+500 000</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:2px">
+          <span>1-noyabr, Humo karta</span><span class="num">qoldiq 1 500 000</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:flex;gap:14px;position:relative">
+      <div style="width:24px;display:flex;flex-direction:column;align-items:center;flex:none">
+        <div style="width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--line-2);color:var(--ink)"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 19V5M6 11l6-6 6 6"/></svg></div>
+        
+      </div>
+      <div style="flex:1;padding-bottom:0px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <span style="font-size:15px;font-weight:500">Qarz berdim</span>
+          <span class="amt">2 000 000</span>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-top:2px">
+          <span>12-oktabr, Humo karta</span><span class="num">qoldiq 2 000 000</span>
+        </div>
+      </div>
+    </div></div>
+
+  <div class="sec"><span class="title">Izoh</span></div>
+  <div class="card pad" style="font-size:15px;color:var(--ink-2);line-height:1.5">Mashina taʼmiri uchun oldi. Oylikdan keyin qolganini bir yoʻla qaytaraman dedi.</div>
+</div>
+<nav class="tabbar"><div class="tab "><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span>Asosiy</span></div><div class="tab "><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="8"/><path d="M12 8v4.2l2.8 1.8"/></svg><span>Tarix</span></div><div><div class="fab"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14M5 12h14"/></svg></div></div><div class="tab on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3.1 2.8-5 5.5-5s4.9 1.9 5.5 5"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8"/><path d="M17 14.8c1.8.6 3 2.2 3.4 4.7"/></svg><span>Qarzlar</span></div><div class="tab "><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M3.5 9.5L12 4.5l8.5 5"/><path d="M5.5 10.5v7M10 10.5v7M14 10.5v7M18.5 10.5v7M3.5 19.5h17"/></svg><span>Kreditlar</span></div></nav><div class="homebar"></div>
+</body></html>

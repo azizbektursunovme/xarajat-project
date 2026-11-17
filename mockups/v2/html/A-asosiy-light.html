@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asosiy</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#F1ECE1;--paper2:#FBF8F1;--ink:#1C1A16;--ink2:#47423A;--muted:#6B6457;--rule:#CBC2AF;--rule2:#DDD5C4;
+    --sig:#2436C9;--sig-ink:#FBF8F1;--sig-soft:rgba(36,54,201,.09);--dng:#B8301C;--pos:#1F6B3A;--dim:rgba(28,26,22,.45);--shadow:0 1px 0 rgba(60,50,30,.08),0 8px 24px -12px rgba(60,50,30,.25)}
+html,body{background:var(--bg)}
+body{width:390px;min-height:844px;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased}
+svg{display:block;flex:none}
+.su{font-family:Inter,sans-serif;word-spacing:0;font-size:.82em;opacity:.8}
+.serif{font-family:"LM Roman 12","Latin Modern Roman",Georgia,serif;font-weight:400}
+.disp{font-family:"LM Roman 17","Latin Modern Roman",Georgia,serif;font-weight:400}
+.mono{font-family:"Latin Modern Mono","LM Mono 10","Courier",monospace;font-variant-numeric:tabular-nums;white-space:nowrap;word-spacing:-.32em}
+.status{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 32px;font-size:15px;font-weight:600}
+.status .sb{display:flex;gap:6px;align-items:center}
+.wrap{padding:0 22px}
+.ibtn{width:44px;height:44px;display:grid;place-items:center;color:var(--ink2);border-radius:50%}
+.mast{display:flex;align-items:center;padding:6px 10px 0 10px}
+.mast h1{font-size:30px;line-height:1;letter-spacing:-.01em;flex:1;display:flex;align-items:baseline;gap:8px;padding-left:2px}
+.mast h1 .y{font-size:18px;color:var(--muted)}
+.rule2{border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);height:4px;margin:10px 22px 0}
+.dateline{display:flex;justify-content:space-between;padding:8px 22px 0;font-size:13px;color:var(--muted)}
+.lbl{font-size:14px;color:var(--muted)}
+h2{font-family:"LM Roman 12","Latin Modern Roman",serif;font-weight:400;font-size:23px;line-height:1.1}
+.sec{margin-top:34px}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.hair{border-top:1px solid var(--rule)}
+.dash{border-top:1px dashed var(--rule)}
+.hero-n{font-size:84px;line-height:.9;letter-spacing:-.035em;display:flex;align-items:baseline;gap:10px;margin-top:10px}
+.hero-n .u{font-family:"LM Roman 12",serif;font-size:26px;letter-spacing:0;color:var(--muted);font-style:italic}
+.split{display:grid;grid-template-columns:1fr auto;margin-top:22px;border-top:1px solid var(--rule)}
+.split>div{padding-top:12px}
+.split>div+div{border-left:1px solid var(--rule);padding-left:18px}
+.legend{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:10px;margin-top:16px}
+.lg{display:flex;align-items:center;gap:8px;font-size:14px;min-width:0}
+.lg .dots{flex:1;border-bottom:1.5px dotted var(--rule);transform:translateY(-4px);min-width:8px}
+.lg .mono{font-size:14px;color:var(--ink2)}
+.row{display:flex;align-items:baseline;justify-content:space-between;padding:11px 0}
+.row .mono{font-size:16px}
+.acct{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;margin-top:12px}
+.acct div{font-size:12.5px;color:var(--muted)}
+.acct .mono{display:block;font-size:14.5px;color:var(--ink);margin-top:2px}
+.note{display:flex;align-items:center;gap:14px;padding:14px 0;min-height:72px}
+.note .t{font-size:16px;font-weight:500}
+.note .s{font-size:13px;color:var(--muted);margin-top:2px}
+.note .amt{font-size:16px;text-align:right}
+.stamp{display:inline-block;border:1.6px solid currentColor;border-radius:4px;padding:2px 7px 1px;font-family:"Latin Modern Mono Caps","Latin Modern Mono",monospace;font-size:12px;letter-spacing:.06em;word-spacing:-.3em;white-space:nowrap;margin-top:6px}
+.stamp.d{color:var(--dng);transform:rotate(-4deg)}
+.stamp.s{color:var(--sig)}
+.receipt{position:relative;margin:16px 6px 0;background:var(--paper2);box-shadow:var(--shadow);padding:22px 20px 26px}
+.edge{position:absolute;left:0;width:100%;height:10px;color:var(--paper2)}
+.edge.top{top:-9px}.edge.bot{bottom:-9px;transform:scaleY(-1)}
+.rc-head{text-align:center}
+.rc-head .serif{font-size:22px;font-style:italic}
+.rc-head .mono{font-size:12px;color:var(--muted);margin-top:2px}
+.tx{display:flex;align-items:center;gap:12px;padding:12px 0;min-height:56px}
+.tx .t{font-size:15.5px;font-weight:500}
+.tx .s{font-size:12.5px;color:var(--muted)}
+.tx .a{margin-left:auto;font-size:16px}
+.pos{color:var(--pos)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 4px;font-size:14px}
+.more{display:flex;justify-content:center;align-items:center;gap:6px;color:var(--sig);font-weight:600;font-size:15px;min-height:44px;margin-top:6px}
+/* tab bar pinned to page bottom */
+.tabbar{margin-top:auto;padding-top:28px}
+.tabbar nav{border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(5,1fr);align-items:start;padding:0 6px 30px;background:var(--bg);position:relative}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--muted);padding-top:10px;min-height:56px;position:relative}
+.tab.on{color:var(--ink);font-weight:600}
+.tab.on:before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:3px;background:var(--sig)}
+.fab{width:62px;height:62px;border-radius:50%;background:var(--sig);color:var(--sig-ink);display:grid;place-items:center;margin:-20px auto 0;box-shadow:0 0 0 6px var(--bg)}
+.homebar{height:5px;width:134px;border-radius:3px;background:var(--ink);position:absolute;left:50%;margin-left:-67px;bottom:8px}
+/* sheet */
+.dimtop{position:relative;height:150px;overflow:hidden}
+.dimtop:after{content:"";position:absolute;inset:0;background:var(--dim)}
+.sheet{position:relative;flex:1;background:var(--paper2);margin-top:-6px;padding:18px 22px 34px;display:flex;flex-direction:column}
+.sheet .edge.top{top:-9px}
+.types{display:flex;align-items:flex-end;gap:24px;border-bottom:1px solid var(--rule);margin-top:4px}
+.types>div{padding:10px 0 12px;font-size:16px;color:var(--muted);position:relative;min-height:44px}
+.types>.on{color:var(--ink);font-weight:600}
+.types>.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--sig)}
+.amtrow{display:flex;align-items:flex-end;justify-content:space-between;margin-top:18px}
+.amt-big{white-space:nowrap;font-size:80px;line-height:.9;letter-spacing:-.035em;display:flex;align-items:baseline;gap:8px}
+.amt-big .u{font-family:"LM Roman 12",serif;font-size:26px;font-style:italic;color:var(--muted);letter-spacing:0}
+.amt-big .caret{width:2px;height:58px;background:var(--sig);align-self:center;margin-left:-2px}
+.cur{display:flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;font-size:13px;font-weight:600}
+.cur div{padding:0 12px;min-height:34px;display:grid;place-items:center;color:var(--muted)}
+.cur .on{background:var(--ink);color:var(--paper2)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.cats div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12.5px;color:var(--ink2)}
+.cats .on{background:var(--ink);color:var(--paper2);font-weight:600}
+.fields{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;margin-top:16px}
+.fld{border-bottom:1.5px dotted var(--rule);padding-bottom:6px;min-height:48px}
+.fld .k{font-size:12px;color:var(--muted)}
+.fld .v{font-size:15px;font-weight:600;display:flex;align-items:center;gap:4px;margin-top:2px;white-space:nowrap}
+.fld .v.ph{color:var(--muted);font-weight:400;font-style:italic}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px}
+.keys div{min-height:62px;display:grid;place-items:center;font-size:32px;border-bottom:1px solid var(--rule2)}
+.keys div:nth-child(3n+2){border-left:1px solid var(--rule2);border-right:1px solid var(--rule2)}
+.keys div:nth-last-child(-n+3){border-bottom:0}
+.save{margin-top:16px;min-height:60px;border-radius:6px;background:var(--sig);color:var(--sig-ink);display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:17px;font-weight:600}
+.save .mono{font-size:17px}
+</style></head>
+<body class="">
+
+
+<div class="status"><span class="clock">9:41</span><span class="sb">
+  <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+  <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0M4 7a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1" fill="currentColor" stroke="none"/></svg>
+  <svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="23.8" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".4"/></svg>
+</span></div>
+<div class="mast">
+  <div class="ibtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 6l-6 6 6 6"/></svg></div>
+  <h1 class="serif"><span>Noyabr</span><span class="y">2026</span></h1>
+  <div class="ibtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 6l6 6-6 6"/></svg></div>
+  <div class="ibtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M4 7h9M17 7h3M4 17h4M12 17h8"/><circle cx="15" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></div>
+</div>
+<hr class="rule2">
+<div class="dateline"><span>16-noyabr, dushanba</span><span>Oy tugashiga 15 kun</span></div>
+
+<div class="wrap">
+  <section style="margin-top:26px">
+    <div class="lbl">Bugun yana sarflash mumkin</div>
+    <div class="hero-n disp"><span>186 000</span><span class="u">soʻm</span></div>
+    <div class="split">
+      <div><div class="lbl">Oy oxirigacha qoldi</div><div class="mono" style="font-size:22px;margin-top:2px">2 800 000 <span class="su">soʻm</span></div></div>
+      <div><div class="lbl">Kun</div><div class="mono" style="font-size:22px;margin-top:2px">15</div></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="sechead"><h2>Oylik byudjet</h2><span class="mono" style="font-size:13.5px;color:var(--muted)">9 000 000 <span class="su">soʻm</span></span></div>
+    <svg width="346" height="78" viewBox="0 0 346 78" style="margin-top:16px;overflow:visible">
+<defs>
+  <pattern id="p-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="5" fill="var(--ink)"/></pattern>
+  <pattern id="p-dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="var(--ink)"/></pattern>
+  <pattern id="p-cross" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H6M0 0V6" stroke="var(--ink)" stroke-width="1.6"/></pattern>
+  <pattern id="p-vert" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1.6" height="4" fill="var(--ink)"/></pattern>
+</defs><rect x="0.0" y="22" width="80.8" height="26" fill="var(--ink)"/><rect x="82.3" y="22" width="51.6" height="26" fill="url(#p-hatch)"/><rect x="135.3" y="22" width="35.4" height="26" fill="url(#p-vert)"/><rect x="172.2" y="22" width="30.0" height="26" fill="url(#p-dots)"/><rect x="203.8" y="22" width="21.2" height="26" fill="url(#p-cross)"/><rect x="226.4" y="22" width="10.4" height="26" fill="var(--muted)"/><rect x="239.1" y="22.75" width="106.1" height="24.5" fill="var(--sig-soft)" stroke="var(--sig)" stroke-width="1.5"/><text x="292.2" y="39.5" text-anchor="middle" font-family="Latin Modern Mono" word-spacing="-2.5" font-size="12.5" font-weight="700" fill="var(--sig)">2,8 mln qoldi</text><path d="M238.4 15V51" stroke="var(--ink)" stroke-width="1.5"/><text x="234.4" y="13" text-anchor="end" font-family="Latin Modern Mono" word-spacing="-2.5" font-size="12.5" fill="var(--ink)">6,2 mln sarflandi</text><path d="M0.8 52v8" stroke="var(--ink2)" stroke-width="1"/><text x="0.0" y="73" text-anchor="start" font-family="Latin Modern Mono" word-spacing="-2.5" font-size="12" fill="var(--muted)">0</text><path d="M19.2 52v4" stroke="var(--ink2)" stroke-width="1"/><path d="M38.4 52v8" stroke="var(--ink2)" stroke-width="1"/><path d="M57.7 52v4" stroke="var(--ink2)" stroke-width="1"/><path d="M76.9 52v8" stroke="var(--ink2)" stroke-width="1"/><path d="M96.1 52v4" stroke="var(--ink2)" stroke-width="1"/><path d="M115.3 52v8" stroke="var(--ink2)" stroke-width="1"/><text x="115.3" y="73" text-anchor="middle" font-family="Latin Modern Mono" word-spacing="-2.5" font-size="12" fill="var(--muted)">3</text><path d="M134.6 52v4" stroke="var(--ink2)" stroke-width="1"/><path d="M153.8 52v8" stroke="var(--ink2)" stroke-width="1"/><path d="M173.0 52v4" stroke="var(--ink2)" stroke-width="1"/><path d="M192.2 52v8" stroke="var(--ink2)" stroke-width="1"/><path d="M211.4 52v4" stroke="var(--ink2)" stroke-width="1"/><path d="M230.7 52v8" stroke="var(--ink2)" stroke-width="1"/><text x="230.7" y="73" text-anchor="middle" font-family="Latin Modern Mono" word-spacing="-2.5" font-size="12" fill="var(--muted)">6</text><path d="M249.9 52v4" stroke="var(--ink2)" stroke-width="1"/><path d="M269.1 52v8" stroke="var(--ink2)" stroke-width="1"/><path d="M288.3 52v4" stroke="var(--ink2)" stroke-width="1"/><path d="M307.6 52v8" stroke="var(--ink2)" stroke-width="1"/><path d="M326.8 52v4" stroke="var(--ink2)" stroke-width="1"/><path d="M345.3 52v8" stroke="var(--ink2)" stroke-width="1"/><text x="346.0" y="73" text-anchor="end" font-family="Latin Modern Mono" word-spacing="-2.5" font-size="12" fill="var(--muted)">9 mln</text></svg>
+    <div class="legend"><div class="lg"><svg width="14" height="14" viewBox="0 0 14 14">
+<defs>
+  <pattern id="p-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="5" fill="var(--ink)"/></pattern>
+  <pattern id="p-dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="var(--ink)"/></pattern>
+  <pattern id="p-cross" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H6M0 0V6" stroke="var(--ink)" stroke-width="1.6"/></pattern>
+  <pattern id="p-vert" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1.6" height="4" fill="var(--ink)"/></pattern>
+</defs><rect x=".5" y=".5" width="13" height="13" fill="var(--ink)" stroke="var(--ink)" stroke-width="1"/></svg><span>Oziq-ovqat</span><span class="dots"></span><span class="mono">35%</span></div><div class="lg"><svg width="14" height="14" viewBox="0 0 14 14">
+<defs>
+  <pattern id="p-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="5" fill="var(--ink)"/></pattern>
+  <pattern id="p-dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="var(--ink)"/></pattern>
+  <pattern id="p-cross" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H6M0 0V6" stroke="var(--ink)" stroke-width="1.6"/></pattern>
+  <pattern id="p-vert" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1.6" height="4" fill="var(--ink)"/></pattern>
+</defs><rect x=".5" y=".5" width="13" height="13" fill="url(#p-hatch)" stroke="var(--ink)" stroke-width="1"/></svg><span>Uy/kommunal</span><span class="dots"></span><span class="mono">22%</span></div><div class="lg"><svg width="14" height="14" viewBox="0 0 14 14">
+<defs>
+  <pattern id="p-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="5" fill="var(--ink)"/></pattern>
+  <pattern id="p-dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="var(--ink)"/></pattern>
+  <pattern id="p-cross" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H6M0 0V6" stroke="var(--ink)" stroke-width="1.6"/></pattern>
+  <pattern id="p-vert" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1.6" height="4" fill="var(--ink)"/></pattern>
+</defs><rect x=".5" y=".5" width="13" height="13" fill="url(#p-vert)" stroke="var(--ink)" stroke-width="1"/></svg><span>Transport</span><span class="dots"></span><span class="mono">15%</span></div><div class="lg"><svg width="14" height="14" viewBox="0 0 14 14">
+<defs>
+  <pattern id="p-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="5" fill="var(--ink)"/></pattern>
+  <pattern id="p-dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="var(--ink)"/></pattern>
+  <pattern id="p-cross" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H6M0 0V6" stroke="var(--ink)" stroke-width="1.6"/></pattern>
+  <pattern id="p-vert" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1.6" height="4" fill="var(--ink)"/></pattern>
+</defs><rect x=".5" y=".5" width="13" height="13" fill="url(#p-dots)" stroke="var(--ink)" stroke-width="1"/></svg><span>Kafe</span><span class="dots"></span><span class="mono">13%</span></div><div class="lg"><svg width="14" height="14" viewBox="0 0 14 14">
+<defs>
+  <pattern id="p-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="5" fill="var(--ink)"/></pattern>
+  <pattern id="p-dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="var(--ink)"/></pattern>
+  <pattern id="p-cross" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H6M0 0V6" stroke="var(--ink)" stroke-width="1.6"/></pattern>
+  <pattern id="p-vert" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1.6" height="4" fill="var(--ink)"/></pattern>
+</defs><rect x=".5" y=".5" width="13" height="13" fill="url(#p-cross)" stroke="var(--ink)" stroke-width="1"/></svg><span>Boshqa</span><span class="dots"></span><span class="mono">10%</span></div><div class="lg"><svg width="14" height="14" viewBox="0 0 14 14">
+<defs>
+  <pattern id="p-hatch" width="5" height="5" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="2" height="5" fill="var(--ink)"/></pattern>
+  <pattern id="p-dots" width="4" height="4" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.05" fill="var(--ink)"/></pattern>
+  <pattern id="p-cross" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><path d="M0 0H6M0 0V6" stroke="var(--ink)" stroke-width="1.6"/></pattern>
+  <pattern id="p-vert" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="1.6" height="4" fill="var(--ink)"/></pattern>
+</defs><rect x=".5" y=".5" width="13" height="13" fill="var(--muted)" stroke="var(--ink)" stroke-width="1"/></svg><span>Aloqa</span><span class="dots"></span><span class="mono">5%</span></div></div>
+  </section>
+
+  <section class="sec">
+    <div class="sechead"><h2>Eslatmalar</h2><span class="lbl">2 ta</span></div>
+    <div class="hair" style="margin-top:10px"></div>
+    <div class="note">
+      <div style="flex:1;min-width:0"><div class="t">Ali Karimov</div><div class="s">Qaytarishi kerak edi: 14-noyabr</div></div>
+      <div style="text-align:right"><div class="amt mono">1 200 000</div><span class="stamp d">2 kun oʻtdi</span></div>
+    </div>
+    <div class="dash"></div>
+    <div class="note">
+      <div style="flex:1;min-width:0"><div class="t">Avtokredit</div><div class="s">Kredit toʻlovi: 20-noyabr</div></div>
+      <div style="text-align:right"><div class="amt mono">1 176 986</div><span class="stamp s">4 kun qoldi</span></div>
+    </div>
+    <div class="hair"></div>
+    <div class="row" style="padding:12px 0 0"><span class="lbl">Qarzlar sofi <span style="font-size:12.5px">(faqat odamlar bilan)</span></span><span class="mono pos" style="font-size:15px">+1 700 000</span></div>
+  </section>
+
+  <section class="sec">
+    <div class="sechead"><h2>Hisoblar</h2><span class="mono" style="font-size:20px">8 740 000</span></div>
+    <div class="acct">
+      <div>Naqd<span class="mono">1 250 000</span></div>
+      <div>Humo<span class="mono">4 120 000</span></div>
+      <div>Uzcard<span class="mono">1 840 000</span></div>
+      <div>Dollar<span class="mono">$120</span></div>
+    </div>
+    <div class="hair" style="margin-top:14px"></div>
+    <div class="row"><span>Noyabr kirimi</span><span class="mono pos">+11 500 000</span></div>
+    <div class="dash"></div>
+    <div class="row"><span>Noyabr chiqimi</span><span class="mono">−6 200 000</span></div>
+  </section>
+
+  <section class="sec">
+    <div class="receipt">
+      <svg class="edge top" viewBox="0 0 390 10" preserveAspectRatio="none" width="100%" height="10"><path d="M0 10 L5 1 L10 10 L15 1 L20 10 L25 1 L30 10 L35 1 L40 10 L45 1 L50 10 L55 1 L60 10 L65 1 L70 10 L75 1 L80 10 L85 1 L90 10 L95 1 L100 10 L105 1 L110 10 L115 1 L120 10 L125 1 L130 10 L135 1 L140 10 L145 1 L150 10 L155 1 L160 10 L165 1 L170 10 L175 1 L180 10 L185 1 L190 10 L195 1 L200 10 L205 1 L210 10 L215 1 L220 10 L225 1 L230 10 L235 1 L240 10 L245 1 L250 10 L255 1 L260 10 L265 1 L270 10 L275 1 L280 10 L285 1 L290 10 L295 1 L300 10 L305 1 L310 10 L315 1 L320 10 L325 1 L330 10 L335 1 L340 10 L345 1 L350 10 L355 1 L360 10 L365 1 L370 10 L375 1 L380 10 L385 1 L390 10 Z" fill="currentColor"/></svg>
+      <div class="rc-head"><div class="serif">Soʻnggi yozuvlar</div><div class="mono">16.11.2026</div></div>
+      <div class="dash" style="margin-top:14px"></div>
+      <div class="tx"><div><div class="t">Korzinka</div><div class="s">Humo, 14:20</div></div><div class="a mono">−186 000</div></div><div class="dash"></div><div class="tx"><div><div class="t">Yandex Go</div><div class="s">Humo, 09:05</div></div><div class="a mono">−32 000</div></div><div class="dash"></div><div class="tx"><div><div class="t">Kofe</div><div class="s">Naqd, 08:40</div></div><div class="a mono">−38 000</div></div>
+      <div class="tot" style="border-top:1px solid var(--ink)"><span>Bugun jami</span><span class="mono" style="font-size:16px;font-weight:700">−256 000</span></div>
+      <div class="dash" style="margin-top:12px"></div>
+      <div class="tx"><div><div class="t">Frilans loyiha</div><div class="s">Uzcard, kecha 18:12</div></div><div class="a mono pos">+2 500 000</div></div>
+      <div class="dash"></div>
+      <div class="more">Barcha yozuvlar <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 6l6 6-6 6"/></svg></div>
+      <svg class="edge bot" viewBox="0 0 390 10" preserveAspectRatio="none" width="100%" height="10"><path d="M0 10 L5 1 L10 10 L15 1 L20 10 L25 1 L30 10 L35 1 L40 10 L45 1 L50 10 L55 1 L60 10 L65 1 L70 10 L75 1 L80 10 L85 1 L90 10 L95 1 L100 10 L105 1 L110 10 L115 1 L120 10 L125 1 L130 10 L135 1 L140 10 L145 1 L150 10 L155 1 L160 10 L165 1 L170 10 L175 1 L180 10 L185 1 L190 10 L195 1 L200 10 L205 1 L210 10 L215 1 L220 10 L225 1 L230 10 L235 1 L240 10 L245 1 L250 10 L255 1 L260 10 L265 1 L270 10 L275 1 L280 10 L285 1 L290 10 L295 1 L300 10 L305 1 L310 10 L315 1 L320 10 L325 1 L330 10 L335 1 L340 10 L345 1 L350 10 L355 1 L360 10 L365 1 L370 10 L375 1 L380 10 L385 1 L390 10 Z" fill="currentColor"/></svg>
+    </div>
+  </section>
+</div>
+<div class="tabbar"><nav><div class="tab on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span>Asosiy</span></div><div class="tab "><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="8"/><path d="M12 8v4.2l2.8 1.8"/></svg><span>Tarix</span></div><div><div class="fab"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14M5 12h14"/></svg></div></div><div class="tab "><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3.1 2.8-5 5.5-5s4.9 1.9 5.5 5"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8"/><path d="M17 14.8c1.8.6 3 2.2 3.4 4.7"/></svg><span>Qarzlar</span></div><div class="tab "><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M3.5 9.5L12 4.5l8.5 5"/><path d="M5.5 10.5v7M10 10.5v7M14 10.5v7M18.5 10.5v7M3.5 19.5h17"/></svg><span>Kreditlar</span></div><div class="homebar"></div></nav></div>
+</body></html>

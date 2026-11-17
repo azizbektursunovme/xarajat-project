@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tez kiritish</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#121110;--paper2:#1C1A17;--ink:#EDE7DA;--ink2:#C9C2B3;--muted:#9C9585;--rule:#3B3731;--rule2:#2C2925;
+    --sig:#8E9CFF;--sig-ink:#121110;--sig-soft:rgba(142,156,255,.12);--dng:#FF7C67;--pos:#7FD39A;--dim:rgba(0,0,0,.6);--shadow:0 0 0 1px #2A2723}
+html,body{background:var(--bg)}
+body{width:390px;min-height:844px;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased}
+svg{display:block;flex:none}
+.su{font-family:Inter,sans-serif;word-spacing:0;font-size:.82em;opacity:.8}
+.serif{font-family:"LM Roman 12","Latin Modern Roman",Georgia,serif;font-weight:400}
+.disp{font-family:"LM Roman 17","Latin Modern Roman",Georgia,serif;font-weight:400}
+.mono{font-family:"Latin Modern Mono","LM Mono 10","Courier",monospace;font-variant-numeric:tabular-nums;white-space:nowrap;word-spacing:-.32em}
+.status{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 32px;font-size:15px;font-weight:600}
+.status .sb{display:flex;gap:6px;align-items:center}
+.wrap{padding:0 22px}
+.ibtn{width:44px;height:44px;display:grid;place-items:center;color:var(--ink2);border-radius:50%}
+.mast{display:flex;align-items:center;padding:6px 10px 0 10px}
+.mast h1{font-size:30px;line-height:1;letter-spacing:-.01em;flex:1;display:flex;align-items:baseline;gap:8px;padding-left:2px}
+.mast h1 .y{font-size:18px;color:var(--muted)}
+.rule2{border:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);height:4px;margin:10px 22px 0}
+.dateline{display:flex;justify-content:space-between;padding:8px 22px 0;font-size:13px;color:var(--muted)}
+.lbl{font-size:14px;color:var(--muted)}
+h2{font-family:"LM Roman 12","Latin Modern Roman",serif;font-weight:400;font-size:23px;line-height:1.1}
+.sec{margin-top:34px}
+.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.hair{border-top:1px solid var(--rule)}
+.dash{border-top:1px dashed var(--rule)}
+.hero-n{font-size:84px;line-height:.9;letter-spacing:-.035em;display:flex;align-items:baseline;gap:10px;margin-top:10px}
+.hero-n .u{font-family:"LM Roman 12",serif;font-size:26px;letter-spacing:0;color:var(--muted);font-style:italic}
+.split{display:grid;grid-template-columns:1fr auto;margin-top:22px;border-top:1px solid var(--rule)}
+.split>div{padding-top:12px}
+.split>div+div{border-left:1px solid var(--rule);padding-left:18px}
+.legend{display:grid;grid-template-columns:1fr 1fr;column-gap:24px;row-gap:10px;margin-top:16px}
+.lg{display:flex;align-items:center;gap:8px;font-size:14px;min-width:0}
+.lg .dots{flex:1;border-bottom:1.5px dotted var(--rule);transform:translateY(-4px);min-width:8px}
+.lg .mono{font-size:14px;color:var(--ink2)}
+.row{display:flex;align-items:baseline;justify-content:space-between;padding:11px 0}
+.row .mono{font-size:16px}
+.acct{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;margin-top:12px}
+.acct div{font-size:12.5px;color:var(--muted)}
+.acct .mono{display:block;font-size:14.5px;color:var(--ink);margin-top:2px}
+.note{display:flex;align-items:center;gap:14px;padding:14px 0;min-height:72px}
+.note .t{font-size:16px;font-weight:500}
+.note .s{font-size:13px;color:var(--muted);margin-top:2px}
+.note .amt{font-size:16px;text-align:right}
+.stamp{display:inline-block;border:1.6px solid currentColor;border-radius:4px;padding:2px 7px 1px;font-family:"Latin Modern Mono Caps","Latin Modern Mono",monospace;font-size:12px;letter-spacing:.06em;word-spacing:-.3em;white-space:nowrap;margin-top:6px}
+.stamp.d{color:var(--dng);transform:rotate(-4deg)}
+.stamp.s{color:var(--sig)}
+.receipt{position:relative;margin:16px 6px 0;background:var(--paper2);box-shadow:var(--shadow);padding:22px 20px 26px}
+.edge{position:absolute;left:0;width:100%;height:10px;color:var(--paper2)}
+.edge.top{top:-9px}.edge.bot{bottom:-9px;transform:scaleY(-1)}
+.rc-head{text-align:center}
+.rc-head .serif{font-size:22px;font-style:italic}
+.rc-head .mono{font-size:12px;color:var(--muted);margin-top:2px}
+.tx{display:flex;align-items:center;gap:12px;padding:12px 0;min-height:56px}
+.tx .t{font-size:15.5px;font-weight:500}
+.tx .s{font-size:12.5px;color:var(--muted)}
+.tx .a{margin-left:auto;font-size:16px}
+.pos{color:var(--pos)}
+.tot{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 4px;font-size:14px}
+.more{display:flex;justify-content:center;align-items:center;gap:6px;color:var(--sig);font-weight:600;font-size:15px;min-height:44px;margin-top:6px}
+/* tab bar pinned to page bottom */
+.tabbar{margin-top:auto;padding-top:28px}
+.tabbar nav{border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(5,1fr);align-items:start;padding:0 6px 30px;background:var(--bg);position:relative}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11.5px;color:var(--muted);padding-top:10px;min-height:56px;position:relative}
+.tab.on{color:var(--ink);font-weight:600}
+.tab.on:before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:3px;background:var(--sig)}
+.fab{width:62px;height:62px;border-radius:50%;background:var(--sig);color:var(--sig-ink);display:grid;place-items:center;margin:-20px auto 0;box-shadow:0 0 0 6px var(--bg)}
+.homebar{height:5px;width:134px;border-radius:3px;background:var(--ink);position:absolute;left:50%;margin-left:-67px;bottom:8px}
+/* sheet */
+.dimtop{position:relative;height:150px;overflow:hidden}
+.dimtop:after{content:"";position:absolute;inset:0;background:var(--dim)}
+.sheet{position:relative;flex:1;background:var(--paper2);margin-top:-6px;padding:18px 22px 34px;display:flex;flex-direction:column}
+.sheet .edge.top{top:-9px}
+.types{display:flex;align-items:flex-end;gap:24px;border-bottom:1px solid var(--rule);margin-top:4px}
+.types>div{padding:10px 0 12px;font-size:16px;color:var(--muted);position:relative;min-height:44px}
+.types>.on{color:var(--ink);font-weight:600}
+.types>.on:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;background:var(--sig)}
+.amtrow{display:flex;align-items:flex-end;justify-content:space-between;margin-top:18px}
+.amt-big{white-space:nowrap;font-size:80px;line-height:.9;letter-spacing:-.035em;display:flex;align-items:baseline;gap:8px}
+.amt-big .u{font-family:"LM Roman 12",serif;font-size:26px;font-style:italic;color:var(--muted);letter-spacing:0}
+.amt-big .caret{width:2px;height:58px;background:var(--sig);align-self:center;margin-left:-2px}
+.cur{display:flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden;font-size:13px;font-weight:600}
+.cur div{padding:0 12px;min-height:34px;display:grid;place-items:center;color:var(--muted)}
+.cur .on{background:var(--ink);color:var(--paper2)}
+.cats{display:grid;grid-template-columns:repeat(4,1fr);margin-top:16px;border-top:1px solid var(--rule);border-left:1px solid var(--rule)}
+.cats div{border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);min-height:64px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:12.5px;color:var(--ink2)}
+.cats .on{background:var(--ink);color:var(--paper2);font-weight:600}
+.fields{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:14px;margin-top:16px}
+.fld{border-bottom:1.5px dotted var(--rule);padding-bottom:6px;min-height:48px}
+.fld .k{font-size:12px;color:var(--muted)}
+.fld .v{font-size:15px;font-weight:600;display:flex;align-items:center;gap:4px;margin-top:2px;white-space:nowrap}
+.fld .v.ph{color:var(--muted);font-weight:400;font-style:italic}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);margin-top:18px}
+.keys div{min-height:62px;display:grid;place-items:center;font-size:32px;border-bottom:1px solid var(--rule2)}
+.keys div:nth-child(3n+2){border-left:1px solid var(--rule2);border-right:1px solid var(--rule2)}
+.keys div:nth-last-child(-n+3){border-bottom:0}
+.save{margin-top:16px;min-height:60px;border-radius:6px;background:var(--sig);color:var(--sig-ink);display:flex;align-items:center;justify-content:space-between;padding:0 22px;font-size:17px;font-weight:600}
+.save .mono{font-size:17px}
+</style></head>
+<body class="">
+
+<div class="dimtop">
+  
+<div class="status"><span class="clock">9:41</span><span class="sb">
+  <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+  <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0M4 7a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1" fill="currentColor" stroke="none"/></svg>
+  <svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="23.8" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".4"/></svg>
+</span></div>
+  <div class="mast">
+    <div class="ibtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 6l-6 6 6 6"/></svg></div>
+    <h1 class="serif"><span>Noyabr</span><span class="y">2026</span></h1>
+    <div class="ibtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 6l6 6-6 6"/></svg></div>
+    <div class="ibtn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" ><path d="M4 7h9M17 7h3M4 17h4M12 17h8"/><circle cx="15" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></div>
+  </div>
+  <hr class="rule2">
+</div>
+<div class="sheet">
+  <svg class="edge top" viewBox="0 0 390 10" preserveAspectRatio="none" width="100%" height="10"><path d="M0 10 L5 1 L10 10 L15 1 L20 10 L25 1 L30 10 L35 1 L40 10 L45 1 L50 10 L55 1 L60 10 L65 1 L70 10 L75 1 L80 10 L85 1 L90 10 L95 1 L100 10 L105 1 L110 10 L115 1 L120 10 L125 1 L130 10 L135 1 L140 10 L145 1 L150 10 L155 1 L160 10 L165 1 L170 10 L175 1 L180 10 L185 1 L190 10 L195 1 L200 10 L205 1 L210 10 L215 1 L220 10 L225 1 L230 10 L235 1 L240 10 L245 1 L250 10 L255 1 L260 10 L265 1 L270 10 L275 1 L280 10 L285 1 L290 10 L295 1 L300 10 L305 1 L310 10 L315 1 L320 10 L325 1 L330 10 L335 1 L340 10 L345 1 L350 10 L355 1 L360 10 L365 1 L370 10 L375 1 L380 10 L385 1 L390 10 Z" fill="currentColor"/></svg>
+  <div class="types"><div class="on">Chiqim</div><div>Kirim</div><div>Oʻtkazma</div><div class="cur" style="margin:0 0 8px auto;padding:0;min-height:0"><div class="on">UZS</div><div>USD</div></div></div>
+  <div class="amtrow">
+    <div class="amt-big disp"><span>45 000</span><span class="caret"></span><span class="u">soʻm</span></div>
+  </div>
+  <div style="font-size:13.5px;color:var(--muted);margin-top:10px">Kafe limitidan <span class="mono" style="color:var(--ink)">35 000</span> soʻm qoladi</div>
+  <div class="cats"><div class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 4.5h2.2l2 10a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8l1.4-6.5H6"/><circle cx="9.5" cy="19" r="1.2"/><circle cx="16.5" cy="19" r="1.2"/></svg><span>Oziq-ovqat</span></div><div class="on"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 9h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.2a2.3 2.3 0 0 1 0 4.6H16"/><path d="M9 3.5v2.5M12.5 3.5v2.5"/></svg><span>Kafe</span></div><div class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M4.5 13.5l1.7-4.4A2 2 0 0 1 8.1 7.8h7.8a2 2 0 0 1 1.9 1.3l1.7 4.4"/><rect x="3.5" y="13.5" width="17" height="4.5" rx="1.2"/><path d="M6.5 18v1.5M17.5 18v1.5"/></svg><span>Transport</span></div><div class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M3.5 11.5L12 5l8.5 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg><span>Uy</span></div><div class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><rect x="7" y="3" width="10" height="18" rx="2.2"/><path d="M11 18h2"/></svg><span>Aloqa</span></div><div class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 19s-7-4.2-7-9.4A3.7 3.7 0 0 1 12 7.6a3.7 3.7 0 0 1 7 2C19 14.8 12 19 12 19z"/></svg><span>Sogʻliq</span></div><div class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 4.5L4.5 7l1.8 3.6L8 9.8V19.5h8V9.8l1.7.8L19.5 7 15 4.5c-.5 1.4-1.6 2.2-3 2.2s-2.5-.8-3-2.2z"/></svg><span>Kiyim</span></div><div class=""><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><rect x="4.5" y="4.5" width="6" height="6" rx="1.5"/><rect x="13.5" y="4.5" width="6" height="6" rx="1.5"/><rect x="4.5" y="13.5" width="6" height="6" rx="1.5"/><rect x="13.5" y="13.5" width="6" height="6" rx="1.5"/></svg><span>Boshqa</span></div></div>
+  <div class="fields">
+    <div class="fld"><div class="k">Hisob</div><div class="v">Humo karta <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 10l5 5 5-5"/></svg></div></div>
+    <div class="fld"><div class="k">Sana</div><div class="v">Bugun <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M7 10l5 5 5-5"/></svg></div></div>
+    <div class="fld"><div class="k">Izoh</div><div class="v ph">yozish</div></div>
+  </div>
+  <div class="keys"><div class="serif">1</div><div class="serif">2</div><div class="serif">3</div><div class="serif">4</div><div class="serif">5</div><div class="serif">6</div><div class="serif">7</div><div class="serif">8</div><div class="serif">9</div><div class="serif">000</div><div class="serif">0</div><div class=""><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 5.5h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9L3.5 12z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/></svg></div></div>
+  <div class="save"><span>Saqlash</span><span class="mono">−45 000 <span class="su">soʻm</span></span></div>
+  <div class="homebar" style="position:relative;left:auto;margin:22px auto 0;bottom:auto"></div>
+</div>
+</body></html>

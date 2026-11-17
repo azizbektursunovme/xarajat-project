@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Qoʻshish</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#F7F6F2; --card:#FFFFFF; --line:#E8E6E0; --line-2:#F0EEE9; --track:#ECEAE4;
+  --ink:#111111; --ink-2:#3A3935; --muted:#6E6C66; --faint:#A3A19A;
+  --accent:#1D5C4B; --accent-soft:#E6EFEB; --accent-line:#C9DDD5;
+  --danger:#B4372B; --danger-soft:#FBEAE7;
+  --r-lg:16px; --r-md:12px; --r-sm:10px;
+}
+html,body{background:var(--bg)}
+body{position:relative;width:390px;min-height:844px;font-family:Inter,system-ui,sans-serif;color:var(--ink);
+  font-size:15px;line-height:1.4;-webkit-font-smoothing:antialiased;padding-bottom:120px}
+body.sheet-open{height:844px;overflow:hidden;padding-bottom:0}
+svg{display:block;flex:none}
+.num{font-variant-numeric:tabular-nums;white-space:nowrap}
+.disp{font-family:"Inter Display",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:-0.03em}
+.muted{color:var(--muted)} .faint{color:var(--faint)} .acc{color:var(--accent)} .dng{color:var(--danger)}
+.wrap{padding:0 20px}
+.stack>*+*{margin-top:16px}
+
+/* status bar */
+.status{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 32px;font-size:15px;font-weight:600}
+.status .sb{display:flex;gap:6px;align-items:center}
+
+/* headers */
+.topbar{height:56px;display:flex;align-items:center;justify-content:space-between;padding:0 12px 0 20px}
+.topbar.nav{padding:0 12px}
+.h1{font-size:28px;font-weight:600;letter-spacing:-0.02em}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:var(--ink)}
+.icon-btn.bordered{border:1px solid var(--line);background:var(--card)}
+.month{display:flex;align-items:center;gap:4px}
+.month .t{font-size:17px;font-weight:600;padding:0 4px;letter-spacing:-0.01em}
+.month .icon-btn{width:32px;height:32px;color:var(--muted)}
+
+/* text */
+.label{font-size:13px;color:var(--muted)}
+.title{font-size:17px;font-weight:600;letter-spacing:-0.01em}
+.sec{display:flex;align-items:baseline;justify-content:space-between;margin:28px 0 12px}
+.link{font-size:13px;font-weight:500;color:var(--accent);display:inline-flex;align-items:center;gap:2px}
+.hero{display:flex;align-items:baseline;gap:8px}
+.hero .v{font-size:44px;line-height:1.05}
+.hero .u{font-size:17px;color:var(--muted);font-weight:500}
+
+/* surfaces */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg)}
+.pad{padding:16px}
+.divide>*+*{border-top:1px solid var(--line-2)}
+
+/* category marker */
+.cat{border-radius:50%;display:grid;place-items:center;flex:none}
+
+/* rows */
+.row{display:flex;align-items:center;gap:12px;padding:12px 16px}
+.row .mid{flex:1;min-width:0}
+.row .t{font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row .s{font-size:13px;color:var(--muted);margin-top:1px;white-space:nowrap}
+.row .r{text-align:right}
+.amt{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.amt.in{color:var(--accent)}
+
+/* chips & badges */
+.chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 12px;border:1px solid var(--line);
+  border-radius:999px;background:var(--card);font-size:13px;white-space:nowrap}
+.chip .n{color:var(--muted)} .chip .a{font-weight:600;font-variant-numeric:tabular-nums}
+.badge{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;font-size:11px;font-weight:600;white-space:nowrap}
+.badge.dng{background:var(--danger-soft);color:var(--danger)}
+.badge.acc{background:var(--accent-soft);color:var(--accent)}
+.badge.grey{background:var(--line-2);color:var(--muted)}
+.tag{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:6px;background:var(--line-2);font-size:12px;color:var(--ink-2);font-weight:500}
+
+/* segmented */
+.seg{display:flex;background:#EDEBE5;border-radius:var(--r-md);padding:3px}
+.seg>div{flex:1;height:34px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font-size:14px;font-weight:500;color:var(--muted);border-radius:9px}
+.seg>div.on{background:var(--card);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+
+/* progress */
+.bar{height:6px;border-radius:3px;background:var(--track);overflow:hidden}
+.bar>i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.bar.thin{height:4px}
+
+/* buttons */
+.btn{height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:15px;font-weight:600;white-space:nowrap}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.secondary{background:var(--card);border:1px solid var(--line);color:var(--ink)}
+.btn.ghost{border:1px dashed #CFCCC4;color:var(--ink-2);background:transparent}
+.btn.sm{height:44px;font-size:14px;border-radius:12px}
+
+/* avatar */
+.ava{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:14px;font-weight:600;flex:none;letter-spacing:0.01em}
+
+/* tab bar */
+.tabbar{position:absolute;left:0;right:0;bottom:0;height:86px;background:rgba(255,255,255,0.97);border-top:1px solid var(--line);
+  display:grid;grid-template-columns:repeat(5,1fr);padding:8px 6px 0;z-index:10}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:500;color:var(--faint)}
+.tab.on{color:var(--accent)}
+.fab{width:52px;height:52px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;margin:-2px auto 0}
+.homebar{position:absolute;left:50%;bottom:8px;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:var(--ink);z-index:11}
+</style></head>
+<body class="sheet-open">
+
+<div style="position:relative;height:844px;overflow:hidden">
+  
+
+<div class="status"><span class="num">9:41</span><span class="sb">
+  <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+  <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0M4 7a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1" fill="currentColor" stroke="none"/></svg>
+  <svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="23.8" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".4"/></svg>
+</span></div>
+<div class="topbar">
+  <div class="month"><div class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 6l-6 6 6 6"/></svg></div><span class="t">Noyabr 2026</span><div class="icon-btn"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 6l6 6-6 6"/></svg></div></div>
+  <div class="icon-btn bordered"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M4 7h9M17 7h3M4 17h4M12 17h8"/><circle cx="15" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></div>
+</div>
+<div class="wrap">
+  <div style="margin-top:12px">
+    <div class="label">Umumiy balans</div>
+    <div class="hero" style="margin-top:6px"><span class="v disp num">8 740 000</span><span class="u">soʻm</span></div>
+  </div>
+  <div style="display:flex;gap:6px;margin-top:16px">
+    <div style="flex:1 1 auto;padding:10px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)"><div style="font-size:12px;color:var(--muted);white-space:nowrap">Naqd</div><div class="num" style="font-size:14px;font-weight:600;margin-top:2px">1 250 000</div></div><div style="flex:1 1 auto;padding:10px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)"><div style="font-size:12px;color:var(--muted);white-space:nowrap">Humo karta</div><div class="num" style="font-size:14px;font-weight:600;margin-top:2px">4 120 000</div></div><div style="flex:1 1 auto;padding:10px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)"><div style="font-size:12px;color:var(--muted);white-space:nowrap">Uzcard</div><div class="num" style="font-size:14px;font-weight:600;margin-top:2px">1 840 000</div></div><div style="flex:1 1 auto;padding:10px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)"><div style="font-size:12px;color:var(--muted);white-space:nowrap">USD</div><div class="num" style="font-size:14px;font-weight:600;margin-top:2px">$120</div></div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:24px">
+    <div class="card pad">
+      <div style="display:flex;align-items:center;gap:6px" class="label"><span class="acc"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14M6 13l6 6 6-6"/></svg></span>Kirim</div>
+      <div class="disp num acc" style="font-size:22px;margin-top:8px">+11 500 000</div>
+    </div>
+    <div class="card pad">
+      <div style="display:flex;align-items:center;gap:6px" class="label"><span><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 19V5M6 11l6-6 6 6"/></svg></span>Chiqim</div>
+      <div class="disp num" style="font-size:22px;margin-top:8px">−6 200 000</div>
+    </div>
+  </div>
+</div>
+  <div style="position:absolute;inset:0;background:rgba(17,17,17,0.42)"></div>
+  <div style="position:absolute;left:0;right:0;bottom:0;background:var(--card);border-radius:24px 24px 0 0;padding:8px 20px 30px">
+    <div style="width:36px;height:4px;border-radius:2px;background:#D9D6CF;margin:0 auto 12px"></div>
+    <div class="seg"><div class="on">Chiqim</div><div>Kirim</div><div>Oʻtkazma</div></div>
+
+    <div style="display:flex;align-items:center;justify-content:space-between;margin:18px 0 14px">
+      <div class="hero" style="gap:8px"><span class="disp num" style="font-size:52px;line-height:1">45&nbsp;000</span><span class="u" style="font-size:20px;color:var(--muted);font-weight:500">soʻm</span></div>
+      <div class="seg" style="padding:2px;border-radius:10px"><div class="on" style="height:28px;width:46px;font-size:12px;font-weight:600;border-radius:8px">UZS</div><div style="height:28px;width:46px;font-size:12px;font-weight:600">USD</div></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:4px"><div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 6px;border-radius:12px;">
+      <div class="cat" style="width:36px;height:36px;background:#C68A2E1A;color:#C68A2E"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 4.5h2.2l2 10a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8l1.4-6.5H6"/><circle cx="9.5" cy="19" r="1.2"/><circle cx="16.5" cy="19" r="1.2"/></svg></div><span style="font-size:11px;font-weight:500;color:var(--ink-2);white-space:nowrap">Oziq-ovqat</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 6px;border-radius:12px;background:var(--accent-soft);box-shadow:inset 0 0 0 1.5px var(--accent)">
+      <div class="cat" style="width:36px;height:36px;background:#B26A4E1A;color:#B26A4E"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 9h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.2a2.3 2.3 0 0 1 0 4.6H16"/><path d="M9 3.5v2.5M12.5 3.5v2.5"/></svg></div><span style="font-size:11px;font-weight:600;color:var(--accent);white-space:nowrap">Kafe</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 6px;border-radius:12px;">
+      <div class="cat" style="width:36px;height:36px;background:#4C76A31A;color:#4C76A3"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M4.5 13.5l1.7-4.4A2 2 0 0 1 8.1 7.8h7.8a2 2 0 0 1 1.9 1.3l1.7 4.4"/><rect x="3.5" y="13.5" width="17" height="4.5" rx="1.2"/><path d="M6.5 18v1.5M17.5 18v1.5"/><circle cx="7.5" cy="15.8" r=".6"/><circle cx="16.5" cy="15.8" r=".6"/></svg></div><span style="font-size:11px;font-weight:500;color:var(--ink-2);white-space:nowrap">Transport</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 6px;border-radius:12px;">
+      <div class="cat" style="width:36px;height:36px;background:#7E68A61A;color:#7E68A6"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M3.5 11.5L12 5l8.5 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg></div><span style="font-size:11px;font-weight:500;color:var(--ink-2);white-space:nowrap">Uy/kommunal</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 6px;border-radius:12px;">
+      <div class="cat" style="width:36px;height:36px;background:#3E8F991A;color:#3E8F99"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><rect x="7" y="3" width="10" height="18" rx="2.2"/><path d="M11 18h2"/></svg></div><span style="font-size:11px;font-weight:500;color:var(--ink-2);white-space:nowrap">Aloqa</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 6px;border-radius:12px;">
+      <div class="cat" style="width:36px;height:36px;background:#B65E7E1A;color:#B65E7E"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 19s-7-4.2-7-9.4A3.7 3.7 0 0 1 12 7.6a3.7 3.7 0 0 1 7 2C19 14.8 12 19 12 19z"/></svg></div><span style="font-size:11px;font-weight:500;color:var(--ink-2);white-space:nowrap">Sogʻliq</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 6px;border-radius:12px;">
+      <div class="cat" style="width:36px;height:36px;background:#857C4C1A;color:#857C4C"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 4.5L4.5 7l1.8 3.6L8 9.8V19.5h8V9.8l1.7.8L19.5 7 15 4.5c-.5 1.4-1.6 2.2-3 2.2s-2.5-.8-3-2.2z"/></svg></div><span style="font-size:11px;font-weight:500;color:var(--ink-2);white-space:nowrap">Kiyim</span></div><div style="display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 0 6px;border-radius:12px;">
+      <div class="cat" style="width:36px;height:36px;background:#8F8C841A;color:#8F8C84"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><rect x="4.5" y="4.5" width="6" height="6" rx="1.5"/><rect x="13.5" y="4.5" width="6" height="6" rx="1.5"/><rect x="4.5" y="13.5" width="6" height="6" rx="1.5"/><rect x="13.5" y="13.5" width="6" height="6" rx="1.5"/></svg></div><span style="font-size:11px;font-weight:500;color:var(--ink-2);white-space:nowrap">Boshqa</span></div></div>
+
+    <div style="display:flex;gap:8px;margin-top:12px">
+      <div style="flex:1.35;min-width:0;border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;align-items:center;gap:8px">
+      <span class="muted"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><rect x="3.5" y="6" width="17" height="12.5" rx="2"/><path d="M3.5 10h17M7 15h3"/></svg></span><div style="min-width:0"><div style="font-size:11px;color:var(--muted)">Hisob</div><div style="font-size:13px;font-weight:600;white-space:nowrap;">Humo karta</div></div></div>
+      <div style="flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;align-items:center;gap:8px">
+      <span class="muted"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><rect x="4" y="5.5" width="16" height="14.5" rx="2"/><path d="M4 10h16M8.5 3.5v4M15.5 3.5v4"/></svg></span><div style="min-width:0"><div style="font-size:11px;color:var(--muted)">Sana</div><div style="font-size:13px;font-weight:600;white-space:nowrap;">Bugun</div></div></div>
+      <div style="flex:1;min-width:0;border:1px solid var(--line);border-radius:12px;padding:8px 10px;display:flex;align-items:center;gap:8px">
+      <span class="muted"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M4.5 19.5h4l10-10-4-4-10 10z"/><path d="M13 7l4 4"/></svg></span><div style="min-width:0"><div style="font-size:11px;color:var(--muted)">Izoh</div><div style="font-size:13px;font-weight:600;white-space:nowrap;color:var(--faint);font-weight:500">Qoʻshish</div></div></div>
+    </div>
+
+    <div style="display:flex;align-items:center;gap:10px;margin-top:10px;height:40px">
+      <span class="muted"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M16.5 3.5l3 3-3 3"/><path d="M4.5 11V9.5a3 3 0 0 1 3-3h12"/><path d="M7.5 20.5l-3-3 3-3"/><path d="M19.5 13v1.5a3 3 0 0 1-3 3h-12"/></svg></span><span style="flex:1;font-size:14px;font-weight:500">Takroriy</span>
+      <span style="width:44px;height:26px;border-radius:13px;background:#E3E1DB;position:relative"><i style="position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15)"></i></span>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px" class="num">
+      <div style="height:46px;display:grid;place-items:center;font-size:22px;font-weight:500;border-radius:12px;background:#F4F3EF;">1</div><div style="height:46px;display:grid;place-items:center;font-size:22px;font-weight:500;border-radius:12px;background:#F4F3EF;">2</div><div style="height:46px;display:grid;place-items:center;font-size:22px;font-weight:500;border-radius:12px;background:#F4F3EF;">3</div><div style="height:46px;display:grid;place-items:center;font-size:22px;font-weight:500;border-radius:12px;background:#F4F3EF;">4</div><div style="height:46px;display:grid;place-items:center;font-size:22px;font-weight:500;border-radius:12px;background:#F4F3EF;">5</div><div style="height:46px;display:grid;place-items:center;font-size:22px;font-weight:500;border-radius:12px;background:#F4F3EF;">6</div><div style="height:46px;display:grid;place-items:center;font-size:22px;font-weight:500;border-radius:12px;background:#F4F3EF;">7</div><div style="height:46px;display:grid;place-items:center;font-size:22px;font-weight:500;border-radius:12px;background:#F4F3EF;">8</div><div style="height:46px;display:grid;place-items:center;font-size:22px;font-weight:500;border-radius:12px;background:#F4F3EF;">9</div>
+      <div style="height:46px;display:grid;place-items:center;font-size:22px;font-weight:500;border-radius:12px;background:#F4F3EF;font-size:18px">000</div><div style="height:46px;display:grid;place-items:center;font-size:22px;font-weight:500;border-radius:12px;background:#F4F3EF;">0</div><div style="height:46px;display:grid;place-items:center;font-size:22px;font-weight:500;border-radius:12px;background:#F4F3EF;color:var(--ink-2)"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 5.5h10a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9L3.5 12z"/><path d="M12 9.5l5 5M17 9.5l-5 5"/></svg></div>
+    </div>
+    <div class="btn primary" style="margin-top:12px">Saqlash</div>
+  </div>
+  <div class="homebar"></div>
+</div>
+</body></html>

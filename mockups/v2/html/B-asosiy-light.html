@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Asosiy</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--bg:#EDEDE8;--s1:#FFFFFF;--s2:#E6E6E0;--ink:#121211;--ink2:#3A3A36;--muted:#62625B;--line:#E2E2DB;
+    --acc:#FF6B1A;--acc-text:#B23F00;--on-acc:#121211;--dng:#C4122F;--dng-soft:#FCE4E8;--pos:#16783A;
+    --tab:#121211;--tab-on:#FFFFFF;--tab-off:#A6A69E;--dim:rgba(18,18,17,.5);--plus:rgba(0,0,0,.08)}
+html,body{background:var(--bg)}
+body{width:390px;min-height:844px;display:flex;flex-direction:column;font-family:Inter,system-ui,sans-serif;color:var(--ink);font-size:15px;line-height:1.35;-webkit-font-smoothing:antialiased}
+svg{display:block;flex:none}
+.n{font-family:"Inter Display",Inter,sans-serif;font-variant-numeric:tabular-nums;white-space:nowrap;letter-spacing:-.035em}
+.status{height:44px;display:flex;align-items:center;justify-content:space-between;padding:0 26px 0 32px;font-size:15px;font-weight:600}
+.status .sb{display:flex;gap:6px;align-items:center}
+.wrap{padding:0 14px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:6px 14px 0}
+.mpill{display:flex;align-items:center;height:48px;border-radius:999px;background:var(--s1);padding:0 4px;font-weight:700;font-size:17px}
+.mpill .b{width:40px;height:40px;display:grid;place-items:center;color:var(--muted)}
+.rbtn{width:48px;height:48px;border-radius:50%;background:var(--s1);display:grid;place-items:center;color:var(--ink2)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tile{position:relative;border-radius:28px;background:var(--s1);padding:18px;overflow:hidden}
+.hero{background:var(--acc);color:var(--on-acc);padding:20px 20px 16px;margin-top:12px}
+.hero .k{font-size:15px;font-weight:600}
+.hero .big{font-weight:900;font-size:62px;line-height:.95;letter-spacing:-.025em;margin-top:10px;display:flex;align-items:baseline;gap:8px}
+.hero .big small{font-family:Inter;font-size:20px;font-weight:700;letter-spacing:0}
+.chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border-radius:999px;font-size:13px;font-weight:700;white-space:nowrap}
+.trk{height:14px;border-radius:999px;background:rgba(0,0,0,.16);margin-top:18px;overflow:hidden;position:relative}
+.trk i{position:absolute;inset:0 auto 0 0;border-radius:999px;background:var(--on-acc)}
+.today{margin-top:16px;background:var(--on-acc);color:var(--ink);border-radius:22px;padding:14px 16px;display:flex;align-items:center;justify-content:space-between}
+body.light .today{color:#fff}
+.today .v{font-weight:800;font-size:30px;color:var(--acc)}
+.sub{font-size:13px;color:var(--muted)}
+.al .who{display:flex;align-items:center;gap:10px}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none}
+.al .t{font-size:14px;font-weight:600;line-height:1.2}
+.al .amt{font-weight:800;font-size:24px;margin-top:14px}
+.sech{display:flex;align-items:baseline;justify-content:space-between;padding:26px 6px 12px}
+.sech h2{font-family:"Inter Display";font-weight:800;font-size:24px;letter-spacing:-.02em}
+.bento{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:118px;gap:10px}
+.ct{border-radius:26px;padding:14px;display:flex;flex-direction:column;position:relative;overflow:hidden}
+.ct .fill{position:absolute;left:0;right:0;bottom:0}
+.ct>*:not(.fill){position:relative}
+.ct .hd{display:flex;justify-content:space-between;align-items:flex-start}
+.ct .pl{width:36px;height:36px;border-radius:50%;background:var(--plus);display:grid;place-items:center;margin:-4px -4px 0 0}
+.ct .nm{font-size:14px;font-weight:600;margin-top:auto}
+.ct .sp{font-weight:800;font-size:22px;line-height:1.1;margin-top:2px}
+.ct .lm{font-size:12.5px;opacity:.82;font-weight:500}
+.ct.big .sp{font-size:29px}
+.ct.big .nm{font-size:16px}
+.ct.sm{padding:12px}
+.ct.sm .sp{font-size:18px}
+.ct.sm .pl{width:32px;height:32px}
+.acct{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.acct div{background:var(--s2);border-radius:16px;padding:10px 12px;font-size:12.5px;color:var(--muted)}
+.acct b{display:block;font-family:"Inter Display";font-weight:700;font-size:16px;color:var(--ink);margin-top:1px;letter-spacing:-.01em}
+.list{background:var(--s1);border-radius:28px;padding:6px 16px}
+.tx{display:flex;align-items:center;gap:12px;min-height:66px}
+.tx+.tx{border-top:1px solid var(--line)}
+.tx .ico{width:42px;height:42px;border-radius:14px;display:grid;place-items:center}
+.tx .t{font-size:15.5px;font-weight:600}
+.tx .a{margin-left:auto;font-weight:700;font-size:17px;text-align:right}
+.pos{color:var(--pos)}
+.tabwrap{margin-top:auto;padding:24px 14px 34px;position:relative}
+.tabbar{height:72px;border-radius:36px;background:var(--tab);display:grid;grid-template-columns:repeat(5,1fr);align-items:center;padding:0 6px}
+.tab{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;font-weight:600;color:var(--tab-off);min-height:52px;justify-content:center}
+.tab.on{color:var(--tab-on)}
+.tab.on svg{color:var(--acc)}
+.fab{width:58px;height:58px;border-radius:50%;background:var(--acc);color:var(--on-acc);display:grid;place-items:center;margin:0 auto}
+.homebar{height:5px;width:134px;border-radius:3px;background:var(--ink);position:absolute;left:50%;margin-left:-67px;bottom:9px}
+/* sheet */
+.dim{position:relative;height:150px;overflow:hidden}
+.dim:after{content:"";position:absolute;inset:0;background:var(--dim)}
+.sheet{flex:1;background:var(--s1);border-radius:34px 34px 0 0;margin-top:-26px;position:relative;padding:10px 16px 34px;display:flex;flex-direction:column}
+.grab{width:40px;height:5px;border-radius:3px;background:var(--s2);margin:0 auto 12px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--s2);border-radius:999px;padding:4px;height:48px}
+.seg div{display:grid;place-items:center;border-radius:999px;font-weight:600;font-size:15px;color:var(--muted)}
+.seg .on{background:var(--ink);color:var(--s1)}
+.amount{display:flex;justify-content:center;align-items:baseline;gap:8px;margin-top:22px}
+.amount .v{font-weight:800;font-size:80px;line-height:.95;letter-spacing:-.015em}
+.amount small{font-size:22px;font-weight:700;color:var(--muted)}
+.amtmeta{display:flex;justify-content:center;align-items:center;gap:10px;margin-top:12px}
+.cur{display:flex;background:var(--s2);border-radius:999px;padding:3px;height:36px;font-size:13px;font-weight:700}
+.cur div{padding:0 12px;display:grid;place-items:center;border-radius:999px;color:var(--muted)}
+.cur .on{background:var(--s1);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+.pill{display:inline-flex;align-items:center;gap:7px;height:46px;padding:0 15px 0 12px;border-radius:999px;font-weight:600;font-size:14.5px;white-space:nowrap}
+.pill.on{box-shadow:0 0 0 2.5px var(--ink)}
+.meta{display:grid;grid-template-columns:auto auto 1fr;gap:8px;margin-top:12px}
+.meta .pill{background:var(--s2);color:var(--ink)}
+.meta .pill.ph{color:var(--muted);font-weight:500}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.keys div{height:60px;border-radius:22px;background:var(--s2);display:grid;place-items:center;font-family:"Inter Display";font-weight:600;font-size:28px}
+.save{margin-top:12px;height:66px;border-radius:999px;background:var(--acc);color:var(--on-acc);display:flex;align-items:center;justify-content:space-between;padding:0 8px 0 26px;font-weight:800;font-size:18px}
+.save .ok{width:50px;height:50px;border-radius:50%;background:var(--on-acc);color:var(--acc);display:grid;place-items:center}
+</style></head>
+<body class="light">
+
+
+
+<div class="status"><span class="clock">9:41</span><span class="sb">
+  <svg width="18" height="12" viewBox="0 0 18 12" fill="currentColor"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+  <svg width="16" height="12" viewBox="0 0 16 12" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M1.5 4.2a9.5 9.5 0 0 1 13 0M4 7a6 6 0 0 1 8 0"/><circle cx="8" cy="10" r="1" fill="currentColor" stroke="none"/></svg>
+  <svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="23.8" y="4" width="1.6" height="4" rx=".8" fill="currentColor" opacity=".4"/></svg>
+</span></div>
+<div class="top">
+  <div class="mpill"><div class="b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M15 6l-6 6 6 6"/></svg></div><span style="padding:0 4px">Noyabr 2026</span><div class="b"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 6l6 6-6 6"/></svg></div></div>
+  <div class="rbtn"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ><path d="M4 7h9M17 7h3M4 17h4M12 17h8"/><circle cx="15" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></div>
+</div>
+<div class="wrap">
+  
+  <div class="tile hero">
+    <div style="display:flex;justify-content:space-between;align-items:center">
+      <span class="k">Oy oxirigacha qoldi, soʻm</span>
+      <span class="chip" style="background:var(--on-acc);color:var(--acc)">15 kun</span>
+    </div>
+    <div class="big n">2 800 000</div>
+    <div class="trk"><i style="width:68.9%"></i></div>
+    <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-top:7px"><span>6,2 mln sarflandi</span><span>9 mln byudjet</span></div>
+    <div class="today">
+      <div><div style="font-size:13.5px;font-weight:600;opacity:.8">Bugun yana mumkin</div></div>
+      <div class="v n">186 000 <span style="font-family:Inter;font-size:15px;font-weight:700;letter-spacing:0">soʻm</span></div>
+    </div>
+  </div>
+
+  <div class="grid" style="margin-top:10px">
+    <div class="tile al" style="box-shadow:inset 0 0 0 2px var(--dng)">
+      <div class="who"><div class="av" style="background:var(--dng-soft);color:var(--dng)">AK</div><div class="t">Ali Karimov<div class="sub" style="font-weight:500">14-noyabr edi</div></div></div>
+      <div class="amt n">1 200 000</div>
+      <span class="chip" style="background:var(--dng);color:#fff;margin-top:8px">2 kun oʻtdi</span>
+    </div>
+    <div class="tile al">
+      <div class="who"><div class="av" style="background:var(--s2);color:var(--ink)"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ><path d="M3.5 9.5L12 4.5l8.5 5"/><path d="M5.5 10.5v7M10 10.5v7M14 10.5v7M18.5 10.5v7M3.5 19.5h17"/></svg></div><div class="t">Avtokredit<div class="sub" style="font-weight:500">20-noyabr</div></div></div>
+      <div class="amt n">1 176 986</div>
+      <span class="chip" style="background:var(--s2);color:var(--ink);margin-top:8px">4 kun qoldi</span>
+    </div>
+  </div>
+  <div class="tile" style="margin-top:10px;border-radius:999px;padding:0 10px 0 20px;height:56px;display:flex;align-items:center;justify-content:space-between">
+    <span style="font-weight:600">Qarzlar sofi <span class="sub" style="font-weight:500">faqat odamlar</span></span>
+    <span style="display:flex;align-items:center;gap:6px"><span class="n pos" style="font-weight:800;font-size:18px">+1 700 000</span><span style="color:var(--muted)"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ><path d="M9 6l6 6-6 6"/></svg></span></span>
+  </div>
+
+  <div class="sech"><h2>Kategoriyalar</h2><span class="sub">bosing va xarajat qoʻshing</span></div>
+  <div class="bento"><div class="ct big" style="grid-column:span 3;grid-row:span 2;background:#FBEBC4;color:#3F2B00">
+      <div class="fill" style="height:71%;background:#F3CB6C"></div>
+      <div class="hd"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 4.5h2.2l2 10a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8l1.4-6.5H6"/><circle cx="9.5" cy="19" r="1.2"/><circle cx="16.5" cy="19" r="1.2"/></svg><div class="pl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14M5 12h14"/></svg></div></div>
+      <div class="nm">Oziq-ovqat</div>
+      <div class="sp n">2 140 000</div>
+      <div class="lm">/ 3 000 000</div>
+    </div><div class="ct " style="grid-column:span 3;background:#E9E3FB;color:#2C1F63">
+      <div class="fill" style="height:92%;background:#CABBF5"></div>
+      <div class="hd"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M3.5 11.5L12 5l8.5 6.5"/><path d="M6 10v9h12v-9"/><path d="M10 19v-5h4v5"/></svg><div class="pl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14M5 12h14"/></svg></div></div>
+      <div class="nm">Uy/kommunal</div>
+      <div class="sp n">1 380 000</div>
+      <div class="lm">/ 1 500 000</div>
+    </div><div class="ct " style="grid-column:span 3;background:#DDEBFA;color:#0F355C">
+      <div class="fill" style="height:80%;background:#ADCDF2"></div>
+      <div class="hd"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M4.5 13.5l1.7-4.4A2 2 0 0 1 8.1 7.8h7.8a2 2 0 0 1 1.9 1.3l1.7 4.4"/><rect x="3.5" y="13.5" width="17" height="4.5" rx="1.2"/><path d="M6.5 18v1.5M17.5 18v1.5"/></svg><div class="pl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14M5 12h14"/></svg></div></div>
+      <div class="nm">Transport</div>
+      <div class="sp n">960 000</div>
+      <div class="lm">/ 1 200 000</div>
+    </div><div class="ct sm" style="grid-column:span 2;background:#FBE0E8;color:#5C1129">
+      <div class="fill" style="height:91%;background:#F2B0C3"></div>
+      <div class="hd"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 9h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.2a2.3 2.3 0 0 1 0 4.6H16"/><path d="M9 3.5v2.5M12.5 3.5v2.5"/></svg><div class="pl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14M5 12h14"/></svg></div></div>
+      <div class="nm">Kafe</div>
+      <div class="sp n">820 000</div>
+      <div class="lm">/ 900 000</div>
+    </div><div class="ct sm" style="grid-column:span 2;background:#D7F2ED;color:#0A423C">
+      <div class="fill" style="height:78%;background:#A0DED3"></div>
+      <div class="hd"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="7" y="3" width="10" height="18" rx="2.2"/><path d="M11 18h2"/></svg><div class="pl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14M5 12h14"/></svg></div></div>
+      <div class="nm">Aloqa</div>
+      <div class="sp n">310 000</div>
+      <div class="lm">/ 400 000</div>
+    </div><div class="ct sm" style="grid-column:span 2;background:#E8E8E2;color:#2F2F2A">
+      <div class="fill" style="height:30%;background:#D0D0C7"></div>
+      <div class="hd"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><rect x="4.5" y="4.5" width="6" height="6" rx="1.5"/><rect x="13.5" y="4.5" width="6" height="6" rx="1.5"/><rect x="4.5" y="13.5" width="6" height="6" rx="1.5"/><rect x="13.5" y="13.5" width="6" height="6" rx="1.5"/></svg><div class="pl"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14M5 12h14"/></svg></div></div>
+      <div class="nm">Boshqa</div>
+      <div class="sp n">590 000</div>
+      <div class="lm">/ 2 000 000</div>
+    </div></div>
+
+  <div class="grid" style="margin-top:10px">
+    <div class="tile" style="padding:16px 18px"><div class="sub">Kirim</div><div class="n pos" style="font-weight:800;font-size:23px;margin-top:4px">+11 500 000</div></div>
+    <div class="tile" style="padding:16px 18px"><div class="sub">Chiqim</div><div class="n" style="font-weight:800;font-size:23px;margin-top:4px">−6 200 000</div></div>
+  </div>
+  <div class="tile" style="margin-top:10px">
+    <div style="display:flex;justify-content:space-between;align-items:baseline"><span class="sub" style="font-size:14px">Umumiy balans</span><span class="n" style="font-weight:900;font-size:32px">8 740 000</span></div>
+    <div class="acct"><div>Naqd<b>1 250 000</b></div><div>Humo karta<b>4 120 000</b></div><div>Uzcard<b>1 840 000</b></div><div>Dollar<b>$120</b></div></div>
+  </div>
+
+  <div class="sech"><h2>Soʻnggi</h2><span style="color:var(--acc-text);font-weight:700;font-size:15px">Barchasi</span></div>
+  <div class="list"><div class="tx"><div class="ico" style="background:#FBEBC4;color:#3F2B00"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M3 4.5h2.2l2 10a1 1 0 0 0 1 .8h8.7a1 1 0 0 0 1-.8l1.4-6.5H6"/><circle cx="9.5" cy="19" r="1.2"/><circle cx="16.5" cy="19" r="1.2"/></svg></div><div><div class="t">Korzinka</div><div class="sub">Humo, bugun 14:20</div></div><div class="a n ">−186 000</div></div><div class="tx"><div class="ico" style="background:#DDEBFA;color:#0F355C"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M4.5 13.5l1.7-4.4A2 2 0 0 1 8.1 7.8h7.8a2 2 0 0 1 1.9 1.3l1.7 4.4"/><rect x="3.5" y="13.5" width="17" height="4.5" rx="1.2"/><path d="M6.5 18v1.5M17.5 18v1.5"/></svg></div><div><div class="t">Yandex Go</div><div class="sub">Humo, bugun 09:05</div></div><div class="a n ">−32 000</div></div><div class="tx"><div class="ico" style="background:#FBE0E8;color:#5C1129"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M5 9h11v4a5 5 0 0 1-5 5h-1a5 5 0 0 1-5-5z"/><path d="M16 10.5h1.2a2.3 2.3 0 0 1 0 4.6H16"/><path d="M9 3.5v2.5M12.5 3.5v2.5"/></svg></div><div><div class="t">Kofe</div><div class="sub">Naqd, bugun 08:40</div></div><div class="a n ">−38 000</div></div><div class="tx"><div class="ico" style="background:var(--s2);color:var(--pos)"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14M6 13l6 6 6-6"/></svg></div><div><div class="t">Frilans loyiha</div><div class="sub">Uzcard, kecha 18:12</div></div><div class="a n pos">+2 500 000</div></div></div>
+</div>
+<div class="tabwrap"><nav class="tabbar"><div class="tab on"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ><path d="M4 10.5L12 4l8 6.5V19a1 1 0 0 1-1 1h-4.5v-6h-5v6H5a1 1 0 0 1-1-1z"/></svg><span>Asosiy</span></div><div class="tab "><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ><circle cx="12" cy="12" r="8"/><path d="M12 8v4.2l2.8 1.8"/></svg><span>Tarix</span></div><div><div class="fab"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ><path d="M12 5v14M5 12h14"/></svg></div></div><div class="tab "><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19.5c.6-3.1 2.8-5 5.5-5s4.9 1.9 5.5 5"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8"/><path d="M17 14.8c1.8.6 3 2.2 3.4 4.7"/></svg><span>Qarzlar</span></div><div class="tab "><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" ><path d="M3.5 9.5L12 4.5l8.5 5"/><path d="M5.5 10.5v7M10 10.5v7M14 10.5v7M18.5 10.5v7M3.5 19.5h17"/></svg><span>Kreditlar</span></div></nav><div class="homebar"></div></div>
+</body></html>

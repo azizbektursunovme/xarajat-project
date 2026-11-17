@@ -1,0 +1,20 @@
+# Cloudflare Workers config — used when the Worker is deployed from GitHub (Workers Builds).
+# Secrets (BOT_TOKEN, WEBHOOK_SECRET, SETUP_KEY, ANTHROPIC_API_KEY) are NOT here: add them in the
+# dashboard → Worker → Settings → Variables and Secrets, as type "Secret". They survive every deploy.
+name = "xarajat-api"
+main = "worker.js"
+compatibility_date = "2026-11-01"
+
+[vars]
+APP_URL = "https://azizbektursunovme.github.io/xarajat/"
+ALLOWED_ORIGIN = "https://azizbektursunovme.github.io"
+OWNER_USERNAMES = "azizbektursunovv"
+API_ORIGIN = "https://xarajat-api.azizbektursunov-me.workers.dev" # the Worker itself: Telegram webhook is set here automatically
+
+[[d1_databases]]
+binding = "DB"
+database_name = "xarajat"
+database_id = "8273636a-d421-4f68-8790-f569c241f585"
+
+[triggers]
+crons = ["0 4 * * *"]
