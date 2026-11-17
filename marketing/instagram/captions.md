@@ -126,3 +126,10 @@ Boshlash uchun: profildagi havola yoki Telegramda @xarajatttbot 👆
 - Hikoyalar joylandi (`stories/`, `node marketing/instagram/stories.js`): 1-kredit-testi, 2-bitta-start, 3-siz-yozasiz.
 - Qoldi: 03-qarz-unutilmaydi, 02-bugun-qancha, 01-pul-qayerga-ketdi. Ertadan kuniga 2 tadan, kreativroq qayta chizilgan holda.
 - Brauzerdan joylash: Instagram faylni faqat kompyuterdagi fayl oynasidan oladi, faylni egasi tanlaydi. Post uchun kesishni **4:5** ga oʻtkazish kerak (sukut boʻyicha 1:1 kesadi). Hikoya uchun sahifa mobil 9:16 oʻlchamda (450×800) ochilgan boʻlishi kerak, aks holda muharrir rasm chetlarini kesadi.
+
+## Reel: "Cheklar yoʻqoladi. Daftar esa qoladi." (`reel-1/`)
+
+- Manba: `marketing/reel/` (Remotion + remocn: crumple-toss, paper-tear, hatch-shade, paper-plane). Chiqarish: `cd marketing/reel && npx remotion render XarajatReel out/xarajat-reel.mp4 --browser-executable="C:\Program Files\Google\Chrome\Application\chrome.exe"` (loyiha yoʻli uzun boʻlgani uchun Remotion'ning oʻz brauzeri ishga tushmaydi).
+- Tayyor fayllar: `reel-1/video/xarajat-reel.mp4` (21 s, 1080×1920, ovozsiz), muqova `reel-1/reel/cover.jpg`. Tekshiruv: `ig_check.py` — xato yoʻq, faqat "ovoz yoʻq" ogohlantirishi.
+- Reja: 2026-11-19, 20:00 (Toshkent) — vaqt hozircha shartli, akkauntda hali Insights yoʻq.
+- Izoh: `reel-1/plan.json` ichida.

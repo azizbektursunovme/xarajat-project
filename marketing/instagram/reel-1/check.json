@@ -1,0 +1,8 @@
+[
+ {
+  "level": "warn",
+  "post": "cheklar-reel",
+  "item": "xarajat-reel.mp4 #1",
+  "message": "no audio track: fine, but silent Reels can't be given music through the API; add sound before posting if it needs it"
+ }
+]

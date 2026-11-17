@@ -1,0 +1,21 @@
+{
+  "brand": {"name": "Xarajat", "handle": "@xarajat.app"},
+  "timezone": "Asia/Tashkent",
+  "accounts": {
+    "main": {"handle": "@xarajat.app", "timezone": "Asia/Tashkent", "times": ["20:00"]}
+  },
+  "posts": [
+    {
+      "id": "cheklar-reel",
+      "format": "reel",
+      "media": ["video/xarajat-reel.mp4"],
+      "cover": "reel/cover.jpg",
+      "caption": "Cheklar yo‘qoladi, daftar qoladi. Xarajatlaringizni Telegram ichida yozib boring, ilova yuklash shart emas.\n\nHar bir xarajat bitta qator, kun oxirida jami tayyor. Asosiy funksiyalar tekin.\n\nBoshlash uchun Telegramda @xarajatttbot ni oching.\n\n#xarajat #byudjet #moliya #telegram #pul",
+      "targets": [{"account": "main", "at": "2026-11-19T20:00"}],
+      "checklist": [
+        "Ilovada musiqa qo‘shish (ixtiyoriy): video ovozsiz tayyorlangan",
+        "Joylagach Reel'ni hikoyaga ulashish (post stikeri bilan)"
+      ]
+    }
+  ]
+}
