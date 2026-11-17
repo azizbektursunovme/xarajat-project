@@ -40,8 +40,15 @@ class ApiError extends Error {
 
 /* ───────────── entry points ───────────── */
 
+/** the dashboard may hold the secret as "BOT-TOKEN" (dash instead of underscore); accept either name */
+function withAliases(env) {
+  if (env && !env.BOT_TOKEN && env['BOT-TOKEN']) return Object.assign(Object.create(env), { BOT_TOKEN: env['BOT-TOKEN'] });
+  return env;
+}
+
 export default {
   async fetch(req, env, ctx) {
+    env = withAliases(env);
     const url = new URL(req.url);
     // first request on a fresh isolate: make sure Telegram points at this Worker (no SETUP_KEY needed)
     if (env.API_ORIGIN && url.pathname !== '/tg' && ctx && ctx.waitUntil) ctx.waitUntil(ensureSetup(env).catch(e => console.error('auto-setup', e && e.stack || e)));
@@ -58,6 +65,7 @@ export default {
     }
   },
   async scheduled(event, env) {
+    env = withAliases(env);
     await runReminders(env, event.scheduledTime || Date.now());
   },
 };

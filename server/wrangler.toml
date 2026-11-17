@@ -1,9 +1,13 @@
-# Cloudflare Workers config — used when the Worker is deployed from GitHub (Workers Builds).
+# Cloudflare Workers config. Deploy: `npx wrangler deploy` from this folder (after `wrangler login`).
 # Secrets (BOT_TOKEN, WEBHOOK_SECRET, SETUP_KEY, ANTHROPIC_API_KEY) are NOT here: add them in the
 # dashboard → Worker → Settings → Variables and Secrets, as type "Secret". They survive every deploy.
 name = "xarajat-api"
 main = "worker.js"
 compatibility_date = "2026-11-01"
+preview_urls = false # only the main workers.dev URL answers
+
+[observability]
+enabled = true # keep Worker logs in the dashboard
 
 [vars]
 APP_URL = "https://azizbektursunovme.github.io/xarajat/"

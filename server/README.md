@@ -27,10 +27,9 @@ Daftardagi yozuvlar serverga tushmaydi, ular Telegram'da qoladi. Serverda faqat 
 4. **Worker.** Chap menyu → **Workers & Pages** → **Create** → **Create Worker** ("Hello World").
    Nomi: `xarajat-api` → **Deploy**.
 
-5. **Kod — GitHub orqali.** Worker sahifasi → **Settings** → **Build** → **Connect** (Git repository).
-   **GitHub** ni tanlang → Cloudflare ilovasiga faqat `xarajat-server` repoga ruxsat bering → repo: `xarajat-server`, branch: `main`.
-   Build command: boʻsh qoldiring. Deploy command: `npx wrangler deploy`. → **Connect** / **Save**.
-   Shundan keyin Cloudflare kodni oʻzi oladi va har yangi push'da oʻzi qayta joylaydi. Kodni qoʻlda qoʻyish shart emas.
+5. **Kodni joylash — kompyuterdan.** Shu `server/` papkasida:
+   `npx wrangler login` → brauzerda Cloudflare sahifasi ochiladi → **Allow**. Keyin `npx wrangler deploy`.
+   Keyingi oʻzgarishlar ham shu buyruq bilan joylanadi. (GitHub orqali avtomatik joylash — Settings → Build → Connect — ixtiyoriy; 2026-11-17 da repo roʻyxati chiqmagani uchun kompyuterdan joylandi.)
 
 6. **Bazani ulash.** Baza `wrangler.toml` orqali ulanadi. **D1 → xarajat → Overview** sahifasidagi **Database ID** ni (uzun `xxxxxxxx-xxxx-…` kod, maxfiy emas) dasturchiga yuboring — u faylga yozib push qiladi.
 
@@ -38,7 +37,7 @@ Daftardagi yozuvlar serverga tushmaydi, ular Telegram'da qoladi. Serverda faqat 
 
    | Nomi | Qiymati |
    |---|---|
-   | `BOT_TOKEN` | BotFather bergan token (hech kimga, dasturchiga ham yubormang) |
+   | `BOT_TOKEN` | BotFather bergan token (hech kimga, dasturchiga ham yubormang). `BOT-TOKEN` nomi ham qabul qilinadi. |
    | `WEBHOOK_SECRET` | tasodifiy matn |
    | `SETUP_KEY` | boshqa tasodifiy matn |
    | `ANTHROPIC_API_KEY` | ixtiyoriy: Claude kaliti (AI uchun) |
@@ -46,11 +45,9 @@ Daftardagi yozuvlar serverga tushmaydi, ular Telegram'da qoladi. Serverda faqat 
    **Tasodifiy matn:** 30–40 ta harf va raqam (`A–Z`, `a–z`, `0–9`, `_`, `-`), boʻsh joysiz. `WEBHOOK_SECRET` va `SETUP_KEY` har xil boʻlsin.
    `APP_URL`, `ALLOWED_ORIGIN`, `OWNER_USERNAMES` va eslatmalar vaqti (cron) `wrangler.toml` da allaqachon bor — ularni dashboard'da qoʻshmang.
 
-8. **Joylanganini tekshirish.** Worker → **Deployments** (yoki **Builds**) da oxirgi build **Success** boʻlishi kerak.
+8. **Joylanganini tekshirish.** Brauzerda `https://xarajat-api.ismingiz.workers.dev/health` ni oching: `config` dagi hamma qiymat `true`, `bot` da bot nomi, `webhook.set` = `true` boʻlishi kerak. Javobda maxfiy qiymatlar yoʻq.
 
-9. **Botni ulash.** Worker manzilini toping (masalan `https://xarajat-api.ismingiz.workers.dev`) va brauzerda bir marta oching:
-   `https://xarajat-api.ismingiz.workers.dev/setup?key=SETUP_KEY_QIYMATI`
-   Javobda `"ok": true` chiqsa, tayyor. Biror qatorda `XATO` boʻlsa, oʻsha sozlamani tekshirib, sahifani qayta oching.
+9. **Botni ulash — oʻzi boʻladi.** `wrangler.toml` dagi `API_ORIGIN` tufayli worker birinchi soʻrovdayoq webhook, buyruqlar, tavsif va menyu tugmasini oʻzi sozlaydi. `/setup?key=…` havolasi faqat zaxira yoʻl sifatida qoldi.
 
 10. **Tekshirish.** Telegram'da botga `/start` yozing — logo va tugmalar bilan salom kelishi kerak.
 

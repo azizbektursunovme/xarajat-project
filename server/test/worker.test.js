@@ -632,6 +632,18 @@ async function run() {
     reset();
     await MF.dispatchFetch(BASE + '/'); await settle();
     check('no API_ORIGIN → no auto-setup', called('getWebhookInfo').length === 0);
+
+    // the dashboard secret was saved as "BOT-TOKEN" (dash): the worker must still find it
+    reset();
+    tgOverride.getWebhookInfo = () => ({ ok: true, result: { url: '', pending_update_count: 0 } });
+    const { BOT_TOKEN: _drop, ...noUnderscore } = ENV;
+    const { mf: mfC } = await makeMf({ ...noUnderscore, 'BOT-TOKEN': BOT_TOKEN, API_ORIGIN: BASE });
+    const hC = await (await mfC.dispatchFetch(BASE + '/health')).json(); await settle();
+    check('"BOT-TOKEN" secret: /health sees the token and the bot', hC.config.bot_token === true && hC.bot === 'xarajattt_bot', J(hC));
+    check('"BOT-TOKEN" secret: auto-setup runs with it', called('setWebhook').length === 1 && called('setWebhook')[0].token === BOT_TOKEN);
+    const meC = await mfC.dispatchFetch(BASE + '/api/me', { method: 'GET', headers: { origin: 'https://example.github.io', 'x-init-data': initData({ id: 4242, first_name: 'Dash' }) } });
+    check('"BOT-TOKEN" secret: initData still verifies (/api/me 200)', meC.status === 200, String(meC.status));
+    await mfC.dispose();
   }
 
   console.log('\n# owner /stats and /refund');
