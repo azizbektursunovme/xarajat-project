@@ -1,0 +1,13 @@
+<!-- @dsCard group="Elementlar" height=420 subtitle="Haqiqiy ekran tushirilgan telefon" -->
+
+<div class="wrap">
+  <div class="phone"><img src="/_blob/121a087ea4737ce6943ee29f6be81d13" alt="Xarajat ilovasi: Qarzlar ekrani (tun temasi)"></div>
+  <div class="phone"><img src="/_blob/5df33d228cc1120c6d323e49813959de" alt="Xarajat ilovasi: Asosiy ekran (kun temasi)"></div>
+</div>
+<style>
+.wrap{display:flex;gap:28px;justify-content:center;padding:24px;background:radial-gradient(50% 60% at 50% 50%, rgba(61,91,255,.35), transparent 70%), var(--ground)}
+.phone{position:relative;width:170px;border-radius:24px;padding:22px 5px 5px;background:#05060a;border:1px solid rgba(255,255,255,.16);box-shadow:var(--shadow-phone);transform:rotate(-4deg)}
+.phone + .phone{transform:rotate(4deg)}
+.phone::after{content:"";position:absolute;top:7px;left:50%;width:44px;height:12px;margin-left:-22px;border-radius:8px;background:#05060a}
+.phone img{display:block;width:100%;border-radius:4px 4px 19px 19px}
+</style>

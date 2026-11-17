@@ -1,0 +1,32 @@
+<!-- @dsCard height=288 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@700;800&family=Inter:wght@500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<div class="cover">
+  <div class="name">Xarajat<br>brend kiti</div>
+  <div class="tag">Tungi daftar: qora fon, bitta ko‘k nur, shisha va yirtilgan chek.</div>
+  <svg class="art" viewBox="480 0 480 288" width="480" height="288" aria-hidden="true">
+    <!-- blocks: signal 220x288 slab (bleeds top+bottom), glow 160x120 (radius-card), text 96x96 (radius-card), stub receipt 150x228 -->
+    <!-- arrangement: one tall slab with satellites; the receipt straddles the slab's right edge, tilted -6deg like the logo -->
+    <!-- pattern: literal motif (ticket) -> the torn receipt silhouette with zig-zag teeth; chosen because the logo IS a torn receipt -->
+    <!-- steps/radii: space-card 28 for gaps, radius-card 28 for satellites; teeth pitch 15 -->
+    <rect class="signal" x="560" y="0" width="220" height="288"/>
+    <rect class="glow" x="800" y="28" width="160" height="120" rx="28"/>
+    <rect class="text" x="836" y="176" width="96" height="96" rx="28"/>
+    <g transform="rotate(-6 705 150)">
+      <polygon class="stub" points="630,48 637.5,36 645,48 652.5,36 660,48 667.5,36 675,48 682.5,36 690,48 697.5,36 705,48 712.5,36 720,48 727.5,36 735,48 742.5,36 750,48 757.5,36 765,48 772.5,36 780,48 780,252 772.5,264 765,252 757.5,264 750,252 742.5,264 735,252 727.5,264 720,252 712.5,264 705,252 697.5,264 690,252 682.5,264 675,252 667.5,264 660,252 652.5,264 645,252 637.5,264 630,252"/>
+      <rect class="signal" x="650" y="82" width="34" height="11"/><rect class="signal" x="661.5" y="70.5" width="11" height="34"/>
+      <rect class="stubink" x="698" y="82" width="62" height="11"/>
+      <rect class="exp" x="650" y="122" width="34" height="11"/>
+      <rect class="stubink" x="698" y="122" width="62" height="11"/>
+      <rect class="stubink" x="650" y="156" width="110" height="6"/>
+      <rect class="stubink" x="650" y="168" width="110" height="2.5"/>
+      <rect class="stubink" x="694" y="196" width="66" height="18"/>
+    </g>
+  </svg>
+</div>
+<style>
+.cover{position:relative;width:960px;height:288px;background:var(--ground);overflow:hidden}
+.name{position:absolute;left:40px;bottom:68px;max-width:440px;font:800 72px/.95 Manrope,'Segoe UI',system-ui,sans-serif;letter-spacing:-.02em;color:var(--text)}
+.tag{position:absolute;left:40px;bottom:36px;max-width:440px;font:500 13px/1.4 Inter,system-ui,sans-serif;color:var(--muted)}
+.art{position:absolute;left:480px;top:0}
+.signal{fill:var(--signal)} .glow{fill:var(--glow)} .text{fill:var(--text)} .stub{fill:var(--stub)} .stubink{fill:var(--stub-ink)} .exp{fill:var(--expense)}
+</style>
