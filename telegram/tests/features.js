@@ -152,6 +152,67 @@ const color = (page, sel) => page.evaluate(s => { const e = document.querySelect
     await ctx.close();
   }
 
+  /* ---------- 3b. early repayments made before the app (a real user's education loan) ---------- */
+  {
+    const { ctx, page } = await fresh(browser);
+    await onboard(page);
+    const sumOf = () => X(page, () => { const X = window.__xarajat, l = X.state.loans.loans.find(x => x.id === 'le'), s = X.calc.loanSummary(l, X.state.loans.payments); return { payment: s.payment, remaining: s.remaining, paid: s.paidCount, count: s.count, left: s.unpaid.length, adj: l.adj, end: s.end }; });
+    const num = s => Number(String(s).replace(/\D/g, ''));
+    await X(page, () => window.addLoan({ id: 'le', type: 'bank', scheme: 'annuity', name: 'Taʼlim krediti', lender: 'Ipoteka bank', principal: 32500000, rate: 13.5, term: 120, issued: '2023-01-20', payDay: 4, firstDue: '2023-02-04', status: 'active' }, 46));
+    check('contract payment is 494 891 (as on the screenshot)', (await sumOf()).payment === 494891, await sumOf());
+    await page.goto(APP + '#kredit-le'); await sleep(150);
+    await tapEnd(page, '[data-act="loanEdit"]');
+    check('edit form offers “Muddatidan oldin qoʻshimcha toʻlaganmisiz?”', await page.locator('.layer [data-act="lfAdj"]').count() === 1);
+    await page.click('.layer [data-act="lfAdj"]'); await sleep(80);
+    await page.locator('.layer input[data-k="nowPay"]').fill('340000'); await sleep(80);
+    const prev = await page.locator('#lfPrev').textContent();
+    check('preview: contract 494 891 and current payment ~340 000', /494 891/.test(prev) && /Hozirgi oylik toʻlov\s*(339 99\d|340 00\d)/.test(prev.replace(/\s+/g, ' ')), prev.replace(/\s+/g, ' '));
+    check('preview: extra paid before the app shown', /Ilovadan oldin qoʻshimcha toʻlangan/.test(prev) && /Foizdan tejaladi/.test(prev));
+    await page.click('[data-act="lfSave"]'); await sleep(120);
+    let s = await sumOf();
+    check('saved: next payment ~340 000, 74 left, 46 of 120 paid', Math.abs(s.payment - 340000) <= 5 && s.left === 74 && s.paid === 46 && s.count === 120, s);
+    check('saved: remaining principal ~17 mln (not 24.8 mln)', s.remaining > 16500000 && s.remaining < 17500000, s.remaining);
+    check('saved: adj stored at month 46', s.adj && s.adj.after === 46 && s.adj.pay === 340000, s.adj);
+    // the bank shows the balance too and the term got shorter
+    await tapEnd(page, '[data-act="loanEdit"]');
+    check('edit form keeps the bank numbers', num(await page.locator('.layer input[data-k="nowPay"]').inputValue()) === 340000);
+    await page.locator('.layer input[data-k="nowBal"]').fill('15000000'); await sleep(60);
+    await page.click('[data-act="lfSave"]'); await sleep(120);
+    s = await sumOf();
+    check('balance + payment: 340 000 a month, fewer months left', s.payment === 340000 && s.left < 74 && s.remaining === 15000000, s);
+    // impossible numbers are refused
+    await tapEnd(page, '[data-act="loanEdit"]');
+    await page.locator('.layer input[data-k="nowPay"]').fill('100000'); await sleep(60);
+    check('too small a payment: warning in the preview', /muddatida yopilmaydi/.test(await page.locator('#lfPrev').textContent()));
+    await page.click('[data-act="lfSave"]'); await sleep(100);
+    check('too small a payment: not saved', await page.locator('.layer').count() === 1 && (await sumOf()).adj.pay === 340000);
+    // clearing both fields goes back to the contract schedule
+    await page.locator('.layer input[data-k="nowPay"]').fill(''); await page.locator('.layer input[data-k="nowBal"]').fill(''); await sleep(60);
+    await page.click('[data-act="lfSave"]'); await sleep(120);
+    s = await sumOf();
+    check('cleared: back to 494 891 and 74 left', s.payment === 494891 && s.left === 74 && !s.adj, s);
+    // a new loan typed with the bank numbers
+    await page.goto(APP + '#kreditlar'); await sleep(100);
+    await page.click('[data-act="addLoan"]');
+    for (const [k, v] of [['principal', '32500000'], ['rate', '13,5'], ['term', '120'], ['issued', '2023-01-20'], ['payDay', '4'], ['prepaid', '46']]) await page.locator(`.layer input[data-k="${k}"]`).fill(v);
+    await page.click('.layer [data-act="lfAdj"]'); await sleep(60);
+    await page.locator('.layer input[data-k="nowPay"]').fill('340000'); await sleep(60);
+    await page.click('[data-act="lfSave"]'); await sleep(150);
+    const nl = await X(page, () => { const X = window.__xarajat, l = X.state.loans.loans.slice(-1)[0], s = X.calc.loanSummary(l, X.state.loans.payments); return { payment: s.payment, left: s.unpaid.length, paid: s.paidCount }; });
+    check('new loan with bank numbers: ~340 000, 74 left', Math.abs(nl.payment - 340000) <= 5 && nl.left === 74 && nl.paid === 46, nl);
+    // other schemes, straight through the calculator
+    const other = await X(page, () => {
+      const c = window.__xarajat.calc;
+      const base = { type: 'bank', principal: 12000000, rate: 24, term: 24, firstDue: '2025-01-10', payDay: 10, adj: { after: 10, bal: 4000000, pay: 0 } };
+      const d = c.buildSchedule({ ...base, scheme: 'diff' }).slice(10);
+      const f = c.buildSchedule({ type: 'installment', scheme: 'flat', principal: 6000000, total: 7200000, rate: 0, term: 12, firstDue: '2026-01-15', payDay: 15, adj: { after: 4, bal: 2400000, pay: 600000 } }).slice(4);
+      return { dN: d.length, dSum: d.reduce((a, r) => a + r.principal, 0), fN: f.length, fSum: f.reduce((a, r) => a + r.total, 0) };
+    });
+    check('diff: balance only keeps the term (14 left, 4 mln)', other.dN === 14 && other.dSum === 4000000, other);
+    check('nasiya: 2.4 mln at 600 000 a month = 4 months', other.fN === 4 && other.fSum === 2400000, other);
+    await ctx.close();
+  }
+
   /* ---------- 4. scheme explainer ---------- */
   {
     const { ctx, page } = await fresh(browser);
