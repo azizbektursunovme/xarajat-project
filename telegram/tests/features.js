@@ -466,7 +466,7 @@ const color = (page, sel) => page.evaluate(s => { const e = document.querySelect
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
     await installTelegram(ctx, { scheme: 'light', username: 'tester' });
     await ctx.addInitScript(() => { window.__XARAJAT_API = 'https://api.test'; });
-    const srv = { until: null, gifts: [], invoices: [], shares: [], reminders: [], drafts: [], parse: [] };
+    const srv = { until: null, gifts: [], invoices: [], shares: [], shareStatus: 'pending', reminders: [], drafts: [], parse: [] };
     await ctx.route('https://api.test/**', async route => {
       const u = new URL(route.request().url()), body = route.request().postData() ? JSON.parse(route.request().postData()) : null;
       const hdr = route.request().headers()['x-init-data'];
@@ -475,7 +475,8 @@ const color = (page, sel) => page.evaluate(s => { const e = document.querySelect
       if (u.pathname === '/api/me') return ok({ user: { id: 777, first_name: 'Sardor', username: 'tester' }, premium: { active: !!srv.until, until: srv.until, owner: false }, bot: { username: 'xarajattt_bot' }, plans: [], reminders: { enabled: false }, gifts: srv.gifts });
       if (u.pathname === '/api/invoice') { srv.invoices.push(body); if (body.gift) srv.gifts.unshift({ code: 'GIFT' + srv.gifts.length, months: body.plan === 'y1' ? 12 : body.plan === 'm6' ? 6 : 1, note: body.note, redeemed: false, to_name: null, link: 'https://t.me/xarajattt_bot?start=gift_GIFT' + srv.gifts.length, created_at: '2026-11-17T10:0' + srv.gifts.length + ':00Z' }); else srv.until = '2027-05-17'; return ok({ link: 'https://t.me/$inv' + srv.invoices.length, order: 'o' + srv.invoices.length }); }
       if (u.pathname === '/api/debt-share') { srv.shares.push(body); return ok({ token: 'TOK1', link: 'https://t.me/xarajattt_bot?start=debt_TOK1' }); }
-      if (u.pathname === '/api/debt-shares') return ok({ mine: srv.shares.length ? [{ token: 'TOK1', status: 'accepted', other_name: 'Ali', amount: 2000000, currency: 'UZS', dir: 'given' }] : [], toMe: [{ token: 'TM1', owner_name: 'Jasur', amount: 700000, currency: 'UZS', dir: 'given', date: '2026-11-10', due: null, note: null, status: 'accepted' }] });
+      if (u.pathname === '/api/debt-shares') { srv.shareReads = (srv.shareReads || 0) + 1; } // counted for the refresh checks
+      if (u.pathname === '/api/debt-shares') return ok({ mine: srv.shares.length ? [{ token: 'TOK1', status: srv.shareStatus, other_name: 'Ali', amount: 2000000, currency: 'UZS', dir: 'given' }] : [], toMe: [{ token: 'TM1', owner_name: 'Jasur', amount: 700000, currency: 'UZS', dir: 'given', date: '2026-11-10', due: null, note: null, status: 'accepted' }] });
       if (u.pathname === '/api/reminders') { srv.reminders.push(body); return ok({ enabled: body.enabled, count: body.items.length }); }
       if (u.pathname === '/api/draft') return ok({ draft: { id: u.searchParams.get('id'), kind: 'tx', data: { type: 'exp', amount: 45000, currency: 'UZS', date: '2026-11-17', note: 'Korzinka', catHint: 'food', accHint: 'Karta' }, text: 'Humo: Pokupka 45 000', created_at: '' } });
       if (u.pathname === '/api/draft/done') { srv.drafts.push(body.id); return ok({}); }
@@ -517,7 +518,22 @@ const color = (page, sel) => page.evaluate(s => { const e = document.querySelect
     await page.locator('[data-act="debtShare"]').click(); await sleep(300);
     check('debt sent for confirmation: amount and direction', srv.shares.length === 1 && srv.shares[0].amount === 2000000 && srv.shares[0].dir === 'given' && srv.shares[0].person === 'Ali');
     check('share link opens Telegram share with the debt token', (await X(page, () => window.__tgLinks)).some(l => decodeURIComponent(l).includes('start=debt_TOK1')));
-    await X(page, () => sharesRefresh()); await sleep(300);
+    await sleep(4000); // the app looks once by itself 4 s after sending
+    check('after sending: waiting for the answer', /javob kutilmoqda/.test(await page.locator('.sharebox').textContent()) && await X(page, () => sharesWaiting()));
+    // Ali confirms in the bot while the app sits minimized in Telegram; coming back must show it (a real user's report)
+    srv.shareStatus = 'accepted';
+    let reads = srv.shareReads;
+    await X(page, () => window.Telegram.WebApp._fire('activated')); await sleep(200);
+    check('back within 3 s of the last look: no extra request', srv.shareReads === reads && /javob kutilmoqda/.test(await page.locator('.sharebox').textContent()));
+    await sleep(3000);
+    await X(page, () => window.Telegram.WebApp._fire('activated')); await sleep(300);
+    check('back from minimized (activated): person page shows the other side confirmed', /tasdiqladi/.test(await page.locator('.sharebox').textContent()) && srv.shareReads === reads + 1);
+    check('nothing awaited any more: no polling', !(await X(page, () => sharesWaiting())));
+    // the tab/page becomes visible again (other Telegram clients)
+    srv.shareStatus = 'rejected'; await sleep(3100);
+    await X(page, () => document.dispatchEvent(new Event('visibilitychange'))); await sleep(300);
+    check('back to visible: answer refreshed (rad etdi)', /rad etdi/.test(await page.locator('.sharebox').textContent()));
+    srv.shareStatus = 'accepted'; await X(page, () => sharesRefresh()); await sleep(200);
     check('person page shows the other side confirmed', /tasdiqladi/.test(await page.locator('.sharebox').textContent()));
     await page.goto(APP + '#qarzlar'); await sleep(150);
     check('debts sent to me appear', /Sizga yuborilgan/.test(await page.locator('#app').textContent()) && /Jasur/.test(await page.locator('#app').textContent()));
