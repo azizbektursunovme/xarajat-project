@@ -139,6 +139,62 @@ const monthJson = (page, ym = '2026-11') => page.evaluate(y => { const m = windo
   await B.page.reload(); await idle(B.page);
   check('newer local cache is uploaded on start', JSON.parse(cloud.m.get('d_settings_meta')).ts > Date.now() && (await B.page.evaluate(() => window.__xarajat.state.settings.budget)) === 4444444);
 
+  /* ---------- 5b. a device that hasn't pulled merges its edit, never overwrites newer cloud data ---------- */
+  const pb = B.page;
+  const pullBoth = async () => { for (const p of [pa, pb]) { await p.evaluate(() => window.__xarajat.syncPull()); await idle(p); } };
+  const debtsEdit = (p, src) => p.evaluate(s => { const x = window.__xarajat, D = x.state.debts; (new Function('D', 'x', s))(D, x); D._u = Date.now(); x.sync.queue('debts'); }, src);
+  const debtOf = (p, id) => p.evaluate(i => { const d = window.__xarajat.state.debts.debts.find(z => z.id === i); return d ? JSON.parse(JSON.stringify(d)) : null; }, id);
+  await pullBoth();
+  await debtsEdit(pa, `D.people.push({ id: 'pm1', name: 'Onam', phone: '' }); D.debts.push({ id: 'dm1', pid: 'pm1', dir: 'taken', amount: 500000, currency: 'UZS', date: '2026-11-10', note: '', affectsBalance: false, createdAt: 1 });`);
+  await idle(pa); await pullBoth();
+  check('merge setup: both devices have the debt', !!(await debtOf(pb, 'dm1')) && !!(await debtOf(pa, 'dm1')));
+  // B now goes stale (no pull). A attaches a confirmation link; then B edits the same debt and adds another one.
+  await debtsEdit(pa, `D.debts.find(d => d.id === 'dm1').share = 'TOKA';`); await idle(pa);
+  await sleep(5);
+  await debtsEdit(pb, `D.debts.find(d => d.id === 'dm1').note = 'B izoh'; D.debts.push({ id: 'dm2', pid: 'pm1', dir: 'given', amount: 70000, currency: 'UZS', date: '2026-11-12', note: '', affectsBalance: false, createdAt: 2 });`);
+  await idle(pb);
+  await pa.evaluate(() => window.__xarajat.syncPull()); await idle(pa);
+  let dA = await debtOf(pa, 'dm1');
+  check('stale device keeps the other device\'s link (share survives)', dA && dA.share === 'TOKA', JSON.stringify(dA));
+  check('stale device\'s own edit to the same debt also kept', dA && dA.note === 'B izoh');
+  check('debt added on the stale device reaches the other', !!(await debtOf(pa, 'dm2')));
+  check('stale device itself now shows the link too', ((await debtOf(pb, 'dm1')) || {}).share === 'TOKA');
+  // deletions are not undone by a stale device: A deletes a tx, B (stale) adds one in the same month
+  await pullBoth();
+  await pa.evaluate(() => window.__xarajat.deleteTx('crash1')); await idle(pa);
+  await pb.evaluate(() => { const x = window.__xarajat; x.saveTx({ id: 'mergeY', type: 'exp', amount: 12000, currency: 'UZS', catId: 'food', accId: x.state.settings.accounts[0].id, date: '2026-11-16', time: '', note: 'B', createdAt: Date.now() }); });
+  await idle(pb);
+  await pa.evaluate(() => window.__xarajat.syncPull()); await idle(pa);
+  const txIds = p => p.evaluate(() => window.__xarajat.allTx().map(t => t.id));
+  let ia = await txIds(pa), ib = await txIds(pb);
+  check('tx deleted on A stays deleted after stale B writes', !ia.includes('crash1') && !ib.includes('crash1'));
+  check('tx added on stale B is kept', ia.includes('mergeY') && ib.includes('mergeY'));
+  // both devices create the same new month doc without seeing each other
+  await pa.evaluate(() => { const x = window.__xarajat; x.saveTx({ id: 'decA', type: 'exp', amount: 1000, currency: 'UZS', catId: 'food', accId: x.state.settings.accounts[0].id, date: '2026-12-01', time: '', note: '', createdAt: Date.now() }); });
+  await idle(pa);
+  await pb.evaluate(() => { const x = window.__xarajat; x.saveTx({ id: 'decB', type: 'exp', amount: 2000, currency: 'UZS', catId: 'food', accId: x.state.settings.accounts[0].id, date: '2026-12-02', time: '', note: '', createdAt: Date.now() }); });
+  await idle(pb);
+  await pa.evaluate(() => window.__xarajat.syncPull()); await idle(pa);
+  ia = await txIds(pa); ib = await txIds(pb);
+  check('new month created on both devices keeps both tx', ia.includes('decA') && ia.includes('decB') && ib.includes('decA') && ib.includes('decB'), `A ${ia.filter(i => /^dec/.test(i))} B ${ib.filter(i => /^dec/.test(i))}`);
+  // an edit that never reached the cloud (app closed before upload) survives a newer edit from the other device
+  await pullBoth();
+  await pb.evaluate(() => { const x = window.__xarajat, D = x.state.debts; D.debts.find(d => d.id === 'dm2').note = 'oflayn'; D._u = Date.now(); localStorage.setItem('xarajat.v1.777', JSON.stringify(x.state)); });
+  await sleep(5);
+  await debtsEdit(pa, `D.debts.find(d => d.id === 'dm1').amount = 450000;`); await idle(pa);
+  await pb.evaluate(() => window.__xarajat.syncPull()); await idle(pb);
+  await pa.evaluate(() => window.__xarajat.syncPull()); await idle(pa);
+  const b2 = await debtOf(pb, 'dm2'), b1 = await debtOf(pb, 'dm1'), a2 = await debtOf(pa, 'dm2');
+  check('unsent local edit survives the other device\'s newer write', b2 && b2.note === 'oflayn' && b1 && b1.amount === 450000, JSON.stringify([b1 && b1.amount, b2 && b2.note]));
+  check('…and is then uploaded to the other device', a2 && a2.note === 'oflayn');
+  // after reload the device still merges (base survives restarts)
+  await pb.reload(); await idle(pb);
+  await debtsEdit(pa, `D.debts.find(d => d.id === 'dm2').amount = 80000;`); await idle(pa);
+  await debtsEdit(pb, `D.debts.find(d => d.id === 'dm1').note = 'qayta';`); await idle(pb);
+  await pa.evaluate(() => window.__xarajat.syncPull()); await idle(pa);
+  const r1 = await debtOf(pa, 'dm1'), r2 = await debtOf(pa, 'dm2');
+  check('after a reload a stale write still merges', r1 && r1.note === 'qayta' && r2 && r2.amount === 80000, JSON.stringify([r1 && r1.note, r2 && r2.amount]));
+
   /* ---------- 6. Telegram UI integration ---------- */
   await pa.goto(APP + '#asosiy'); await idle(pa);
   await pa.evaluate(() => { window.__tglog.length = 0; });
@@ -172,7 +228,7 @@ const monthJson = (page, ym = '2026-11') => page.evaluate(y => { const m = windo
   await pa.click('[data-act="dfDelete"]'); await sleep(200);
   log = await pa.evaluate(() => window.__tglog.slice());
   check('destructive confirm via WebApp.showConfirm', log.some(l => l.startsWith('confirm Qarzni oʻchiramizmi')), log.join(','));
-  check('debt deleted after Telegram confirm', (await pa.evaluate(() => window.__xarajat.state.debts.debts.length)) === 0);
+  check('debt deleted after Telegram confirm', !(await pa.evaluate(() => window.__xarajat.state.debts.debts.some(d => d.amount === 100000))));
   // theme follows Telegram colorScheme + themeChanged
   await pa.evaluate(() => { window.__xarajat.state.settings.theme = 'auto'; window.Telegram.WebApp.colorScheme = 'dark'; window.Telegram.WebApp._fire('themeChanged'); });
   check('themeChanged → dark theme + dark header colour', await pa.evaluate(() => document.documentElement.dataset.theme === 'dark' && window.__tglog.includes('header #121110')));

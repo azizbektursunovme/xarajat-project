@@ -474,7 +474,7 @@ const color = (page, sel) => page.evaluate(s => { const e = document.querySelect
       if (!hdr) return route.fulfill({ status: 401, body: '{"ok":false,"error":"auth"}' });
       if (u.pathname === '/api/me') return ok({ user: { id: 777, first_name: 'Sardor', username: 'tester' }, premium: { active: !!srv.until, until: srv.until, owner: false }, bot: { username: 'xarajattt_bot' }, plans: [], reminders: { enabled: false }, gifts: srv.gifts });
       if (u.pathname === '/api/invoice') { srv.invoices.push(body); if (body.gift) srv.gifts.unshift({ code: 'GIFT' + srv.gifts.length, months: body.plan === 'y1' ? 12 : body.plan === 'm6' ? 6 : 1, note: body.note, redeemed: false, to_name: null, link: 'https://t.me/xarajattt_bot?start=gift_GIFT' + srv.gifts.length, created_at: '2026-11-17T10:0' + srv.gifts.length + ':00Z' }); else srv.until = '2027-05-17'; return ok({ link: 'https://t.me/$inv' + srv.invoices.length, order: 'o' + srv.invoices.length }); }
-      if (u.pathname === '/api/debt-share') { srv.shares.push(body); return ok({ token: 'TOK1', link: 'https://t.me/xarajattt_bot?start=debt_TOK1' }); }
+      if (u.pathname === '/api/debt-share') { srv.shares.push(body); if (srv.swapDebts) { srv.swapDebts = false; await page.evaluate(() => { const x = window.__xarajat; x.state.debts = JSON.parse(JSON.stringify(x.state.debts)); }); } return ok({ token: 'TOK1', link: 'https://t.me/xarajattt_bot?start=debt_TOK1' }); }
       if (u.pathname === '/api/debt-shares') { srv.shareReads = (srv.shareReads || 0) + 1; } // counted for the refresh checks
       if (u.pathname === '/api/debt-shares') return ok({ mine: (srv.shares.length ? [{ token: 'TOK1', status: srv.shareStatus, other_name: 'Ali', amount: 2000000, currency: 'UZS', dir: 'given', person: 'Ali', date: '2026-11-05', created_at: '2026-11-18T10:00:00Z' }] : []).concat(srv.extraMine || []), toMe: [{ token: 'TM1', owner_name: 'Jasur', amount: 700000, currency: 'UZS', dir: 'given', date: '2026-11-10', due: null, note: null, status: 'accepted' }] });
       if (u.pathname === '/api/reminders') { srv.reminders.push(body); return ok({ enabled: body.enabled, count: body.items.length }); }
@@ -515,7 +515,9 @@ const color = (page, sel) => page.evaluate(s => { const e = document.querySelect
     await X(page, () => { window.addDebt({ person: 'Ali', dir: 'given', amount: 2000000, date: '2026-11-05' }); window.__xarajat.render(); });
     const pid = await X(page, () => window.__xarajat.state.debts.people.find(p => p.name === 'Ali').id);
     await page.goto(APP + '#qarz-' + pid); await sleep(150);
+    srv.swapDebts = true; // a cloud sync replaces the notebook while the app waits for the server
     await page.locator('[data-act="debtShare"]').click(); await sleep(300);
+    check('link saved into the current record even if a sync replaced the notebook meanwhile', (await X(page, () => (window.__xarajat.state.debts.debts.find(x => x.amount === 2000000) || {}).share)) === 'TOK1');
     check('debt sent for confirmation: amount and direction', srv.shares.length === 1 && srv.shares[0].amount === 2000000 && srv.shares[0].dir === 'given' && srv.shares[0].person === 'Ali');
     check('share link opens Telegram share with the debt token', (await X(page, () => window.__tgLinks)).some(l => decodeURIComponent(l).includes('start=debt_TOK1')));
     await sleep(4000); // the app looks once by itself 4 s after sending
