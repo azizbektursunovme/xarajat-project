@@ -183,9 +183,36 @@ const color = (page, sel) => page.evaluate(s => { const e = document.querySelect
     // impossible numbers are refused
     await tapEnd(page, '[data-act="loanEdit"]');
     await page.locator('.layer input[data-k="nowPay"]').fill('100000'); await sleep(60);
-    check('too small a payment: warning in the preview', /muddatida yopilmaydi/.test(await page.locator('#lfPrev').textContent()));
+    check('too small a payment: says it does not even cover the interest', /foizni ham qoplamaydi/.test(await page.locator('#lfPrev').textContent()));
     await page.click('[data-act="lfSave"]'); await sleep(100);
     check('too small a payment: not saved', await page.locator('.layer').count() === 1 && (await sumOf()).adj.pay === 340000);
+    // what the real user typed: the bank's payment with the contract balance (no early repayments in it)
+    await page.locator('.layer input[data-k="nowPay"]').fill('343671'); await page.locator('.layer input[data-k="nowBal"]').fill('24771458'); await sleep(60);
+    let warnTxt = (await page.locator('#lfPrev .adj-err').textContent()).replace(/\s+/g, ' ');
+    check('mismatch: how long it would really take vs the 74 months left', /24 771 458 qarz 1\d\d oyda yopiladi, shartnomada esa 74 oy qolgan/.test(warnTxt), warnTxt);
+    check('mismatch: points out the balance is the contract one', /shartnoma boʻyicha, qoʻshimcha toʻlovlarsiz/.test(warnTxt), warnTxt);
+    check('mismatch: suggests the balance that fits (~17 mln) and leaving it empty', /qolgan asosiy qarz ≈ 17 \d{3} \d{3}/.test(warnTxt) && /boʻsh qoldiring/.test(warnTxt), warnTxt);
+    await page.click('[data-act="lfSave"]'); await sleep(100);
+    check('mismatch: not saved', await page.locator('.layer').count() === 1 && (await sumOf()).adj.pay === 340000);
+    // a balance that is merely off (not the contract one) gets no contract remark
+    await page.locator('.layer input[data-k="nowBal"]').fill('21000000'); await sleep(60);
+    warnTxt = await page.locator('#lfPrev .adj-err').textContent();
+    check('mismatch with another balance: no contract remark', !/qoʻshimcha toʻlovlarsiz/.test(warnTxt) && /oyda yopiladi/.test(warnTxt), warnTxt);
+    // only the payment from the bank: works
+    await page.locator('.layer input[data-k="nowBal"]').fill(''); await sleep(60);
+    check('payment alone: no warning, 343 671 a month', !(await page.locator('#lfPrev .adj-err').count()) && /343 67\d/.test(await page.locator('#lfPrev').textContent()));
+    // the same warning in Russian
+    await page.locator('.layer input[data-k="nowPay"]').fill('340000'); await page.locator('.layer input[data-k="nowBal"]').fill('15000000'); await sleep(60);
+    await page.click('[data-act="lfSave"]'); await sleep(120);
+    await X(page, () => window.setLang('ru')); await sleep(60);
+    await tapEnd(page, '[data-act="loanEdit"]');
+    await page.locator('.layer input[data-k="nowPay"]').fill('343671'); await page.locator('.layer input[data-k="nowBal"]').fill('24771458'); await sleep(60);
+    warnTxt = (await page.locator('#lfPrev .adj-err').textContent()).replace(/\s+/g, ' ');
+    check('ru: mismatch warning translated', /закроется за 1\d\d мес\., а по договору осталось 74 мес\./.test(warnTxt) && /без досрочных платежей/.test(warnTxt) && /остаток основного долга должен быть ≈ 17/.test(warnTxt) && /оставьте его пустым/.test(warnTxt) && !/[ʻʼ]/.test(warnTxt), warnTxt);
+    await page.locator('.layer input[data-k="nowPay"]').fill('340000'); await page.locator('.layer input[data-k="nowBal"]').fill('15000000'); await sleep(60);
+    await page.click('[data-act="lfSave"]'); await sleep(120);
+    await X(page, () => window.setLang('uz')); await sleep(60);
+    await tapEnd(page, '[data-act="loanEdit"]');
     // clearing both fields goes back to the contract schedule
     await page.locator('.layer input[data-k="nowPay"]').fill(''); await page.locator('.layer input[data-k="nowBal"]').fill(''); await sleep(60);
     await page.click('[data-act="lfSave"]'); await sleep(120);
