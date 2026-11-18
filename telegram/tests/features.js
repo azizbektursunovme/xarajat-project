@@ -476,7 +476,7 @@ const color = (page, sel) => page.evaluate(s => { const e = document.querySelect
       if (u.pathname === '/api/invoice') { srv.invoices.push(body); if (body.gift) srv.gifts.unshift({ code: 'GIFT' + srv.gifts.length, months: body.plan === 'y1' ? 12 : body.plan === 'm6' ? 6 : 1, note: body.note, redeemed: false, to_name: null, link: 'https://t.me/xarajattt_bot?start=gift_GIFT' + srv.gifts.length, created_at: '2026-11-17T10:0' + srv.gifts.length + ':00Z' }); else srv.until = '2027-05-17'; return ok({ link: 'https://t.me/$inv' + srv.invoices.length, order: 'o' + srv.invoices.length }); }
       if (u.pathname === '/api/debt-share') { srv.shares.push(body); return ok({ token: 'TOK1', link: 'https://t.me/xarajattt_bot?start=debt_TOK1' }); }
       if (u.pathname === '/api/debt-shares') { srv.shareReads = (srv.shareReads || 0) + 1; } // counted for the refresh checks
-      if (u.pathname === '/api/debt-shares') return ok({ mine: srv.shares.length ? [{ token: 'TOK1', status: srv.shareStatus, other_name: 'Ali', amount: 2000000, currency: 'UZS', dir: 'given' }] : [], toMe: [{ token: 'TM1', owner_name: 'Jasur', amount: 700000, currency: 'UZS', dir: 'given', date: '2026-11-10', due: null, note: null, status: 'accepted' }] });
+      if (u.pathname === '/api/debt-shares') return ok({ mine: (srv.shares.length ? [{ token: 'TOK1', status: srv.shareStatus, other_name: 'Ali', amount: 2000000, currency: 'UZS', dir: 'given', person: 'Ali', date: '2026-11-05', created_at: '2026-11-18T10:00:00Z' }] : []).concat(srv.extraMine || []), toMe: [{ token: 'TM1', owner_name: 'Jasur', amount: 700000, currency: 'UZS', dir: 'given', date: '2026-11-10', due: null, note: null, status: 'accepted' }] });
       if (u.pathname === '/api/reminders') { srv.reminders.push(body); return ok({ enabled: body.enabled, count: body.items.length }); }
       if (u.pathname === '/api/draft') return ok({ draft: { id: u.searchParams.get('id'), kind: 'tx', data: { type: 'exp', amount: 45000, currency: 'UZS', date: '2026-11-17', note: 'Korzinka', catHint: 'food', accHint: 'Karta' }, text: 'Humo: Pokupka 45 000', created_at: '' } });
       if (u.pathname === '/api/draft/done') { srv.drafts.push(body.id); return ok({}); }
@@ -535,6 +535,40 @@ const color = (page, sel) => page.evaluate(s => { const e = document.querySelect
     check('back to visible: answer refreshed (rad etdi)', /rad etdi/.test(await page.locator('.sharebox').textContent()));
     srv.shareStatus = 'accepted'; await X(page, () => sharesRefresh()); await sleep(200);
     check('person page shows the other side confirmed', /tasdiqladi/.test(await page.locator('.sharebox').textContent()));
+    // “Qayta yuborish”: the link names the bot; if the server could not tell the bot's name, no broken t.me/?start=… link goes out
+    await X(page, () => { window.__tgLinks = []; });
+    await page.locator('[data-act="debtShare"]').click(); await sleep(300);
+    let resent = (await X(page, () => window.__tgLinks || [])).map(l => decodeURIComponent(l));
+    check('re-send: same token, link names the bot', resent.length === 1 && resent[0].includes('t.me/xarajattt_bot?start=debt_TOK1') && srv.shares.length === 1, resent);
+    await X(page, () => { window.__meKeep = ME; ME = Object.assign({}, ME, { bot: { username: null } }); window.__tgLinks = []; });
+    await page.locator('[data-act="debtShare"]').click(); await sleep(300);
+    resent = await X(page, () => window.__tgLinks || []);
+    check('re-send without the bot name: nothing broken is sent', resent.length === 0, resent);
+    await X(page, () => { ME = window.__meKeep; });
+    // two links for one debt (a real user's report: the bot said “confirmed”, the app kept “waiting”):
+    // the debt's own link waits, an earlier link for the same debt (person, direction, date, currency) was confirmed
+    const shareTxt = async () => (await page.locator('.sharebox').textContent()).replace(/\s+/g, ' ');
+    const OLD = { token: 'OLD1', status: 'accepted', other_name: 'Ali', amount: 2000000, currency: 'UZS', dir: 'given', person: 'Ali', date: '2026-11-05', created_at: '2026-11-05T10:00:00Z', responded_at: '2026-11-05T11:00:00Z' };
+    srv.shareStatus = 'pending'; srv.extraMine = [OLD];
+    await X(page, () => sharesRefresh()); await sleep(200);
+    check('two links, the earlier one confirmed: shows “tasdiqladi”, nothing to poll', /tasdiqladi/.test(await shareTxt()) && !(await X(page, () => sharesWaiting())), await shareTxt());
+    // an answer for a different debt (another date) does not count
+    srv.extraMine = [Object.assign({}, OLD, { date: '2026-10-01' })];
+    await X(page, () => sharesRefresh()); await sleep(200);
+    check('a confirmation of another debt (other date) does not count', /javob kutilmoqda/.test(await shareTxt()) && await X(page, () => sharesWaiting()), await shareTxt());
+    // the notebook lost the link (another device saved over it): sending again reuses the server's link, no second one
+    srv.extraMine = [];
+    await X(page, () => { const d = window.__xarajat.state.debts.debts.find(x => x.amount === 2000000); delete d.share; window.__tgLinks = []; window.__xarajat.render(); });
+    let posts = srv.shares.length;
+    check('lost link: the button still says “Qayta yuborish”', /Qayta yuborish/.test(await shareTxt()));
+    await page.locator('[data-act="debtShare"]').click(); await sleep(300);
+    resent = (await X(page, () => window.__tgLinks || [])).map(l => decodeURIComponent(l));
+    check('lost link: re-send uses the existing link, no new one', srv.shares.length === posts && resent.length === 1 && resent[0].includes('start=debt_TOK1') && (await X(page, () => window.__xarajat.state.debts.debts.find(x => x.amount === 2000000).share)) === 'TOK1', resent);
+    // after a refusal a new link is made (the bot answers an old one “already answered”)
+    srv.shareStatus = 'rejected'; await X(page, () => sharesRefresh()); await sleep(200);
+    await page.locator('[data-act="debtShare"]').click(); await sleep(300);
+    check('after “rad etdi”: sending again makes a new link', srv.shares.length === posts + 1);
+    srv.shareStatus = 'accepted'; srv.extraMine = []; await X(page, () => sharesRefresh()); await sleep(4000);
     await page.goto(APP + '#qarzlar'); await sleep(150);
     check('debts sent to me appear', /Sizga yuborilgan/.test(await page.locator('#app').textContent()) && /Jasur/.test(await page.locator('#app').textContent()));
     await page.locator('[data-act="shareImport"]').click(); await sleep(150);
