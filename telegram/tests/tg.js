@@ -23,7 +23,7 @@ async function device(browser, opts = {}) {
 const idle = async (page, ms = 15000) => { const t = Date.now(); await sleep(50); while (Date.now() - t < ms) { if (await page.evaluate(() => !window.__xarajat.sync.busy() && !window.__xarajat.sync.pulling)) return true; await sleep(100); } return false; };
 async function onboard(page) {
   await page.evaluate(d => window.__xarajat.setToday(d), TODAY);
-  await page.click('[data-act="obStart"]'); await page.locator('[data-ob="uname"]').fill('Sardor'); await page.click('[data-act="obName"]');
+  if (await page.locator('[data-act="dGo"]').count()) await page.click('[data-act="dGo"]'); await page.click('[data-act="obStart"]'); await page.locator('[data-ob="uname"]').fill('Sardor'); await page.click('[data-act="obName"]');
   await page.locator('[data-ob="name"]').nth(0).fill('Naqd');
   await page.locator('[data-ob="start"]').nth(0).fill('1000000');
   await page.locator('[data-ob="name"]').nth(1).fill('Humo');
@@ -262,6 +262,22 @@ const monthJson = (page, ym = '2026-11') => page.evaluate(y => { const m = windo
   check('wipe removes every d_ key from CloudStorage', [...cloud.m.keys()].filter(k => k.startsWith('d_')).length === 0, [...cloud.m.keys()].length);
   await C.page.evaluate(() => window.__xarajat.syncPull()); await idle(C.page); await sleep(200);
   check('other device sees the wipe (back to onboarding, not re-uploaded)', await C.page.evaluate(() => !window.__xarajat.state.settings) && [...cloud.m.keys()].length === 0);
+
+  /* ---------- 8b. a wipe while an upload is on its way leaves nothing behind ---------- */
+  {
+    let left = 0;
+    for (let i = 0; i < 6; i++) {
+      const W = await device(browser, { cloud: new Cloud() });
+      await onboard(W.page); await idle(W.page);
+      await W.page.evaluate(() => { const x = window.__xarajat; x.saveTx({ id: 'w1', type: 'exp', amount: 1000, currency: 'UZS', catId: 'food', accId: x.state.settings.accounts[0].id, date: '2026-11-17', time: '', note: '', createdAt: 1 }); });
+      await sleep(610 + i * 12); // the upload has just started
+      await W.page.evaluate(() => window.__xarajat.reset());
+      await sleep(400);
+      left += [...W.cloud.m.keys()].filter(k => k.startsWith('d_')).length;
+      await W.ctx.close();
+    }
+    check('wipe during an in-flight upload leaves the cloud empty (6 tries)', left === 0, left + ' keys left');
+  }
 
   check('no page errors', errors.length === 0, errors.slice(0, 5).join(' | '));
   await browser.close();

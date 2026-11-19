@@ -26,7 +26,7 @@ async function fresh(browser, w = 390, h = 844, scheme = 'light') {
 async function seed(page, today = '2026-11-17') {
   await page.evaluate(async () => { localStorage.clear(); await window.__xarajat.reset(); });
   await page.evaluate(d => window.__xarajat.setToday(d), today);
-  await page.click('[data-act="obStart"]'); await page.locator('[data-ob="uname"]').fill('Sardor'); await page.click('[data-act="obName"]');
+  if (await page.locator('[data-act="dGo"]').count()) await page.click('[data-act="dGo"]'); await page.click('[data-act="obStart"]'); await page.locator('[data-ob="uname"]').fill('Sardor'); await page.click('[data-act="obName"]');
   await page.locator('[data-ob="name"]').nth(0).fill('Naqd');
   await page.click('[data-act="obNext"]'); await page.click('[data-act="obFinish"]');
   await page.evaluate(() => {
@@ -367,7 +367,7 @@ async function seed(page, today = '2026-11-17') {
   await page.reload(); await sleep(300);
   await E(() => localStorage.clear());
   await page.reload(); await sleep(300);
-  check('after reset: onboarding shown', (await page.locator('[data-act="obStart"]').count()) > 0);
+  check('after reset: onboarding shown (design question first)', (await page.locator('[data-act="dGo"]').count()) > 0);
   // import through UI: need settings screen => onboarded; use doImport directly then also UI path
   await E(b => { window.__bk = b; }, backup);
   await E(async () => { const p = doImport(window.__bk); await new Promise(r => setTimeout(r, 200)); });

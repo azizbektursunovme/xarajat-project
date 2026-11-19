@@ -10,7 +10,7 @@ const { installTelegram } = require('./mock-tg');
   const p = await ctx.newPage();
   await p.goto('file://' + path.resolve(__dirname, '..', 'index.html')); await p.waitForTimeout(300);
   await p.evaluate(() => window.__xarajat.setToday('2026-11-17'));
-  await p.click('[data-act="obStart"]'); await p.locator('[data-ob="uname"]').fill('Sardor'); await p.click('[data-act="obName"]');
+  if (await p.locator('[data-act="dGo"]').count()) await p.click('[data-act="dGo"]'); await p.click('[data-act="obStart"]'); await p.locator('[data-ob="uname"]').fill('Sardor'); await p.click('[data-act="obName"]');
   await p.locator('[data-ob="name"]').nth(0).fill('Naqd'); await p.locator('[data-ob="start"]').nth(0).fill('1250000');
   await p.click('[data-act="obNext"]'); await p.locator('[data-ob="budget"]').fill('9000000'); await p.click('[data-act="obFinish"]');
   await p.waitForTimeout(300);

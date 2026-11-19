@@ -23,7 +23,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await page.goto(APP);
   await sleep(250);
   await page.evaluate(async d => { await window.__xarajat.reset(); window.__xarajat.setToday(d); }, TODAY);
-  await page.click('[data-act="obStart"]'); await page.locator('[data-ob="uname"]').fill('Sardor'); await page.click('[data-act="obName"]');
+  if (await page.locator('[data-act="dGo"]').count()) await page.click('[data-act="dGo"]'); await page.click('[data-act="obStart"]'); await page.locator('[data-ob="uname"]').fill('Sardor'); await page.click('[data-act="obName"]');
   // onboarding without a budget, so the home screen offers "Belgilash"
   await page.locator('[data-ob="name"]').nth(0).fill('Naqd');
   await page.locator('[data-ob="start"]').nth(0).fill('1000000');

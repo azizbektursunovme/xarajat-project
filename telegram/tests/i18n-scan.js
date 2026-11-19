@@ -37,6 +37,7 @@ const USER = /^(Naqd|Humo|Karta|Dollar|Sardor|Ali|Vali|Avtokredit|Kapitalbank|Te
   const close = async () => { const c = p.locator('.layer [data-act="close"]'); if (await c.count()) await c.last().click(); else await p.keyboard.press('Escape'); await sleep(80); };
   // intro + onboarding in the chosen language
   await p.click(`[data-act="lang"][data-l="${LANG}"]`); await sleep(150);
+  await scan('design'); await p.click('[data-act="dPick"][data-d="zamonaviy"]'); await scan('design-z'); await p.click('[data-act="dPick"][data-d="daftar"]'); await p.click('[data-act="dGo"]');
   await scan('intro');
   await p.click('[data-act="obStart"]'); await scan('name');
   await p.locator('[data-ob="uname"]').fill('Sardor'); await p.click('[data-act="obName"]'); await scan('accounts');

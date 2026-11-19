@@ -22,7 +22,7 @@ async function fresh(browser, scheme = 'light', username) {
   return { ctx, page };
 }
 async function onboard(page, name = 'Sardor') {
-  await page.click('[data-act="obStart"]'); await page.locator('[data-ob="uname"]').fill(name); await page.click('[data-act="obName"]');
+  if (await page.locator('[data-act="dGo"]').count()) await page.click('[data-act="dGo"]'); await page.click('[data-act="obStart"]'); await page.locator('[data-ob="uname"]').fill(name); await page.click('[data-act="obName"]');
   await page.locator('[data-ob="name"]').nth(0).fill('Naqd'); await page.locator('[data-ob="start"]').nth(0).fill('5000000');
   await page.click('[data-act="obNext"]'); await page.click('[data-act="obFinish"]'); await sleep(100);
 }
@@ -441,8 +441,10 @@ const color = (page, sel) => page.evaluate(s => { const e = document.querySelect
   {
     const { ctx, page } = await fresh(browser, 'dark');
     check('opens in the light (day) theme even when Telegram is dark', (await X(page, () => document.documentElement.dataset.theme)) === 'light');
-    check('opens in Uzbek', /Boshlash/.test(await page.locator('#app').textContent()) && (await X(page, () => document.documentElement.lang)) === 'uz');
+    check('opens in Uzbek', /Dizaynni tanlang/.test(await page.locator('#app').textContent()) && (await X(page, () => document.documentElement.lang)) === 'uz');
     await page.click('[data-act="lang"][data-l="ru"]'); await sleep(100);
+    check('design question switches to Russian', /Выберите дизайн/.test(await page.locator('#app').textContent()));
+    await page.click('[data-act="dGo"]'); await sleep(100);
     check('intro switches to Russian', /Блокнот прямо в Telegram/.test(await page.locator('#app').textContent()));
     await onboard(page);
     const ht = await page.locator('#app').textContent();

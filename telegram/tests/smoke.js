@@ -42,7 +42,9 @@ const check = (name, cond, extra = '') => { console.log((cond ? 'PASS ' : 'FAIL 
   };
 
   /* ---------- intro + name ---------- */
-  check('intro is the first screen', await page.locator('[data-act="obStart"]').count() === 1);
+  check('design question is the first screen', await page.locator('[data-act="dGo"]').count() === 1 && await page.locator('[data-act="dPick"]').count() === 2);
+  await click('[data-act="dGo"]');
+  check('then the intro', await page.locator('[data-act="obStart"]').count() === 1);
   await page.waitForTimeout(1300);
   await shot('00-intro-light');
   await click('[data-act="obStart"]');
