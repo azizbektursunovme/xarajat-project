@@ -118,6 +118,23 @@ const check = (name, cond, extra = '') => { console.log((cond ? 'PASS ' : 'FAIL 
   /* daily limit */
   r = await X(() => window.__xarajat.calc.dailyLimit(9000000, 5468000, '2026-11-17'));
   check('daily limit = (9 000 000 − 5 468 000)/14', r.limit === Math.floor(3532000 / 14) && r.daysLeft === 14, JSON.stringify(r));
+  // "today's allowance" is fixed at the start of the day, so what is spent today comes off it in full
+  // (17 Nov: 186 000 + 32 000 + 38 000 = 256 000 spent today; before today 5 212 000)
+  const TODAY_EXP = 256000, BASE = Math.floor((9000000 - 5468000 + TODAY_EXP) / 14), ALLOW = BASE - TODAY_EXP;
+  r = await X(([e]) => window.__xarajat.calc.dailyLimit(9000000, 5468000, '2026-11-17', e), [TODAY_EXP]);
+  check('daily limit minus today = (9 000 000 − 5 212 000)/14 − 256 000', r.limit === ALLOW && r.left === ALLOW && r.daysLeft === 14, JSON.stringify(r));
+  r = await X(() => window.__xarajat.calc.dailyLimit(1000000, 900000, '2026-11-17', 300000));
+  check('spent more than today allows: limit 0, left negative, month not over', r.limit === 0 && r.left < 0 && r.over === false, JSON.stringify(r));
+  await click('#tabbar a[href="#asosiy"]');
+  const digits = s => s.replace(/[^\d]/g, '');
+  check('home shows today allowance after today\'s spending', digits(await page.locator('.hero-n').first().innerText()) === String(ALLOW), await page.locator('.hero-n').first().innerText());
+  await click('.fab');
+  for (const ch of '4000') await page.locator(`.keys [data-k="${ch}"]`).click();
+  await page.waitForTimeout(80);
+  const hint = await page.locator('.layer').innerText();
+  check('add sheet: today allowance shrinks by the typed amount', /Bugungi limitdan/.test(hint) ? digits((hint.match(/Bugungi limitdan([^\n]*)qoladi/) || ['', ''])[1]) === String(ALLOW - 4000) : /limitidan|Bu oy/.test(hint), (hint.match(/[^\n]*(limit|Bu oy)[^\n]*/) || [''])[0]);
+  await page.keyboard.press('Escape'); await page.waitForTimeout(150);
+  if (await page.locator('.layer').count()) { await page.locator('.layer [data-act="close"], .layer .x, .layer [aria-label="Yopish"]').first().click().catch(() => {}); await page.waitForTimeout(150); }
 
   /* edit + undo delete */
   await click('#tabbar a[href="#asosiy"]');
