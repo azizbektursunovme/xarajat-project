@@ -279,6 +279,98 @@ const monthJson = (page, ym = '2026-11') => page.evaluate(y => { const m = windo
     check('wipe during an in-flight upload leaves the cloud empty (6 tries)', left === 0, left + ' keys left');
   }
 
+  /* ---------- 9. fullscreen: phones only (Bot API 8.0+), expand everywhere else; layout clears Telegram's insets ---------- */
+  {
+    // Galaxy S24 Ultra size; once fullscreen the client reports status bar 40, its close/menu row 48, gesture bar 24
+    const FS = { top: 40, contentTop: 48, bottom: 24 }, SAT = FS.top + FS.contentTop, SAB = FS.bottom;
+    const phone = async opts => {
+      const ctx = await browser.newContext({ viewport: { width: 412, height: 915 }, deviceScaleFactor: 1 });
+      await installTelegram(ctx, Object.assign({ cloud: new Cloud(), fsInsets: FS }, opts));
+      const page = await ctx.newPage();
+      page.on('pageerror', e => errors.push('pageerror: ' + e.message));
+      page.on('console', m => { if (m.type() === 'error' && !/ERR_|net::|Failed to load resource/.test(m.text())) errors.push(m.text()); });
+      await page.goto(APP); await sleep(200);
+      return { ctx, page, log: () => page.evaluate(() => window.__tglog.slice()) };
+    };
+    const count = (log, x) => log.filter(l => l === x).length;
+
+    // where the first header's content starts and the tab bar's content ends, on the current screen
+    const frame = page => page.evaluate(() => {
+      window.scrollTo(0, 0);
+      const box = e => e.getBoundingClientRect();
+      const head = document.querySelector('#app .mast, #app .zhead, #app .intro, #app .ob-hero');
+      const kids = head ? [...head.children].filter(e => box(e).height > 0) : [];
+      const tabs = [...document.querySelectorAll('#tabbar .tab, #tabbar .fab')];
+      return {
+        head: head ? head.className : 'none', headTop: kids.length ? Math.round(Math.min(...kids.map(e => box(e).top))) : -1,
+        tabBottom: tabs.length ? Math.round(Math.max(...tabs.map(e => box(e).bottom))) : 0, vh: innerHeight,
+        band: Math.round(box(document.querySelector('.topband')).height),
+      };
+    });
+
+    /* Android 8.0: fullscreen requested once, expand kept as the fallback */
+    const P = await phone({ platform: 'android', version: '8.0' });
+    let l = await P.log();
+    check('android 8.0: requestFullscreen called once', count(l, 'requestFullscreen') === 1, l.slice(0, 8).join(','));
+    check('android 8.0: expand still called, before the fullscreen request', l.includes('expand') && l.indexOf('expand') < l.indexOf('requestFullscreen'));
+    check('android 8.0: app is fullscreen', await P.page.evaluate(() => window.Telegram.WebApp.isFullscreen));
+    check('fullscreen: header colour sent again after the switch (status bar contrast)', count(l, 'header #F1ECE1') === 2, l.join(','));
+    let f = await frame(P.page);
+    check('fullscreen first run: design question starts below the insets', f.headTop >= SAT, JSON.stringify(f));
+    check('fullscreen: top band covers status bar + Telegram buttons', f.band === SAT, f.band);
+    await onboard(P.page); await sleep(200);
+    for (const [design, theme] of [['daftar', 'light'], ['zamonaviy', 'dark']]) {
+      await P.page.evaluate(([d, t]) => { const x = window.__xarajat; x.state.settings.design = d; x.state.settings.theme = t; location.hash = '#asosiy'; x.render(); }, [design, theme]);
+      await sleep(150);
+      for (const h of ['#asosiy', '#tarix', '#qarzlar', '#kreditlar', '#sozlamalar']) {
+        await P.page.evaluate(h => { location.hash = h; }, h); await sleep(120);
+        f = await frame(P.page);
+        check(`fullscreen ${design} ${h}: header clears top inset (${SAT}px)`, f.headTop >= SAT, JSON.stringify(f));
+        check(`fullscreen ${design} ${h}: tab bar and + clear bottom inset (${SAB}px)`, f.tabBottom > 0 && f.tabBottom <= f.vh - SAB, JSON.stringify(f));
+      }
+      await P.page.evaluate(() => { location.hash = '#asosiy'; }); await sleep(120);
+      await P.page.click('.fab'); await sleep(150);
+      const s = await P.page.evaluate(() => { const r = document.querySelector('.layer .sheet').getBoundingClientRect(), b = document.querySelector('.layer #afSave').getBoundingClientRect(); return { top: Math.round(r.top), save: Math.round(b.bottom), vh: innerHeight }; });
+      check(`fullscreen ${design}: add sheet starts below the top inset, Save above the bottom one`, s.top >= SAT && s.save <= s.vh - SAB, JSON.stringify(s));
+      await P.page.keyboard.press('Escape');
+      const c = await P.page.evaluate(() => [...window.__tglog].reverse());
+      const bg = design === 'daftar' ? '#F1ECE1' : '#0D1024';
+      check(`fullscreen ${design} ${theme}: header, background and bottom bar colours follow`, ['header', 'bg', 'bottombar'].every(k => c.find(x => x.startsWith(k + ' ')) === k + ' ' + bg), c.filter(x => /^(header|bg|bottombar) /.test(x)).slice(0, 3).join(','));
+    }
+    await P.ctx.close();
+
+    /* iOS 8.0 too */
+    const I = await phone({ platform: 'ios', version: '8.0' });
+    check('ios 8.0: requestFullscreen called once', count(await I.log(), 'requestFullscreen') === 1);
+    await I.ctx.close();
+
+    /* desktop and web clients: never (it would take over the whole monitor) */
+    for (const platform of ['tdesktop', 'macos', 'weba', 'webk', 'unknown']) {
+      const D = await phone({ platform, version: '8.0' });
+      l = await D.log();
+      check(`${platform} 8.0: no requestFullscreen, expanded`, !l.includes('requestFullscreen') && l.includes('expand'), l.slice(0, 6).join(','));
+      f = await frame(D.page);
+      check(`${platform}: no insets, no top band`, f.band === 0 && f.headTop < SAT, JSON.stringify(f));
+      await D.ctx.close();
+    }
+
+    /* older phones (7.x): expand only */
+    for (const version of ['7.10', '7.7']) {
+      const O = await phone({ platform: 'android', version });
+      l = await O.log();
+      check(`android ${version}: expand only, no requestFullscreen`, l.includes('expand') && !l.includes('requestFullscreen'), l.slice(0, 6).join(','));
+      await O.ctx.close();
+    }
+
+    /* the client refuses: stays expanded, quietly */
+    const R = await phone({ platform: 'android', version: '8.0', fsFail: 'UNSUPPORTED' });
+    l = await R.log();
+    check('fullscreenFailed: expand again, app not fullscreen, no insets', count(l, 'requestFullscreen') === 1 && count(l, 'expand') === 2 && !(await R.page.evaluate(() => window.Telegram.WebApp.isFullscreen)) && (await frame(R.page)).band === 0, l.join(','));
+    await onboard(R.page); await sleep(150);
+    check('fullscreenFailed: app still usable', (await R.page.locator('#tabbar .fab').count()) === 1);
+    await R.ctx.close();
+  }
+
   check('no page errors', errors.length === 0, errors.slice(0, 5).join(' | '));
   await browser.close();
   console.log(fails.length ? `\n${fails.length} FAILED` : '\nALL PASSED');

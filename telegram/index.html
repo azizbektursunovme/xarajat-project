@@ -35,7 +35,7 @@
 }
 /* ===================== BASE ===================== */
 *{box-sizing:border-box;margin:0;padding:0}
-html{background:var(--bg);-webkit-text-size-adjust:100%}
+html{background:var(--bg);-webkit-text-size-adjust:100%;scroll-padding-top:var(--sat)}
 body{max-width:480px;margin:0 auto;min-height:100vh;min-height:100dvh;background:var(--bg);font-family:var(--sans);color:var(--ink);font-size:16px;line-height:1.45;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
 body.lock{overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:inherit;-webkit-appearance:none;appearance:none}
@@ -270,9 +270,9 @@ a.row{min-height:44px;align-items:center}
 .layer>.dim{position:absolute;inset:0;background:var(--dim);animation:fade .18s ease-out}
 .sheetwrap{position:relative;width:100%;max-width:480px;animation:up .22s cubic-bezier(.2,.8,.2,1)}
 .sheet{position:relative;background:var(--paper2);max-height:calc(100vh - 28px - var(--sat));max-height:calc(100dvh - 28px - var(--sat));overflow:auto;overscroll-behavior:contain;padding:14px 22px calc(20px + var(--sab))}
-.layer.center{justify-content:center;padding:20px}
+.layer.center{justify-content:center;padding:calc(20px + var(--sat)) 20px calc(20px + var(--sab))}
 .layer.center .sheetwrap{max-width:380px;animation:fade .15s}
-.layer.center .sheet{box-shadow:var(--shadow);padding:22px 20px 20px;border:1px solid var(--rule)}
+.layer.center .sheet{box-shadow:var(--shadow);padding:22px 20px 20px;border:1px solid var(--rule);max-height:calc(100vh - 40px - var(--sat) - var(--sab));max-height:calc(100dvh - 40px - var(--sat) - var(--sab))}
 @keyframes up{from{transform:translateY(60px)}to{transform:none}}
 @keyframes fade{from{opacity:0}}
 .shead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 -10px 0 0}
@@ -385,6 +385,9 @@ html.short .keys button{min-height:46px;font-size:27px}
 html.short .save{min-height:52px;margin-top:8px}
 @media (max-width:380px){ .cats>button{font-size:11.5px} .hero-n{font-size:72px} .terms .mono{font-size:12px;word-spacing:-.4em} .terms>div{padding-left:7px} .types{gap:18px} .types>a,.types>button{font-size:15px} }
 @media (min-width:520px){ body{border-left:1px solid var(--rule2);border-right:1px solid var(--rule2)} }
+/* fullscreen in Telegram: the status bar and Telegram's close/menu buttons sit over the page; this band (0 tall
+   elsewhere) keeps scrolled content from running under them. Under the sheets' dim (z 60), over the page. */
+.topband{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;height:var(--sat);background:var(--bg);z-index:35}
 .syncdot{position:fixed;top:calc(var(--sat) + 6px);right:max(8px,calc(50% - 232px));width:7px;height:7px;border-radius:50%;z-index:40;pointer-events:none;opacity:0;transition:opacity .3s}
 .syncdot.saving{opacity:.9;background:var(--sig);animation:blink 1s steps(1) infinite}
 .syncdot.error{opacity:1;background:var(--dng)}
@@ -449,6 +452,7 @@ html.short .save{min-height:52px;margin-top:8px}
   --edge-c:rgba(255,255,255,.07);--shadow:none;--glow:rgba(120,132,255,.24);--key:rgba(255,255,255,.05);
 }
 [data-design=zamonaviy] body{background:radial-gradient(100% 380px at 50% 0,var(--glow),transparent 72%) no-repeat,var(--bg);font-family:var(--sans)}
+[data-design=zamonaviy] .topband{background:radial-gradient(100% 380px at 50% 0,var(--glow),transparent 72%) no-repeat,var(--bg)} /* same glow as the page top: no seam */
 [data-design=zamonaviy] .serif,[data-design=zamonaviy] .disp{font-weight:500;letter-spacing:-.02em}
 [data-design=zamonaviy] .handnote,[data-design=zamonaviy] .gnote,[data-design=zamonaviy] .gfrom,[data-design=zamonaviy] .f textarea,[data-design=zamonaviy] .namein{font-family:var(--sans)}
 [data-design=zamonaviy] .it,[data-design=zamonaviy] .rc-head .serif,[data-design=zamonaviy] .dh .serif,[data-design=zamonaviy] .dsub,[data-design=zamonaviy] .gnote,[data-design=zamonaviy] .gfrom,[data-design=zamonaviy] .handnote,[data-design=zamonaviy] .f textarea,[data-design=zamonaviy] .greet,[data-design=zamonaviy] .plate .pt,[data-design=zamonaviy] .empty .serif,[data-design=zamonaviy] .u,[data-design=zamonaviy] .fld .v.ph,[data-design=zamonaviy] .fld input::placeholder,[data-design=zamonaviy] .ailine.miss .v,[data-design=zamonaviy] .intro .word i{font-style:normal}
@@ -494,7 +498,8 @@ html.short .save{min-height:52px;margin-top:8px}
 /* stamps become pills */
 [data-design=zamonaviy] .stamp,[data-design=zamonaviy] .mini-stamp{transform:none!important;border:0;border-radius:99px;padding:3px 9px;background:color-mix(in srgb,currentColor 14%,transparent);font-family:var(--sans);font-size:12px;font-weight:600;line-height:1.4}
 [data-design=zamonaviy] .prochip{border-radius:99px;font-family:var(--sans);font-size:11px;font-weight:600;padding:1px 7px}
-/* tab bar: floating pill */
+/* tab bar: floating pill; below and beside it the page fades into the background instead of showing through over the gesture bar */
+[data-design=zamonaviy] .tabbar{background:linear-gradient(to bottom,transparent,var(--bg) 60%)}
 [data-design=zamonaviy] .tabbar nav{margin:0 14px calc(10px + var(--sab));padding:0 6px;height:68px;align-items:center;border:1px solid var(--edge-c);border-radius:34px;background:color-mix(in srgb,var(--paper2) 92%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);box-shadow:0 18px 40px -16px rgba(10,12,30,.45)}
 [data-design=zamonaviy] .tab{padding-top:0;min-height:64px;justify-content:center;font-size:11px;gap:2px}
 [data-design=zamonaviy] .tab.on{color:var(--ink)}
@@ -638,6 +643,7 @@ html.short .save{min-height:52px;margin-top:8px}
 <div id="app"></div>
 <div id="tabbar"></div>
 <div id="layers"></div>
+<div class="topband" aria-hidden="true"></div>
 <div id="syncdot" class="syncdot" aria-hidden="true"></div>
 <script>
 'use strict';
@@ -681,7 +687,11 @@ let tgLastBg = '';
 function tgColors(bg) {
   if (!tgv('6.1')) return;
   if (bg === tgLastBg) return; tgLastBg = bg;
-  try { WA.setHeaderColor(bg); WA.setBackgroundColor(bg); if (tgv('7.10') && WA.setBottomBarColor) WA.setBottomBarColor(bg); } catch (e) { }
+  // one at a time, so a colour one client refuses (the header takes #hex only from 6.9) does not keep back the others.
+  // In fullscreen the header is see-through; its colour still sets the status bar icons and Telegram's buttons.
+  try { WA.setHeaderColor(tgv('6.9') ? bg : 'bg_color'); } catch (e) { }
+  try { WA.setBackgroundColor(bg); } catch (e) { }
+  if (tgv('7.10') && WA.setBottomBarColor) try { WA.setBottomBarColor(bg); } catch (e) { }
 }
 /* BackButton: visible on detail pages, settings and whenever a sheet is open */
 function tgBackSync() {
@@ -701,10 +711,24 @@ function tgDirtySync() {
   const dirty = layers.some(l => l.dirty);
   try { dirty ? WA.enableClosingConfirmation() : WA.disableClosingConfirmation(); } catch (e) { }
 }
+/* Phones run the app fullscreen (Bot API 8.0): no Telegram header bar above it, no strip below it; Telegram's
+   close/menu buttons float over the top, inside var(--sat). Never on desktop or web clients, where fullscreen
+   would take over the whole monitor. Older clients, and a client that refuses, keep the expanded sheet. */
+const TG_PHONE = IN_TG && (WA.platform === 'android' || WA.platform === 'ios');
+function tgFullscreen() {
+  if (!TG_PHONE || !tgv('8.0') || typeof WA.requestFullscreen !== 'function' || WA.isFullscreen) return;
+  try { WA.requestFullscreen(); } catch (e) { }
+}
 function tgInit() {
   if (!IN_TG) return;
   try { WA.ready(); } catch (e) { }
-  try { WA.expand(); } catch (e) { }
+  try { WA.expand(); } catch (e) { } // full height first: what stays if fullscreen is not there
+  tgFullscreen();
+  if (tgv('8.0')) {
+    try { WA.onEvent('fullscreenFailed', () => { try { WA.expand(); } catch (e) { } }); } catch (e) { }
+    // the insets change with the mode (their CSS vars are updated by Telegram's script); refit, and resend the header colour for the status bar
+    try { WA.onEvent('fullscreenChanged', () => { fitViewport(); tgLastBg = ''; applyTheme(); }); } catch (e) { }
+  }
   if (tgv('7.7') && WA.disableVerticalSwipes) try { WA.disableVerticalSwipes(); } catch (e) { }
   if (tgv('6.1') && WA.BackButton) try { WA.BackButton.onClick(tgBack); } catch (e) { }
   try { WA.onEvent('themeChanged', () => applyTheme()); } catch (e) { }
@@ -4874,7 +4898,7 @@ function render() {
       }
     } catch (e) {
       console.error(e);
-      v = html`<div class="wrap" style="padding-top:60px"><div class="empty"><div class="serif">Nimadir xato ketdi</div><p>${String(e && e.message || e)}</p><a class="btn ghost sm" href="#asosiy" style="margin-top:14px">Asosiyga</a></div></div>`;
+      v = html`<div class="wrap" style="padding-top:calc(60px + var(--sat))"><div class="empty"><div class="serif">Nimadir xato ketdi</div><p>${String(e && e.message || e)}</p><a class="btn ghost sm" href="#asosiy" style="margin-top:14px">Asosiyga</a></div></div>`;
     }
     app.innerHTML = v.s; app.className = '';
     tb.className = 'tabbar'; tb.innerHTML = tabbar(tab).s;
