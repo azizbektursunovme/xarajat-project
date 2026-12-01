@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Xarajat — A. Toza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="data.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  --canvas: #F2F4F7; --surface: #FFFFFF; --ink: #0F172A; --muted: #64748B; --line: #E6E9EF;
+  --brand: #2436C9; --brand-2: #3D52E6; --brand-soft: #E9ECFF;
+  --red: #E5484D; --red-soft: #FDECEC; --green: #12A150; --green-soft: #E5F6EC; --amber: #B45309; --amber-soft: #FEF3E2;
+  --food: #F59E0B; --home: #0EA5A0; --other: #8B5CF6; --transport: #3B82F6; --cafe: #EA580C; --health: #EC4899; --comm: #6366F1; --income: #12A150;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Onest', system-ui, sans-serif; background: #DCE1EA; color: var(--ink); font-feature-settings: 'tnum' 1; -webkit-font-smoothing: antialiased; }
+.board { width: 1346px; padding: 44px 48px 56px; }
+.board h1 { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+.board p.lead { color: #475569; font-size: 17px; margin-top: 6px; max-width: 760px; line-height: 1.45; }
+.row { display: flex; gap: 40px; margin-top: 30px; align-items: flex-start; }
+.cap { font-size: 15px; font-weight: 600; color: #475569; margin-top: 14px; text-align: center; }
+.phone { width: 390px; height: 844px; border-radius: 46px; overflow: hidden; position: relative; background: var(--canvas); box-shadow: 0 30px 60px -30px rgba(15, 23, 42, .45), 0 0 0 1px rgba(15, 23, 42, .06); }
+.sb { height: 47px; padding: 16px 30px 0 34px; display: flex; justify-content: space-between; font-weight: 600; font-size: 15px; }
+.sbi { display: flex; gap: 5px; align-items: center; }
+.pad { padding: 0 18px; }
+.money { font-weight: 700; letter-spacing: -.02em; white-space: nowrap; }
+.som { font-weight: 500; opacity: .6; font-size: .55em; margin-left: .25em; letter-spacing: 0; }
+
+/* header */
+.hdr { display: flex; align-items: center; gap: 12px; padding: 8px 18px 14px; }
+.ava { width: 42px; height: 42px; border-radius: 50%; background: var(--brand-soft); color: var(--brand); display: grid; place-items: center; font-weight: 700; font-size: 17px; flex: none; }
+.hdr .who { flex: 1; min-width: 0; }
+.hdr .hi { font-size: 18px; font-weight: 700; }
+.hdr .dt { font-size: 13.5px; color: var(--muted); margin-top: 1px; white-space: nowrap; }
+.ibtn { width: 42px; height: 42px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; color: var(--ink); flex: none; position: relative; }
+.ibtn .dot { position: absolute; top: 10px; right: 11px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); border: 2px solid #fff; }
+.pill { display: inline-flex; align-items: center; gap: 4px; height: 34px; padding: 0 12px 0 14px; border-radius: 99px; background: var(--surface); font-weight: 600; font-size: 14px; }
+
+/* hero */
+.hero { margin: 0 18px; border-radius: 28px; padding: 20px 20px 18px; color: #fff; background: radial-gradient(120% 140% at 100% 0%, #4F63F0 0%, var(--brand) 45%, #1B2AA8 100%); position: relative; overflow: hidden; }
+.hero::after { content: ''; position: absolute; right: -60px; top: -70px; width: 220px; height: 220px; border-radius: 50%; border: 36px solid rgba(255, 255, 255, .06); }
+.hero .lbl { font-size: 14.5px; opacity: .78; }
+.hero .big { font-size: 42px; margin-top: 4px; }
+.bar { height: 10px; border-radius: 99px; background: rgba(255, 255, 255, .2); margin-top: 16px; overflow: hidden; }
+.bar i { display: block; height: 100%; border-radius: 99px; background: #fff; }
+.barlbl { display: flex; justify-content: space-between; font-size: 13px; opacity: .8; margin-top: 8px; }
+.hstats { display: flex; margin-top: 16px; padding-top: 14px; border-top: 1px solid rgba(255, 255, 255, .16); }
+.hstats > div { flex: 1; }
+.hstats > div + div { padding-left: 16px; border-left: 1px solid rgba(255, 255, 255, .16); }
+.hstats .k { font-size: 13px; opacity: .72; }
+.hstats .v { font-size: 19px; font-weight: 700; margin-top: 2px; }
+
+/* quick actions */
+.qa { display: grid; grid-template-columns: repeat(4, 1fr); padding: 18px 18px 6px; }
+.qa div { display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 13.5px; font-weight: 600; }
+.qa b { width: 56px; height: 56px; border-radius: 20px; background: var(--surface); display: grid; place-items: center; }
+.sec { display: flex; justify-content: space-between; align-items: baseline; padding: 18px 18px 10px; }
+.sec h2 { font-size: 18px; font-weight: 700; }
+.sec a { font-size: 14px; color: var(--brand); font-weight: 600; text-decoration: none; }
+.card { margin: 0 18px; background: var(--surface); border-radius: 22px; padding: 4px 16px; }
+.li { display: flex; align-items: center; gap: 12px; padding: 13px 0; }
+.li + .li { border-top: 1px solid var(--line); }
+.li .ico { width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; flex: none; font-weight: 700; font-size: 15px; }
+.li .tx { flex: 1; min-width: 0; }
+.li .t { font-size: 15.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.li .s { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.li .r { text-align: right; flex: none; }
+.li .r .money { font-size: 15.5px; }
+.chip { display: inline-flex; align-items: center; gap: 4px; height: 22px; padding: 0 8px; border-radius: 99px; font-size: 12px; font-weight: 600; margin-top: 6px; white-space: nowrap; }
+.stack { display: flex; height: 12px; border-radius: 99px; overflow: hidden; gap: 3px; margin: 14px 0 6px; }
+
+/* tab bar */
+.tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 88px; background: #fff; border-top: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); padding: 8px 6px 0; }
+.tabs div { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 11.5px; font-weight: 600; color: #94A3B8; }
+.tabs .on { color: var(--brand); }
+.tabs .fab { margin-top: -26px; }
+.tabs .fab b { width: 58px; height: 58px; border-radius: 50%; background: var(--brand); color: #fff; display: grid; place-items: center; box-shadow: 0 10px 22px -8px rgba(36, 54, 201, .7); border: 4px solid #fff; }
+.tabs .fab span { color: var(--ink); }
+
+/* debts */
+.ttl { display: flex; justify-content: space-between; align-items: center; padding: 6px 18px 14px; }
+.ttl h1 { font-size: 30px; font-weight: 800; letter-spacing: -.02em; }
+.addbtn { height: 40px; padding: 0 14px 0 10px; border-radius: 99px; background: var(--brand); color: #fff; font-weight: 600; font-size: 14.5px; display: inline-flex; align-items: center; gap: 4px; }
+.sum { margin: 0 18px; background: var(--surface); border-radius: 26px; padding: 18px; }
+.sum .k { font-size: 14px; color: var(--muted); }
+.sum .big { font-size: 34px; color: var(--green); margin-top: 2px; }
+.split { display: flex; height: 8px; border-radius: 99px; overflow: hidden; gap: 3px; margin-top: 14px; }
+.cols { display: flex; margin-top: 12px; }
+.cols > div { flex: 1; }
+.cols .k { display: flex; align-items: center; gap: 6px; }
+.cols .k i.d { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+.cols .v { font-size: 18px; font-weight: 700; margin-top: 3px; }
+.cols .n { font-size: 13px; color: var(--muted); }
+.seg { display: flex; margin: 16px 18px 4px; background: #E3E7EE; border-radius: 14px; padding: 4px; }
+.seg div { flex: 1; text-align: center; height: 36px; line-height: 36px; border-radius: 11px; font-size: 14px; font-weight: 600; color: #475569; }
+.seg .on { background: #fff; color: var(--ink); box-shadow: 0 1px 3px rgba(15, 23, 42, .1); }
+.seg sup { font-size: 11.5px; color: var(--muted); margin-left: 3px; vertical-align: 0; }
+.grp { font-size: 13.5px; color: var(--muted); font-weight: 600; padding: 14px 22px 8px; }
+
+/* add sheet */
+.dim { position: absolute; inset: 0; background: rgba(15, 23, 42, .45); }
+.sheet { position: absolute; left: 0; right: 0; bottom: 0; top: 58px; background: #fff; border-radius: 30px 30px 0 0; padding: 8px 18px 0; }
+.grab { width: 40px; height: 5px; border-radius: 9px; background: #D5DAE3; margin: 0 auto 10px; }
+.shd { display: flex; justify-content: space-between; align-items: center; }
+.shd h3 { font-size: 20px; font-weight: 700; }
+.x { width: 36px; height: 36px; border-radius: 50%; background: var(--canvas); display: grid; place-items: center; }
+.amt { text-align: center; margin-top: 14px; }
+.amt .money { font-size: 50px; color: var(--ink); }
+.from { display: inline-flex; align-items: center; gap: 6px; margin-top: 8px; height: 34px; padding: 0 12px; border-radius: 99px; background: var(--canvas); font-size: 14px; font-weight: 600; }
+.lab { font-size: 14px; font-weight: 600; color: var(--muted); margin: 16px 0 10px; }
+.cats { display: flex; justify-content: space-between; }
+.cats div { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.cats b { width: 54px; height: 54px; border-radius: 18px; display: grid; place-items: center; }
+.cats .sel b { outline: 2.5px solid var(--brand); outline-offset: 2px; }
+.meta { display: flex; gap: 8px; margin-top: 16px; }
+.meta div { flex: 1; height: 44px; border-radius: 14px; background: var(--canvas); display: flex; align-items: center; gap: 8px; padding: 0 12px; font-size: 14.5px; font-weight: 500; color: #334155; }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 14px; }
+.keys div { height: 54px; border-radius: 15px; background: var(--canvas); display: grid; place-items: center; font-size: 23px; font-weight: 600; }
+.save { margin-top: 14px; height: 56px; border-radius: 18px; background: var(--brand); color: #fff; display: grid; place-items: center; font-size: 17px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="board">
+  <h1>A. Toza</h1>
+  <p class="lead">Bank ilovalariga oʻxshagan, oq va kulrang fon, bitta koʻk rang. Har bir raqam ustida nima ekani yozilgan, asosiy amallar katta tugmalarda.</p>
+  <div class="row">
+    <div><div class="phone" id="home"></div><div class="cap">Asosiy</div></div>
+    <div><div class="phone" id="debts"></div><div class="cap">Qarzlar</div></div>
+    <div><div class="phone" id="add"></div><div class="cap">Chiqim qoʻshish</div></div>
+  </div>
+</div>
+<script>
+const C = id => `var(--${id})`, soft = id => `color-mix(in srgb, var(--${id}) 14%, white)`;
+const tabs = on => `<div class="tabs">
+  ${[['house', 'Asosiy'], ['history', 'Tarix']].map(([i, n]) => `<div class="${on === n ? 'on' : ''}">${ic(i, 23)}<span>${n}</span></div>`).join('')}
+  <div class="fab"><b>${ic('plus', 26, 'stroke-width:2.4')}</b><span>Qoʻshish</span></div>
+  ${[['users', 'Qarzlar'], ['landmark', 'Kreditlar']].map(([i, n]) => `<div class="${on === n ? 'on' : ''}">${ic(i, 23)}<span>${n}</span></div>`).join('')}
+</div>`;
+const usedPct = pct(D.spent, D.budget);
+
+document.getElementById('home').innerHTML = `${statusBar()}
+<div class="hdr"><div class="ava">S</div><div class="who"><div class="hi">Salom, ${D.name}</div><div class="dt">18-noyabr</div></div>
+  <span class="pill">${D.month}${ic('chevron-down', 16)}</span><span class="ibtn">${ic('bell', 20)}<i class="dot"></i></span></div>
+<div class="hero">
+  <div class="lbl">Bugun yana sarflash mumkin</div>
+  <div class="big money">${fmt(D.daily)}<span class="som">soʻm</span></div>
+  <div class="bar"><i style="width:${usedPct}%"></i></div>
+  <div class="barlbl"><span>${fmt(D.spent)} sarflandi</span><span>Byudjet ${fmt(D.budget)}</span></div>
+  <div class="hstats"><div><div class="k">Oy oxirigacha qoldi</div><div class="v money">${fmt(D.left)}</div></div><div><div class="k">Qolgan kun</div><div class="v">${D.days}</div></div></div>
+</div>
+<div class="qa">
+  <div><b style="color:var(--red)">${ic('minus', 24, 'stroke-width:2.4')}</b>Chiqim</div>
+  <div><b style="color:var(--green)">${ic('plus', 24, 'stroke-width:2.4')}</b>Kirim</div>
+  <div><b style="color:var(--brand)">${ic('hand-coins', 23)}</b>Qarz</div>
+  <div><b style="color:var(--brand)">${ic('landmark', 23)}</b>Kredit</div>
+</div>
+<div class="sec"><h2>Yaqin toʻlovlar</h2><a>Hammasi</a></div>
+<div class="card">${D.pays.map(p => `<div class="li">
+  <div class="ico" style="background:${p.kind === 'loan' ? 'var(--brand-soft)' : 'var(--green-soft)'};color:${p.kind === 'loan' ? 'var(--brand)' : 'var(--green)'}">${p.kind === 'loan' ? ic('landmark', 21) : p.ini}</div>
+  <div class="tx"><div class="t">${p.t}</div><div class="s">${p.sub}</div></div>
+  <div class="r"><div class="money" style="color:${p.kind === 'debt' ? 'var(--green)' : 'var(--ink)'}">${p.kind === 'debt' ? '+' : ''}${fmt(p.a)}</div><span class="chip" style="background:${p.late ? 'var(--red-soft)' : 'var(--amber-soft)'};color:${p.late ? 'var(--red)' : 'var(--amber)'}">${p.chip}</span></div>
+</div>`).join('')}</div>
+<div class="sec"><h2>Bu oy nimaga ketdi</h2><a>Batafsil</a></div>
+<div class="card" style="padding-top:2px">
+  <div class="stack">${D.cats.map(c => `<i style="flex:${c.v};background:${C(c.id)}"></i>`).join('')}</div>
+  ${D.cats.slice(0, 3).map(c => `<div class="li"><div class="ico" style="background:${soft(c.id)};color:${C(c.id)}">${ic(c.ic, 21)}</div><div class="tx"><div class="t">${c.n}</div><div class="s">${pct(c.v, D.spent)}% chiqimdan</div></div><div class="r"><div class="money">${fmt(c.v)}</div></div></div>`).join('')}
+</div>
+${tabs('Asosiy')}`;
+
+const dl = D.debts;
+const stChip = d => (d.st === 'ok' ? `<span class="chip" style="background:var(--green-soft);color:var(--green)">${ic('check', 13, 'stroke-width:2.6')}Tasdiqladi</span>` : `<span class="chip" style="background:var(--amber-soft);color:var(--amber)">${ic('hourglass', 12)}Javob kutilmoqda</span>`)
+  + (d.late ? `<span class="chip" style="background:var(--red-soft);color:var(--red)">${d.late}</span>` : '');
+const debtRow = d => `<div class="li" style="align-items:flex-start">
+  <div class="ico" style="border-radius:50%;background:${d.g === 'owe' ? 'var(--green-soft)' : 'var(--red-soft)'};color:${d.g === 'owe' ? 'var(--green)' : 'var(--red)'}">${d.ini}</div>
+  <div class="tx"><div style="display:flex;justify-content:space-between;gap:10px"><div class="t">${d.n}</div><div class="money" style="font-size:15.5px;color:${d.g === 'owe' ? 'var(--green)' : 'var(--red)'}">${d.g === 'owe' ? '+' : '−'}${fmt(d.a)}</div></div>
+  <div class="s">${d.sub}</div><div style="display:flex;gap:6px">${stChip(d)}</div></div></div>`;
+document.getElementById('debts').innerHTML = `${statusBar()}
+<div class="ttl"><h1>Qarzlar</h1><span class="addbtn">${ic('plus', 18, 'stroke-width:2.4')}Qarz qoʻshish</span></div>
+<div class="sum">
+  <div class="k">Jami sizga qaytishi kerak</div>
+  <div class="big money">+${fmt(dl.net)}<span class="som">soʻm</span></div>
+  <div class="split"><i style="flex:${dl.owe};background:var(--green)"></i><i style="flex:${dl.iowe};background:var(--red)"></i></div>
+  <div class="cols">
+    <div><div class="k" style="font-size:13.5px;color:var(--muted)"><i class="d" style="background:var(--green)"></i>Menga qarzdor</div><div class="v money">${fmt(dl.owe)}</div><div class="n">${dl.oweN} kishi</div></div>
+    <div><div class="k" style="font-size:13.5px;color:var(--muted)"><i class="d" style="background:var(--red)"></i>Men qarzdorman</div><div class="v money">${fmt(dl.iowe)}</div><div class="n">${dl.ioweN} kishi</div></div>
+  </div>
+</div>
+<div class="seg"><div class="on">Hammasi<sup>3</sup></div><div>Berganlarim<sup>2</sup></div><div>Olganlarim<sup>1</sup></div></div>
+<div class="grp">Menga qarzdor</div>
+<div class="card">${dl.list.filter(d => d.g === 'owe').map(debtRow).join('')}</div>
+<div class="grp">Men qarzdorman</div>
+<div class="card">${dl.list.filter(d => d.g === 'iowe').map(debtRow).join('')}</div>
+${tabs('Qarzlar')}`;
+
+document.getElementById('add').innerHTML = `${statusBar('#fff')}<div class="dim"></div>
+<div class="sheet">
+  <div class="grab"></div>
+  <div class="shd"><h3>Yangi yozuv</h3><span class="x">${ic('x', 20)}</span></div>
+  <div class="seg" style="margin:14px 0 0"><div class="on" style="color:var(--red)">Chiqim</div><div>Kirim</div><div>Oʻtkazma</div></div>
+  <div class="amt"><div class="money">62&nbsp;000<span class="som">soʻm</span></div><span class="from">${ic('credit-card', 17)}Humo kartasidan${ic('chevron-down', 16)}</span></div>
+  <div class="lab">Kategoriya</div>
+  <div class="cats">${D.cats.slice(0, 5).map((c, i) => `<div class="${i === 0 ? 'sel' : ''}"><b style="background:${soft(c.id)};color:${C(c.id)}">${ic(c.ic, 24)}</b>${c.n}</div>`).join('')}</div>
+  <div class="meta"><div>${ic('calendar', 18)}Bugun</div><div>${ic('pencil', 17)}Korzinka</div></div>
+  <div class="keys">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '000', '0', ic('delete', 24)].map(k => `<div>${k}</div>`).join('')}</div>
+  <div class="save">Saqlash</div>
+</div>`;
+whenReady();
+</script>
+</body>
+</html>

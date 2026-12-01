@@ -7,3 +7,7 @@ server/parts/
 marketing/reel/out/
 .remotion/
 marketing/brand-kit/out3/*.png
+
+# Playwright MCP scratch (automation snapshots and scripts)
+.playwright-mcp/
+mc-editor.yml

@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Xarajat — C. Rang</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&display=swap" rel="stylesheet">
+<script src="data.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  --ink: #17151F; --muted: #5E5A6B; --paper: #FFFFFF;
+  --lilac: #CDBDFF; --mint: #A8EFC8; --peach: #FFC3A0; --butter: #FFE27A; --sky: #B8DAFF; --pink: #FFB8D9; --aqua: #9DE6E0;
+  --food: var(--butter); --home: var(--mint); --other: var(--lilac); --transport: var(--sky); --cafe: var(--peach); --health: var(--pink); --comm: var(--aqua);
+  --bd: 2px solid var(--ink); --sh: 3px 3px 0 var(--ink);
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Bricolage Grotesque', system-ui, sans-serif; background: #EDE7FF; color: var(--ink); font-feature-settings: 'tnum' 1; -webkit-font-smoothing: antialiased; }
+.board { width: 1346px; padding: 44px 48px 56px; }
+.board h1 { font-size: 32px; font-weight: 800; letter-spacing: -.02em; }
+.board p.lead { color: #4A4558; font-size: 17px; margin-top: 6px; max-width: 800px; line-height: 1.45; }
+.row { display: flex; gap: 40px; margin-top: 30px; align-items: flex-start; }
+.cap { font-size: 15px; font-weight: 700; color: #4A4558; margin-top: 14px; text-align: center; }
+.phone { width: 390px; height: 844px; border-radius: 46px; overflow: hidden; position: relative; background: var(--paper); border: 2.5px solid var(--ink); box-shadow: 8px 8px 0 var(--ink); }
+.sb { height: 47px; padding: 16px 30px 0 34px; display: flex; justify-content: space-between; font-weight: 700; font-size: 15px; }
+.sbi { display: flex; gap: 5px; align-items: center; }
+.money { white-space: nowrap; font-weight: 800; letter-spacing: -.02em; }
+.som { font-weight: 600; font-size: .45em; margin-left: .3em; letter-spacing: 0; opacity: .7; }
+.blk { border: var(--bd); box-shadow: var(--sh); border-radius: 24px; }
+.hdr { display: flex; align-items: center; padding: 6px 18px 14px; gap: 12px; }
+.hdr .w { flex: 1; }
+.hdr .hi { font-size: 27px; font-weight: 800; letter-spacing: -.02em; }
+.hdr .dt { font-size: 14px; font-weight: 500; color: var(--muted); }
+.sq { width: 44px; height: 44px; border-radius: 14px; border: var(--bd); display: grid; place-items: center; font-weight: 800; font-size: 18px; flex: none; background: var(--lilac); }
+.hero { margin: 0 18px; background: var(--lilac); padding: 16px 18px 16px; }
+.hero .k { font-size: 15px; font-weight: 600; }
+.hero .big { font-size: 54px; line-height: 1.05; margin-top: 4px; }
+.cbar { height: 18px; border: var(--bd); border-radius: 99px; background: #fff; margin-top: 14px; overflow: hidden; }
+.cbar i { display: block; height: 100%; background: var(--ink); border-radius: 99px; }
+.cl { display: flex; justify-content: space-between; font-size: 13px; font-weight: 600; margin-top: 8px; }
+.two { display: grid; grid-template-columns: 1.35fr 1fr; gap: 12px; padding: 14px 18px 0; }
+.two .blk { padding: 14px 14px 12px; }
+.two .k { font-size: 14px; font-weight: 600; }
+.two .v { font-size: 25px; margin-top: 6px; }
+.pay { margin: 14px 18px 0; background: var(--peach); padding: 12px 12px 12px 14px; display: flex; align-items: center; gap: 12px; }
+.pay .ico { width: 44px; height: 44px; border-radius: 50%; border: var(--bd); background: #fff; display: grid; place-items: center; flex: none; }
+.pay .tx { flex: 1; }
+.pay .t { font-size: 15.5px; font-weight: 700; }
+.pay .s { font-size: 13px; font-weight: 500; color: #4A3A33; }
+.go { width: 40px; height: 40px; border-radius: 50%; background: var(--ink); color: #fff; display: grid; place-items: center; flex: none; }
+.sec { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 18px 10px; }
+.sec h2 { font-size: 21px; font-weight: 800; letter-spacing: -.01em; }
+.sec a { font-size: 14px; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
+.cr { margin: 0 18px 9px; display: flex; align-items: center; gap: 12px; padding: 9px 14px 9px 9px; border: var(--bd); border-radius: 18px; }
+.cr .ico { width: 40px; height: 40px; border-radius: 50%; background: #fff; border: var(--bd); display: grid; place-items: center; flex: none; }
+.cr .n { flex: 1; font-size: 15.5px; font-weight: 700; }
+.cr .n span { font-size: 13px; font-weight: 500; color: #4A4558; margin-left: 6px; }
+.cr .money { font-size: 16px; }
+.tabs { position: absolute; left: 0; right: 0; bottom: 0; height: 88px; background: #fff; border-top: var(--bd); display: grid; grid-template-columns: repeat(5, 1fr); padding: 9px 6px 0; }
+.tabs div { display: flex; flex-direction: column; align-items: center; gap: 4px; font-size: 12px; font-weight: 700; color: #8B8698; }
+.tabs .on { color: var(--ink); }
+.tabs .on i, .tabs .on svg { background: var(--butter); border-radius: 10px; }
+.tabs .fab { margin-top: -22px; }
+.tabs .fab b { width: 58px; height: 58px; border-radius: 20px; background: var(--ink); color: #fff; display: grid; place-items: center; box-shadow: 4px 4px 0 var(--lilac); border: 2px solid var(--ink); }
+/* debts */
+.ttl { display: flex; justify-content: space-between; align-items: center; padding: 4px 18px 14px; }
+.ttl h1 { font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
+.ink-btn { height: 42px; padding: 0 14px 0 10px; border-radius: 14px; background: var(--ink); color: #fff; font-weight: 700; font-size: 14.5px; display: inline-flex; align-items: center; gap: 4px; box-shadow: 3px 3px 0 var(--lilac); }
+.net { margin: 0 18px; background: var(--butter); padding: 14px 16px; }
+.net .k { font-size: 15px; font-weight: 600; }
+.net .big { font-size: 40px; margin-top: 2px; }
+.duo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 12px 18px 0; }
+.duo .blk { padding: 12px 14px; }
+.duo .k { font-size: 14px; font-weight: 600; }
+.duo .v { font-size: 21px; margin-top: 4px; }
+.duo .n { font-size: 13px; font-weight: 500; color: #4A4558; }
+.seg { display: flex; margin: 16px 18px 6px; border: var(--bd); border-radius: 16px; padding: 3px; gap: 3px; }
+.seg div { flex: 1; text-align: center; height: 36px; line-height: 36px; border-radius: 12px; font-size: 14px; font-weight: 700; }
+.seg .on { background: var(--ink); color: #fff; }
+.pc { margin: 10px 18px 0; padding: 12px 14px; background: #fff; display: flex; gap: 12px; align-items: flex-start; }
+.pc .av { width: 42px; height: 42px; border-radius: 50%; border: var(--bd); display: grid; place-items: center; font-weight: 800; font-size: 14px; flex: none; }
+.pc .tx { flex: 1; min-width: 0; }
+.pc .top { display: flex; justify-content: space-between; gap: 10px; }
+.pc .t { font-size: 16px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.pc .s { font-size: 13px; font-weight: 500; color: var(--muted); margin-top: 1px; }
+.stk { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 9px; border: var(--bd); border-radius: 9px; font-size: 12.5px; font-weight: 700; margin-top: 8px; margin-right: 6px; white-space: nowrap; }
+.grp { font-size: 14px; font-weight: 700; padding: 16px 22px 0; }
+/* add */
+.ahdr { display: flex; justify-content: space-between; align-items: center; padding: 2px 18px 0; }
+.ahdr h3 { font-size: 26px; font-weight: 800; letter-spacing: -.02em; }
+.xb { width: 42px; height: 42px; border-radius: 14px; border: var(--bd); display: grid; place-items: center; }
+.amt { margin: 14px 18px 0; background: var(--butter); padding: 14px 16px 14px; text-align: center; }
+.amt .money { font-size: 56px; line-height: 1.05; }
+.pills { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.pills span { height: 32px; padding: 0 12px; border-radius: 99px; border: var(--bd); background: #fff; display: inline-flex; align-items: center; gap: 5px; font-size: 13.5px; font-weight: 700; }
+.tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 14px 18px 0; }
+.tiles div { height: 70px; border: var(--bd); border-radius: 18px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 12px; font-weight: 700; white-space: nowrap; position: relative; }
+.tiles .sel { box-shadow: var(--sh); transform: translate(-1px, -1px); }
+.tiles .sel::after { content: '✓'; position: absolute; top: -8px; right: -7px; width: 22px; height: 22px; border-radius: 50%; background: var(--ink); color: #fff; font-size: 12px; display: grid; place-items: center; }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; padding: 14px 18px 0; }
+.keys div { height: 50px; border: var(--bd); border-radius: 15px; box-shadow: 2px 2px 0 var(--ink); display: grid; place-items: center; font-size: 24px; font-weight: 700; }
+.save { margin: 14px 18px 0; height: 56px; border-radius: 18px; background: var(--ink); color: #fff; display: grid; place-items: center; font-size: 18px; font-weight: 800; box-shadow: 4px 4px 0 var(--lilac); }
+</style>
+</head>
+<body>
+<div class="board">
+  <h1>C. Rang</h1>
+  <p class="lead">Oʻynoqi rangli bloklar, qalin chiziqlar. Har kategoriyaning oʻz rangi bor va u hamma joyda bir xil: sariq doim oziq-ovqat, havorang doim transport. Yosh auditoriya uchun.</p>
+  <div class="row">
+    <div><div class="phone" id="home"></div><div class="cap">Asosiy</div></div>
+    <div><div class="phone" id="debts"></div><div class="cap">Qarzlar</div></div>
+    <div><div class="phone" id="add"></div><div class="cap">Chiqim qoʻshish</div></div>
+  </div>
+</div>
+<script>
+const C = id => `var(--${id})`;
+const tabs = on => `<div class="tabs">
+  ${[['house', 'Asosiy'], ['history', 'Tarix']].map(([i, n]) => `<div class="${on === n ? 'on' : ''}">${ic(i, 24, 'padding:3px')}<span>${n}</span></div>`).join('')}
+  <div class="fab"><b>${ic('plus', 28, 'stroke-width:2.6')}</b></div>
+  ${[['users', 'Qarzlar'], ['landmark', 'Kreditlar']].map(([i, n]) => `<div class="${on === n ? 'on' : ''}">${ic(i, 24, 'padding:3px')}<span>${n}</span></div>`).join('')}
+</div>`;
+document.getElementById('home').innerHTML = `${statusBar()}
+<div class="hdr"><div class="w"><div class="hi">Salom, ${D.name}!</div><div class="dt">Chorshanba, 18-noyabr</div></div><span class="sq" style="background:#fff">${ic('bell', 20)}</span><span class="sq">S</span></div>
+<div class="hero blk">
+  <div class="k">Bugun yana sarflash mumkin</div>
+  <div class="big money">${fmt(D.daily)}<span class="som">soʻm</span></div>
+  <div class="cbar"><i style="width:${pct(D.spent, D.budget)}%"></i></div>
+  <div class="cl"><span>${fmt(D.spent)} sarflandi</span><span>Byudjet ${fmt(D.budget)}</span></div>
+</div>
+<div class="two"><div class="blk" style="background:var(--mint)"><div class="k">Oy oxirigacha qoldi</div><div class="v money">${fmt(D.left)}</div></div><div class="blk" style="background:var(--butter)"><div class="k">Qolgan kun</div><div class="v money">${D.days}</div></div></div>
+<div class="pay blk"><div class="ico">${ic('landmark', 21)}</div><div class="tx"><div class="t">Avtokredit, 2 kundan keyin</div><div class="s">Kapitalbank, 20-noyabr: <b class="money" style="font-weight:800">${fmt(1176986)}</b></div></div><div class="go">${ic('chevron-right', 20)}</div></div>
+<div class="sec"><h2>Bu oy nimaga ketdi</h2><a>Hammasi</a></div>
+${D.cats.slice(0, 4).map(c => `<div class="cr" style="background:${C(c.id)}"><div class="ico">${ic(c.ic, 20)}</div><div class="n">${c.n}<span>${pct(c.v, D.spent)}%</span></div><div class="money">${fmt(c.v)}</div></div>`).join('')}
+${tabs('Asosiy')}`;
+
+const dl = D.debts, avc = { AR: 'var(--mint)', J: 'var(--sky)', O: 'var(--pink)' };
+const stk = d => (d.st === 'ok' ? `<span class="stk" style="background:var(--mint)">${ic('check', 14, 'stroke-width:3')}Tasdiqladi</span>` : `<span class="stk" style="background:var(--butter)">${ic('hourglass', 13, 'stroke-width:2.4')}Javob kutilmoqda</span>`) + (d.late ? `<span class="stk" style="background:var(--pink)">${d.late}</span>` : '');
+const pc = d => `<div class="pc blk"><div class="av" style="background:${avc[d.ini]}">${d.ini}</div><div class="tx"><div class="top"><div class="t">${d.n}</div><div class="money" style="font-size:16px">${d.g === 'owe' ? '+' : '−'}${fmt(d.a)}</div></div><div class="s">${d.sub}</div><div>${stk(d)}</div></div></div>`;
+document.getElementById('debts').innerHTML = `${statusBar()}
+<div class="ttl"><h1>Qarzlar</h1><span class="ink-btn">${ic('plus', 18, 'stroke-width:2.6')}Qarz qoʻshish</span></div>
+<div class="net blk"><div class="k">Sof hisobda sizga qaytadi</div><div class="big money">+${fmt(dl.net)}<span class="som">soʻm</span></div></div>
+<div class="duo"><div class="blk" style="background:var(--mint)"><div class="k">Menga qarzdor</div><div class="v money">${fmt(dl.owe)}</div><div class="n">${dl.oweN} kishi</div></div><div class="blk" style="background:var(--peach)"><div class="k">Men qarzdorman</div><div class="v money">${fmt(dl.iowe)}</div><div class="n">${dl.ioweN} kishi</div></div></div>
+<div class="seg"><div class="on">Hammasi</div><div>Berganlarim</div><div>Olganlarim</div></div>
+<div class="grp">Menga qarzdor</div>
+${dl.list.filter(d => d.g === 'owe').map(pc).join('')}
+<div class="grp">Men qarzdorman</div>
+${dl.list.filter(d => d.g === 'iowe').map(pc).join('')}
+${tabs('Qarzlar')}`;
+
+document.getElementById('add').innerHTML = `${statusBar()}
+<div class="ahdr"><h3>Yangi yozuv</h3><span class="xb">${ic('x', 20, 'stroke-width:2.4')}</span></div>
+<div class="seg" style="margin-top:14px"><div class="on">Chiqim</div><div>Kirim</div><div>Oʻtkazma</div></div>
+<div class="amt blk"><div class="money">62&nbsp;000<span class="som">soʻm</span></div>
+  <div class="pills"><span>${ic('credit-card', 15)}Humo</span><span>${ic('calendar', 15)}Bugun</span><span>${ic('pencil', 14)}Korzinka</span></div></div>
+<div class="tiles">${D.cats.concat([{ id: 'none', n: 'Yana', ic: 'ellipsis' }]).slice(0, 8).map((c, i) => `<div class="${i === 0 ? 'sel' : ''}" style="background:${c.id === 'none' ? '#fff' : C(c.id)}">${ic(c.ic, 22)}${c.n}</div>`).join('')}</div>
+<div class="keys">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '000', '0', ic('delete', 24, 'stroke-width:2.2')].map(k => `<div>${k}</div>`).join('')}</div>
+<div class="save">Saqlash</div>`;
+whenReady();
+</script>
+</body>
+</html>

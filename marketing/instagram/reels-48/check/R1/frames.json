@@ -1,0 +1,37 @@
+[
+ {
+  "file": "frame-01-1.5s.jpg",
+  "time": 1.47,
+  "score": 462.6
+ },
+ {
+  "file": "frame-02-2.2s.jpg",
+  "time": 2.24,
+  "score": 383.9
+ },
+ {
+  "file": "frame-03-3.0s.jpg",
+  "time": 3.02,
+  "score": 564.1
+ },
+ {
+  "file": "frame-04-3.8s.jpg",
+  "time": 3.8,
+  "score": 518.2
+ },
+ {
+  "file": "frame-05-4.6s.jpg",
+  "time": 4.57,
+  "score": 179.9
+ },
+ {
+  "file": "frame-06-6.5s.jpg",
+  "time": 6.51,
+  "score": 493.2
+ },
+ {
+  "file": "frame-07-8.4s.jpg",
+  "time": 8.45,
+  "score": 229.9
+ }
+]

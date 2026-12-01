@@ -1,0 +1,52 @@
+{
+ "brand": {
+  "name": "Xarajat",
+  "handle": "@xarajat.app"
+ },
+ "timezone": "Asia/Tashkent",
+ "accounts": {
+  "main": {
+   "handle": "@xarajat.app",
+   "timezone": "Asia/Tashkent",
+   "times": [
+    "20:00"
+   ]
+  }
+ },
+ "posts": [
+  {
+   "id": "qarz-v3",
+   "format": "image",
+   "media": [
+    "media/v3-02-qarz.jpg"
+   ],
+   "caption": "«Ali qachon qaytaraman degandi?» 🤝\n\nBergan va olgan qarzlaringizni yozib qoʻying:\n▫️ kim, qancha, qachongacha\n▫️ muddati oʻtsa, daftar koʻrsatib turadi\n▫️ qarzni doʻstingizga yuborsangiz, u botda tasdiqlaydi\n\nQarz daftaringiz Telegramda: @xarajatttbot\n\n#qarz #qarzdaftar #xarajat #moliya #pul",
+   "alt": [
+    "Qorongʻi fon. Sarlavha: Qarz berdingizmi? Unutilmaydi. Telefonda Xarajat ilovasining Qarzlar ekrani, yonida 3D koʻk belgi va Ali Karimov +1 200 000, 2 kun oʻtdi kartochkasi."
+   ],
+   "targets": [
+    {
+     "account": "main",
+     "now": true
+    }
+   ]
+  },
+  {
+   "id": "pul-qayerga-v3",
+   "format": "image",
+   "media": [
+    "media/v3-01-pul-qayerga.jpg"
+   ],
+   "caption": "Oy oxirida «pul qayerga ketdi?» degan savol tanishmi? 🤔\n\nXarajat, Telegram ichidagi pul daftari:\n▫️ har bir xarajat bitta qatorda\n▫️ oy oxirida kategoriyalar boʻyicha javob tayyor\n▫️ ilova yuklash shart emas\n\nBoshlash: Telegramda @xarajatttbot\n\n#xarajat #byudjet #moliya #pul #telegram",
+   "alt": [
+    "Krem fon. Sarlavha: Pul qayerga ketdi? Ortida ulkan XARAJAT soʻzi, oldida 3D chek, tangalar va qizil minus."
+   ],
+   "targets": [
+    {
+     "account": "main",
+     "now": true
+    }
+   ]
+  }
+ ]
+}

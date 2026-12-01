@@ -1,0 +1,76 @@
+{
+  "brand": { "name": "Xarajat", "handle": "@xarajat.app" },
+  "timezone": "Asia/Tashkent",
+  "accounts": {
+    "main": { "handle": "@xarajat.app", "timezone": "Asia/Tashkent", "times": ["20:00"] }
+  },
+  "posts": [
+    {
+      "id": "r1-oy-oxirigacha",
+      "format": "reel",
+      "media": ["video/R1.mp4"],
+      "cover": "covers/R1.jpg",
+      "caption": "Maosh oy oxirigacha yetadimi? Xarajat har kuni bitta raqamni koʻrsatadi: bugun qancha sarflash mumkin.\n\nOylik byudjetni bir marta kiriting, qolganini daftar hisoblaydi. Yangi koʻrinish: qorongʻi va oq fon.\n\nMaoshi tez tugaydigan doʻstingizga yuboring.\nTelegramda: @xarajatttbot\n\n#byudjet #maosh #tejash #xarajat #pul",
+      "targets": [{ "account": "main", "at": "2026-11-24T20:00" }],
+      "checklist": ["Joylagach Reel'ni Story'ga ulashing (post stikeri bilan)"]
+    },
+    {
+      "id": "p1-kuniga-15000",
+      "format": "carousel",
+      "media": ["../posts-48/out/p1-1.jpg", "../posts-48/out/p1-2.jpg", "../posts-48/out/p1-3.jpg"],
+      "caption": "Kuniga 15 000 soʻm yiliga 5 475 000 soʻm boʻladi. Kofe, taksi, shirinlik: kichik xarajat koʻzga koʻrinmaydi.\n\nYozilsa, koʻrinadi: Xarajat har bir yozuvni kategoriyaga qoʻshib boradi, oy oxirida pul qayerga ketgani tayyor.\n\nSaqlab qoʻying 🔖\nTelegramda: @xarajatttbot\n\n#tejash #xarajat #byudjet #pul #moliyaviysavodxonlik",
+      "alt": [
+        "Qorongʻi fon. Katta yozuv: 15 000 soʻm kuniga. Kofe, taksi, shirinlik. Ostida: Yiliga qancha? Oʻngda keyingi slaydga oʻq.",
+        "Kuniga 15 000 = 5 475 000 soʻm yiliga. Ostida 365 ta katakdan iborat yil, har oy bitta qatorda. 15 000 × 365 = 5 475 000.",
+        "Kichik xarajat koʻrinmaydi. Yozilsa, koʻrinadi. Xarajat ilovasining Nimaga sarflandi boʻlimi: Oziq-ovqat 2 235 000, Uy/kommunal 1 100 000, Kiyim 800 000. Tugma: Saqlab qoʻying."
+      ],
+      "targets": [{ "account": "main", "at": "2026-11-25T20:00" }],
+      "checklist": ["Alt matnni har bir slaydga qoʻying"]
+    },
+    {
+      "id": "r2-qarz-dost",
+      "format": "reel",
+      "media": ["video/R2.mp4"],
+      "cover": "covers/R2.jpg",
+      "caption": "Qarzni «unutib» qoʻyadigan doʻstingiz bormi? Qarzni Xarajat'ga yozing va unga tasdiqlash uchun yuboring.\n\nU botda «Tasdiqlayman» ni bosadi, daftaringizda «Tasdiqladi» chiqadi. Muddati oʻtsa, daftar koʻrsatib turadi.\n\nOʻsha doʻstingizga yuboring 😄\nTelegramda: @xarajatttbot\n\n#qarz #qarzdaftar #xarajat #dostlar #pul",
+      "targets": [{ "account": "main", "at": "2026-11-26T20:00" }],
+      "checklist": ["Joylagach Reel'ni Story'ga ulashing (post stikeri bilan)"]
+    },
+    {
+      "id": "p2-hisoblar",
+      "format": "image",
+      "media": ["../posts-48/out/p2.jpg"],
+      "caption": "Naqd, Humo, Uzcard: pulingiz bir necha joyda, jami esa bitta. Xarajat hamma hisoblaringizni bitta ekranda qoʻshib koʻrsatadi.\n\nSizda nechta karta va hamyon bor? Izohda yozing.\n\nDaftaringiz Telegramda: @xarajatttbot\nRaqamlar misol.\n\n#xarajat #byudjet #moliya #pul #uzbekistan",
+      "alt": ["Oq fon. Sarlavha: 3 ta hisob. 1 ta jami. Naqd 900 000 + Humo 6 500 000 + Uzcard 1 200 000 = Jami 8 600 000 soʻm. Raqamlar misol."],
+      "targets": [{ "account": "main", "at": "2026-11-27T20:00" }],
+      "checklist": ["Alt matnni qoʻying"]
+    },
+    {
+      "id": "r3-5-bosish",
+      "format": "reel",
+      "media": ["video/R3.mp4"],
+      "cover": "covers/R3.jpg",
+      "caption": "Xarajatni yozish uchun 5 bosish: +, summa, Saqlash. Kun oxirida pul qayerga ketgani tayyor.\n\nIlova yuklash shart emas, hammasi Telegram ichida. Asosiy funksiyalar tekin.\n\nBugundan boshlang: @xarajatttbot\n\n#xarajat #byudjet #moliya #telegram #pul",
+      "targets": [{ "account": "main", "at": "2026-11-28T20:00" }],
+      "checklist": ["Joylagach Reel'ni Story'ga ulashing (post stikeri bilan)"]
+    },
+    {
+      "id": "p3-takroriy",
+      "format": "image",
+      "media": ["../posts-48/out/p3.jpg"],
+      "caption": "Ijara, internet, kommunal: har oy bir xil toʻlovni bir marta yozing, keyin daftarga oʻzi tushadi.\n\nYozuv qoʻshishda «Takroriy» ni tanlang: har oy yoki har hafta.\n\nSaqlab qoʻying 🔖\nTelegramda: @xarajatttbot\n\n#xarajat #byudjet #ijara #tejash #pul",
+      "alt": ["Oq fon. Sarlavha: Bir marta yozing. 12 marta oʻzi yoziladi. Ijara har oyning 5-kuni. Ostida 12 oylik kichik taqvimlar, har birida 5-kun belgilangan."],
+      "targets": [{ "account": "main", "at": "2026-11-29T20:00" }],
+      "checklist": ["Alt matnni qoʻying"]
+    },
+    {
+      "id": "r4-kredit-oldindan",
+      "format": "reel",
+      "media": ["video/R4.mp4"],
+      "cover": "covers/R4.jpg",
+      "caption": "Kreditga 5 mln oldindan toʻlasam, qancha tejayman? Muddatni qisqartirish deyarli 2 baravar koʻp foiz tejaydi.\n\nMisol: 30 mln, yillik 24%, 36 oy. Xarajat buni toʻlashdan oldin hisoblab koʻrsatadi. Bankingiz qayta hisoblash shartlarini tekshiring.\n\nSaqlab qoʻying 🔖\nTelegramda: @xarajatttbot\n\n#kredit #annuitet #tejash #xarajat #moliyaviysavodxonlik",
+      "targets": [{ "account": "main", "at": "2026-11-30T20:00" }],
+      "checklist": ["Joylagach Reel'ni Story'ga ulashing (post stikeri bilan)"]
+    }
+  ]
+}

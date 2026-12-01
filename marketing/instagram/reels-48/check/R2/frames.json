@@ -1,0 +1,42 @@
+[
+ {
+  "file": "frame-01-1.6s.jpg",
+  "time": 1.57,
+  "score": 482.0
+ },
+ {
+  "file": "frame-02-2.9s.jpg",
+  "time": 2.86,
+  "score": 282.9
+ },
+ {
+  "file": "frame-03-3.7s.jpg",
+  "time": 3.72,
+  "score": 297.2
+ },
+ {
+  "file": "frame-04-4.6s.jpg",
+  "time": 4.58,
+  "score": 460.6
+ },
+ {
+  "file": "frame-05-5.9s.jpg",
+  "time": 5.87,
+  "score": 457.7
+ },
+ {
+  "file": "frame-06-7.6s.jpg",
+  "time": 7.59,
+  "score": 549.4
+ },
+ {
+  "file": "frame-07-8.9s.jpg",
+  "time": 8.88,
+  "score": 491.8
+ },
+ {
+  "file": "frame-08-10.2s.jpg",
+  "time": 10.16,
+  "score": 260.6
+ }
+]

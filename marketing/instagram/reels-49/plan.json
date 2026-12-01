@@ -1,0 +1,80 @@
+{
+  "brand": { "name": "Xarajat", "handle": "@xarajat.app" },
+  "timezone": "Asia/Tashkent",
+  "accounts": {
+    "main": { "handle": "@xarajat.app", "timezone": "Asia/Tashkent", "times": ["20:00"] }
+  },
+  "posts": [
+    {
+      "id": "s1-kalendar",
+      "format": "reel",
+      "media": ["video/S1.mp4"],
+      "cover": "covers/S1.jpg",
+      "caption": "Noyabrda pul qaysi kuni ketdi? Xarajat kalendarida har bir kun rangda: yorugʻ katak, koʻp xarajat.\n\nKatakni bossangiz, oʻsha kuni nimaga sarflanganini koʻrasiz. Videodagi raqamlar misol.\n\nDekabrni yozib boring, oy oxirida oʻzingiz koʻrasiz. Saqlab qoʻying 🔖\nTelegramda: @xarajatttbot\n\n#xarajat #byudjet #tejash #pul #moliya",
+      "targets": [{ "account": "main", "at": "2026-12-01T20:00" }],
+      "checklist": ["Joylagach Reel'ni Story'ga ulashing (post stikeri bilan)"]
+    },
+    {
+      "id": "p1-annuitet-differensial",
+      "format": "carousel",
+      "media": ["../posts-49/out/p1-1.jpg", "../posts-49/out/p1-2.jpg", "../posts-49/out/p1-3.jpg"],
+      "caption": "Annuitet yoki differensial: qaysi kredit arzon? 30 mln, yillik 24%, 36 oyda differensialda foiz 1 271 465 soʻm kam.\n\nLekin differensialda 1-oy toʻlovi 256 347 soʻm koʻp. Raqamlar Xarajat'ning oʻz hisobidan, misol. Bankingiz jadvalini tekshiring.\n\nKredit olmoqchi boʻlgan doʻstingizga yuboring yoki saqlab qoʻying 🔖\nTelegramda: @xarajatttbot\n\n#kredit #annuitet #differensial #moliyaviysavodxonlik #xarajat",
+      "alt": [
+        "Qorongʻi fon. Kredit olishdan oldin. Katta yozuv: Annuitet yoki differensial? Qaysi biri arzon va farqi qancha? Misol: 30 mln, yillik 24%, 36 oy.",
+        "Ikki jadval. Annuitet: har oy bir xil, 1 176 986 soʻm, jami foiz 12 371 469. Differensial: har oy kamayadi, 1 433 333 dan 850 012 gacha, jami foiz 11 100 004. Foizdagi farq: 1 271 465.",
+        "Arzonroq, lekin boshida ogʻirroq. 1-oy toʻlovi: annuitet 1 176 986, differensial 1 433 333 soʻm. Tugma: Saqlab qoʻying. Misol hisob, bankingiz jadvalini tekshiring."
+      ],
+      "targets": [{ "account": "main", "at": "2026-12-02T20:00" }],
+      "checklist": ["Alt matnni har bir slaydga qoʻying"]
+    },
+    {
+      "id": "s2-transport",
+      "format": "reel",
+      "media": ["video/S2.mp4"],
+      "cover": "covers/S2.jpg",
+      "caption": "Bir oyda yoʻlga qancha ketadi? Taksi, benzin: har biri kichik, oy oxirida esa katta raqam.\n\nXarajat'da Filtr > Transport ni bosing: oyning hamma yozuvi va jami bitta qatorda. Videodagi raqamlar misol.\n\nTaksida yashaydigan doʻstingizga yuboring 🚕\nTelegramda: @xarajatttbot\n\n#taksi #xarajat #byudjet #tejash #pul",
+      "targets": [{ "account": "main", "at": "2026-12-03T20:00" }],
+      "checklist": ["Joylagach Reel'ni Story'ga ulashing (post stikeri bilan)"]
+    },
+    {
+      "id": "p2-daftar-qayerda",
+      "format": "image",
+      "media": ["../posts-49/out/p2.jpg"],
+      "caption": "Daftaringiz qayerda turadi? Xarajat yozuvlarni Telegram hisobingizda saqlaydi.\n\nTelefon almashsa ham, Telegram'ga kirsangiz daftar joyida. Telefon va kompyuterda bir xil daftar, ilova yuklash shart emas.\n\nSizda daftar qayerda: qogʻozdami, telefondami? Izohda yozing.\nTelegramda: @xarajatttbot\n\n#xarajat #telegram #byudjet #qarzdaftar #pul",
+      "alt": [
+        "Oq fon. Katta yozuv: Daftaringiz qayerda turadi? Telegram hisobingizda. Uch qator: Telefon almashsa ham, Telegram'ga kirasiz, daftar joyida. Ikki qurilmada bir daftar. Ilova yuklash shart emas, bot ichida ochiladi."
+      ],
+      "targets": [{ "account": "main", "at": "2026-12-04T20:00" }],
+      "checklist": ["Alt matnni qoʻying"]
+    },
+    {
+      "id": "s3-qarz-qoldiq",
+      "format": "reel",
+      "media": ["video/S3.mp4"],
+      "cover": "covers/S3.jpg",
+      "caption": "Qarzni boʻlib-boʻlib qaytarsa, qancha qoldi? Har qaytgan summani yozing, qoldiqni Xarajat oʻzi hisoblaydi.\n\nAli 500 000 oldi, 200 000 qaytardi: daftarda 300 000 qoldi, har bir summa sanasi bilan. Ism va raqamlar misol.\n\nQarz bergan doʻstingizga yuboring\nTelegramda: @xarajatttbot\n\n#qarz #qarzdaftar #xarajat #pul #dostlar",
+      "targets": [{ "account": "main", "at": "2026-12-05T20:00" }],
+      "checklist": ["Joylagach Reel'ni Story'ga ulashing (post stikeri bilan)"]
+    },
+    {
+      "id": "p3-nasiya",
+      "format": "image",
+      "media": ["../posts-49/out/p3.jpg"],
+      "caption": "Nasiyaga telefon: narxi 6 000 000, aslida qancha toʻlaysiz? 26% ustama bilan 12 oyda 7 560 000 soʻm.\n\nXarajat nasiyani kredit kabi yuritadi: oylik 630 000 toʻlov, jadval va qolgan qarz koʻrinib turadi. Raqamlar misol, ustama doʻkonga qarab farq qiladi.\n\nNasiya olishdan oldin saqlab qoʻying 🔖\nTelegramda: @xarajatttbot\n\n#nasiya #telefon #kredit #xarajat #pul",
+      "alt": [
+        "Oq fon. Nasiyaga telefon: narxi 6 000 000. Aslida qancha toʻlaysiz? Jadval: tovar narxi 6 000 000, ustama 26% plyus 1 560 000, har oy 12 oy 630 000. Jami 7 560 000. Raqamlar misol."
+      ],
+      "targets": [{ "account": "main", "at": "2026-12-06T20:00" }],
+      "checklist": ["Alt matnni qoʻying"]
+    },
+    {
+      "id": "s4-kredit-karta",
+      "format": "reel",
+      "media": ["video/S4.mp4"],
+      "cover": "covers/S4.jpg",
+      "caption": "Kredit karta: bu oy kamida qancha toʻlayman? Xarajat minimal toʻlovni va muddatni koʻrsatib turadi.\n\nMisol: ishlatilgan 4 000 000, minimal 10%: 15-dekabrgacha kamida 400 000 soʻm. Foiz, imtiyozli davr va minimal % ni bankingiz shartidan kiriting.\n\nSaqlab qoʻying 🔖\nTelegramda: @xarajatttbot\n\n#kreditkarta #kredit #xarajat #moliyaviysavodxonlik #pul",
+      "targets": [{ "account": "main", "at": "2026-12-07T20:00" }],
+      "checklist": ["Joylagach Reel'ni Story'ga ulashing (post stikeri bilan)"]
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Xarajat — B. Tun</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="data.js"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<style>
+:root {
+  --night: #0D1024; --surface: #161A33; --surface-2: #1E2342; --edge: rgba(255, 255, 255, .07);
+  --text: #F3F4FB; --muted: #8B91B5; --accent: #8E9CFF; --accent-2: #C2A8FF;
+  --red: #FF6B7A; --green: #4ADE9A; --amber: #FFB86B;
+  --food: #FFB547; --home: #2DD4BF; --other: #A78BFA; --transport: #60A5FA; --cafe: #FB923C; --health: #F472B6; --comm: #818CF8; --income: #4ADE9A;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Geologica', system-ui, sans-serif; background: #E4E6F0; color: var(--text); font-feature-settings: 'tnum' 1; -webkit-font-smoothing: antialiased; }
+.board { width: 1346px; padding: 44px 48px 56px; background: linear-gradient(180deg, #23284A, #121530); }
+.board h1 { font-size: 30px; font-weight: 700; letter-spacing: -.01em; }
+.board p.lead { color: #B4B9D8; font-size: 17px; margin-top: 6px; max-width: 780px; line-height: 1.45; font-weight: 300; }
+.row { display: flex; gap: 40px; margin-top: 30px; align-items: flex-start; }
+.cap { font-size: 15px; font-weight: 500; color: #B4B9D8; margin-top: 14px; text-align: center; }
+.phone { width: 390px; height: 844px; border-radius: 46px; overflow: hidden; position: relative; background: radial-gradient(90% 46% at 50% 0%, rgba(120, 132, 255, .30), transparent 72%), var(--night); box-shadow: 0 30px 70px -20px rgba(0, 0, 0, .6), 0 0 0 1px rgba(255, 255, 255, .08); }
+.sb { height: 47px; padding: 16px 30px 0 34px; display: flex; justify-content: space-between; font-weight: 600; font-size: 15px; }
+.sbi { display: flex; gap: 5px; align-items: center; }
+.money { white-space: nowrap; letter-spacing: -.01em; }
+.som { opacity: .55; font-size: .5em; margin-left: .3em; letter-spacing: 0; font-weight: 400; }
+.hdr { display: flex; align-items: center; gap: 12px; padding: 8px 18px 6px; }
+.ava { width: 42px; height: 42px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #151833; display: grid; place-items: center; font-weight: 700; font-size: 17px; flex: none; }
+.who { flex: 1; }
+.hi { font-size: 18px; font-weight: 600; }
+.dt { font-size: 13.5px; color: var(--muted); margin-top: 1px; font-weight: 300; }
+.ibtn { width: 42px; height: 42px; border-radius: 50%; background: var(--surface); border: 1px solid var(--edge); display: grid; place-items: center; position: relative; flex: none; }
+.ibtn .dot { position: absolute; top: 10px; right: 11px; width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
+.month { display: flex; justify-content: center; align-items: center; gap: 18px; color: var(--muted); font-size: 15px; margin-top: 8px; }
+.month b { color: var(--text); font-weight: 500; }
+.gauge { position: relative; width: 320px; height: 204px; margin: 6px auto 0; }
+.gauge svg { position: absolute; left: 0; top: 0; width: 320px; height: 186px; }
+.gin { position: absolute; left: 0; right: 0; top: 84px; text-align: center; }
+.gin .k { font-size: 14px; color: var(--muted); font-weight: 300; }
+.gin .big { font-size: 36px; font-weight: 300; margin-top: 2px; }
+.ends { position: absolute; bottom: 0; width: 100%; display: flex; justify-content: space-between; padding: 0 10px; font-size: 12.5px; color: var(--muted); font-weight: 300; }
+.chips { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.chip { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; border-radius: 99px; font-size: 13.5px; background: var(--surface); border: 1px solid var(--edge); white-space: nowrap; }
+.chip b { font-weight: 600; }
+.tiles { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 16px 18px 0; }
+.tile { background: var(--surface); border: 1px solid var(--edge); border-radius: 22px; padding: 14px 14px 13px; }
+.tile .k { display: flex; align-items: center; gap: 8px; font-size: 13.5px; color: var(--muted); }
+.tile .k b { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; }
+.tile .v { font-size: 21px; font-weight: 500; margin-top: 8px; }
+.sec { display: flex; justify-content: space-between; align-items: baseline; padding: 20px 18px 10px; }
+.sec h2 { font-size: 17px; font-weight: 600; }
+.sec a { font-size: 14px; color: var(--accent); }
+.hs { display: flex; gap: 10px; padding: 0 18px; overflow: hidden; }
+.cc { flex: none; width: 132px; background: var(--surface); border: 1px solid var(--edge); border-radius: 22px; padding: 13px; }
+.cc .i { width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; }
+.cc .n { font-size: 13.5px; color: var(--muted); margin-top: 12px; }
+.cc .v { font-size: 17px; font-weight: 500; margin-top: 2px; }
+.cc .ln { height: 4px; border-radius: 9px; background: rgba(255, 255, 255, .08); margin-top: 10px; overflow: hidden; }
+.cc .ln i { display: block; height: 100%; border-radius: 9px; }
+.list { margin: 0 18px; background: var(--surface); border: 1px solid var(--edge); border-radius: 22px; padding: 2px 14px; }
+.li { display: flex; align-items: center; gap: 12px; padding: 13px 0; }
+.li + .li { border-top: 1px solid var(--edge); }
+.li .ico { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; flex: none; font-weight: 600; font-size: 15px; }
+.li .tx { flex: 1; min-width: 0; }
+.li .t { font-size: 15.5px; font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.li .s { font-size: 13px; color: var(--muted); margin-top: 2px; font-weight: 300; }
+.li .r { text-align: right; flex: none; }
+.li .r .money { font-size: 15.5px; font-weight: 500; }
+.st { display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; margin-top: 7px; margin-right: 10px; white-space: nowrap; }
+.st i.d { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.nav { position: absolute; left: 16px; right: 16px; bottom: 22px; height: 68px; border-radius: 34px; background: rgba(30, 35, 66, .94); border: 1px solid rgba(255, 255, 255, .09); display: grid; grid-template-columns: repeat(5, 1fr); align-items: center; padding: 0 6px; box-shadow: 0 20px 40px -10px rgba(0, 0, 0, .6); }
+.nav div { display: flex; flex-direction: column; align-items: center; gap: 3px; font-size: 11px; color: var(--muted); }
+.nav .on { color: var(--text); }
+.nav .on i, .nav .on svg { color: var(--accent); }
+.nav .plus b { width: 52px; height: 52px; border-radius: 50%; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #12152E; display: grid; place-items: center; box-shadow: 0 8px 24px -6px rgba(142, 156, 255, .7); }
+.fade { position: absolute; left: 0; right: 0; bottom: 0; height: 140px; background: linear-gradient(transparent, var(--night) 62%); }
+/* debts */
+.ttl { display: flex; justify-content: space-between; align-items: center; padding: 6px 18px 12px; }
+.ttl h1 { font-size: 30px; font-weight: 600; }
+.obtn { height: 40px; padding: 0 14px 0 10px; border-radius: 99px; border: 1px solid rgba(142, 156, 255, .5); color: var(--accent); font-size: 14.5px; display: inline-flex; align-items: center; gap: 4px; font-weight: 500; }
+.sum { margin: 0 18px; border-radius: 26px; padding: 18px; background: linear-gradient(160deg, #20264B, #161A33); border: 1px solid var(--edge); }
+.sum .k { font-size: 14px; color: var(--muted); font-weight: 300; }
+.sum .big { font-size: 38px; font-weight: 300; color: var(--green); margin-top: 2px; }
+.split { display: flex; height: 8px; border-radius: 9px; overflow: hidden; gap: 4px; margin-top: 14px; }
+.cols { display: flex; margin-top: 14px; }
+.cols > div { flex: 1; }
+.cols .k2 { font-size: 13px; color: var(--muted); display: flex; align-items: center; gap: 6px; font-weight: 300; }
+.cols .k2 i { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.cols .v { font-size: 19px; font-weight: 500; margin-top: 4px; }
+.cols .n { font-size: 12.5px; color: var(--muted); font-weight: 300; }
+.filt { display: flex; gap: 8px; padding: 16px 18px 6px; }
+.filt div { height: 36px; padding: 0 14px; border-radius: 99px; background: var(--surface); border: 1px solid var(--edge); font-size: 14px; display: flex; align-items: center; gap: 6px; color: var(--muted); }
+.filt .on { background: var(--accent); color: #12152E; border-color: transparent; font-weight: 600; }
+.filt span { opacity: .7; }
+.grp { font-size: 13.5px; color: var(--muted); padding: 14px 22px 8px; font-weight: 300; }
+/* add */
+.ahdr { display: flex; justify-content: space-between; align-items: center; padding: 4px 18px 0; }
+.ahdr h3 { font-size: 18px; font-weight: 500; }
+.ahdr .ibtn { width: 38px; height: 38px; }
+.tog { display: flex; gap: 8px; justify-content: center; margin-top: 16px; }
+.tog div { height: 36px; padding: 0 16px; border-radius: 99px; font-size: 14.5px; display: flex; align-items: center; color: var(--muted); background: var(--surface); border: 1px solid var(--edge); }
+.tog .on { background: rgba(255, 107, 122, .16); color: var(--red); border-color: rgba(255, 107, 122, .4); font-weight: 600; }
+.amt { text-align: center; margin-top: 18px; }
+.amt .money { font-size: 62px; font-weight: 300; }
+.amt .caret { display: inline-block; width: 2px; height: 50px; background: var(--accent); vertical-align: -6px; margin-left: 4px; }
+.meta { display: flex; justify-content: center; gap: 8px; margin-top: 12px; }
+.grid { display: grid; grid-template-columns: repeat(4, 1fr); row-gap: 14px; padding: 0 14px; }
+.grid div { display: flex; flex-direction: column; align-items: center; gap: 7px; font-size: 12.5px; color: var(--muted); white-space: nowrap; }
+.grid b { width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; }
+.grid .sel { color: var(--text); font-weight: 500; }
+.grid .sel b { box-shadow: 0 0 0 2px var(--night), 0 0 0 4px var(--accent); }
+.keys { display: grid; grid-template-columns: repeat(3, 1fr); padding: 14px 26px 0; }
+.keys div { height: 54px; display: grid; place-items: center; font-size: 27px; font-weight: 300; }
+.save { margin: 8px 18px 0; height: 58px; border-radius: 20px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #12152E; display: grid; place-items: center; font-size: 17px; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="board">
+  <h1>B. Tun</h1>
+  <p class="lead">Qorongʻi fon, markazda yarim doira: oy byudjetidan qancha qolgani bir qarashda koʻrinadi. Har kategoriyaning oʻz rangi bor, menyu pastda suzib turadi.</p>
+  <div class="row">
+    <div><div class="phone" id="home"></div><div class="cap">Asosiy</div></div>
+    <div><div class="phone" id="debts"></div><div class="cap">Qarzlar</div></div>
+    <div><div class="phone" id="add"></div><div class="cap">Chiqim qoʻshish</div></div>
+  </div>
+</div>
+<script>
+const C = id => `var(--${id})`, soft = id => `color-mix(in srgb, var(--${id}) 18%, transparent)`;
+const nav = on => `<div class="fade"></div><div class="nav">
+  ${[['house', 'Asosiy'], ['history', 'Tarix']].map(([i, n]) => `<div class="${on === n ? 'on' : ''}">${ic(i, 22)}<span>${n}</span></div>`).join('')}
+  <div class="plus"><b>${ic('plus', 26, 'stroke-width:2.4')}</b></div>
+  ${[['users', 'Qarzlar'], ['landmark', 'Kreditlar']].map(([i, n]) => `<div class="${on === n ? 'on' : ''}">${ic(i, 22)}<span>${n}</span></div>`).join('')}
+</div>`;
+// semicircle gauge: spent share of the budget
+const R = 140, cx = 160, cy = 168, L = Math.PI * R, used = D.spent / D.budget;
+const arc = `M ${cx - R} ${cy} A ${R} ${R} 0 0 1 ${cx + R} ${cy}`;
+const knobA = Math.PI * (1 - used), kx = cx + R * Math.cos(knobA), ky = cy - R * Math.sin(knobA);
+document.getElementById('home').innerHTML = `${statusBar('#fff')}
+<div class="hdr"><div class="ava">S</div><div class="who"><div class="hi">Salom, ${D.name}</div><div class="dt">Chorshanba, 18-noyabr</div></div><span class="ibtn">${ic('bell', 20)}<i class="dot"></i></span></div>
+<div class="month">${ic('chevron-left', 18)}<b>Noyabr 2026</b>${ic('chevron-right', 18)}</div>
+<div class="gauge">
+  <svg viewBox="0 0 320 186"><defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#8E9CFF"/><stop offset="1" stop-color="#C2A8FF"/></linearGradient></defs>
+    <path d="${arc}" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="20" stroke-linecap="round"/>
+    <path d="${arc}" fill="none" stroke="url(#g)" stroke-width="20" stroke-linecap="round" stroke-dasharray="${L * used} ${L}"/>
+    <circle cx="${kx}" cy="${ky}" r="13" fill="#fff"/><circle cx="${kx}" cy="${ky}" r="6" fill="#8E9CFF"/></svg>
+  <div class="gin"><div class="k">Oy oxirigacha qoldi</div><div class="big money">${fmt(D.left)}<span class="som">soʻm</span></div></div>
+  <div class="ends"><span>0</span><span>Byudjet 9 mln</span></div>
+</div>
+<div class="chips"><span class="chip">Bugun mumkin <b>${fmt(D.daily)}</b></span><span class="chip">${ic('calendar', 15)}<b>${D.days}</b> kun qoldi</span></div>
+<div class="tiles">
+  <div class="tile"><div class="k"><b style="background:rgba(255,107,122,.16);color:var(--red)">${ic('arrow-up-right', 15)}</b>Sarflandi</div><div class="v money">${fmt(D.spent)}</div></div>
+  <div class="tile"><div class="k"><b style="background:rgba(74,222,154,.15);color:var(--green)">${ic('arrow-down-left', 15)}</b>Kirim</div><div class="v money">${fmt(D.income)}</div></div>
+</div>
+<div class="sec"><h2>Kategoriyalar</h2><a>Hammasi</a></div>
+<div class="hs">${D.cats.slice(0, 4).map(c => `<div class="cc"><div class="i" style="background:${soft(c.id)};color:${C(c.id)}">${ic(c.ic, 19)}</div><div class="n">${c.n}</div><div class="v money">${fmt(c.v)}</div><div class="ln"><i style="width:${pct(c.v, D.spent)}%;background:${C(c.id)}"></i></div></div>`).join('')}</div>
+<div class="sec"><h2>Yaqin toʻlovlar</h2><a>Hammasi</a></div>
+<div class="list">${D.pays.map(p => `<div class="li"><div class="ico" style="background:${p.kind === 'loan' ? 'rgba(142,156,255,.16)' : 'rgba(74,222,154,.15)'};color:${p.kind === 'loan' ? 'var(--accent)' : 'var(--green)'}">${p.kind === 'loan' ? ic('landmark', 20) : p.ini}</div><div class="tx"><div class="t">${p.t}</div><div class="s">${p.sub}</div></div><div class="r"><div class="money" style="color:${p.kind === 'debt' ? 'var(--green)' : 'var(--text)'}">${p.kind === 'debt' ? '+' : ''}${fmt(p.a)}</div><div class="st" style="margin-right:0;color:${p.late ? 'var(--red)' : 'var(--amber)'}"><i class="d" style="background:currentColor"></i>${p.chip}</div></div></div>`).join('')}</div>
+${nav('Asosiy')}`;
+
+const dl = D.debts;
+const grads = { AR: 'linear-gradient(135deg,#4ADE9A,#2DD4BF)', J: 'linear-gradient(135deg,#60A5FA,#8E9CFF)', O: 'linear-gradient(135deg,#F472B6,#FB923C)' };
+const sts = d => (d.st === 'ok' ? `<span class="st" style="color:var(--green)"><i class="d" style="background:currentColor"></i>Tasdiqladi</span>` : `<span class="st" style="color:var(--amber)"><i class="d" style="background:currentColor"></i>Javob kutilmoqda</span>`) + (d.late ? `<span class="st" style="color:var(--red)"><i class="d" style="background:currentColor"></i>${d.late}</span>` : '');
+const drow = d => `<div class="li" style="align-items:flex-start"><div class="ico" style="background:${grads[d.ini]};color:#12152E">${d.ini}</div>
+  <div class="tx"><div style="display:flex;justify-content:space-between;gap:10px"><div class="t">${d.n}</div><div class="money" style="font-size:15.5px;font-weight:500;color:${d.g === 'owe' ? 'var(--green)' : 'var(--red)'}">${d.g === 'owe' ? '+' : '−'}${fmt(d.a)}</div></div><div class="s">${d.sub}</div><div>${sts(d)}</div></div></div>`;
+document.getElementById('debts').innerHTML = `${statusBar('#fff')}
+<div class="ttl"><h1>Qarzlar</h1><span class="obtn">${ic('plus', 18)}Qarz qoʻshish</span></div>
+<div class="sum">
+  <div class="k">Sof hisobda sizga qaytadi</div>
+  <div class="big money">+${fmt(dl.net)}<span class="som">soʻm</span></div>
+  <div class="split"><i style="flex:${dl.owe};background:var(--green)"></i><i style="flex:${dl.iowe};background:var(--red)"></i></div>
+  <div class="cols"><div><div class="k2"><i style="background:var(--green)"></i>Menga qarzdor</div><div class="v money">${fmt(dl.owe)}</div><div class="n">${dl.oweN} kishi</div></div><div><div class="k2"><i style="background:var(--red)"></i>Men qarzdorman</div><div class="v money">${fmt(dl.iowe)}</div><div class="n">${dl.ioweN} kishi</div></div></div>
+</div>
+<div class="filt"><div class="on">Hammasi</div><div>Berganlarim</div><div>Olganlarim</div></div>
+<div class="grp">Menga qarzdor</div>
+<div class="list">${dl.list.filter(d => d.g === 'owe').map(drow).join('')}</div>
+<div class="grp">Men qarzdorman</div>
+<div class="list">${dl.list.filter(d => d.g === 'iowe').map(drow).join('')}</div>
+${nav('Qarzlar')}`;
+
+document.getElementById('add').innerHTML = `${statusBar('#fff')}
+<div class="ahdr"><span class="ibtn">${ic('x', 19)}</span><h3>Yangi yozuv</h3><span style="width:38px"></span></div>
+<div class="tog"><div class="on">Chiqim</div><div>Kirim</div><div>Oʻtkazma</div></div>
+<div class="amt"><span class="money">62&nbsp;000</span><span class="caret"></span></div>
+<div class="meta"><span class="chip">${ic('credit-card', 15)}Humo</span><span class="chip">${ic('calendar', 15)}Bugun</span><span class="chip">${ic('pencil', 14)}Korzinka</span></div>
+<div class="sec" style="padding-top:18px"><h2>Kategoriya</h2></div>
+<div class="grid">${D.cats.concat([{ id: 'other', n: 'Yana', ic: 'ellipsis' }]).slice(0, 8).map((c, i) => `<div class="${i === 0 ? 'sel' : ''}"><b style="background:${c.n === 'Yana' ? 'var(--surface-2)' : soft(c.id)};color:${c.n === 'Yana' ? 'var(--muted)' : C(c.id)}">${ic(c.ic, 23)}</b>${c.n}</div>`).join('')}</div>
+<div class="keys">${['1', '2', '3', '4', '5', '6', '7', '8', '9', '000', '0', ic('delete', 26, 'stroke-width:1.6')].map(k => `<div>${k}</div>`).join('')}</div>
+<div class="save">Saqlash</div>`;
+whenReady();
+</script>
+</body>
+</html>
