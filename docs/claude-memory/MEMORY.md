@@ -1,0 +1,2 @@
+- [Metricool accounts](metricool-accounts.md) — IG is on the browser-pane account (Xarajat brendi), not the connector's (boshqa akkaunt); schedule via the pane
+- [Xarajat Instagram](xarajat-instagram.md) — what was posted 17–20 Nov, likes/followers, where Insights come from

@@ -1,6 +1,52 @@
 # Xarajat — loyihani davom ettirish uchun qo'llanma
 
-Bu faylni yangi Claude suhbatiga zip bilan birga yuklang va "HANDOFF.md ni o'qib, loyihani davom ettir" deb yozing.
+Yangi qurilmada repo'ni klon qiling va Claude'ga "HANDOFF.md ni o'qib, loyihani davom ettir" deb yozing. Avval quyidagi "Holat (2026-12-01)" bo'limini o'qing; undan pastdagi bo'limlar 2026-11-17 dagi asosiy qarorlar.
+
+## Holat (2026-12-01): shu yerdan boshlang
+
+### Yangi qurilmani tayyorlash
+- `git clone https://github.com/azizbektursunovme/xarajat-project` (asosiy loyiha, **public**). Sayt uchun: `git clone https://github.com/azizbektursunovme/xarajat`.
+- Node 20+ va Google Chrome kerak. Testlar Linux yo'llari bilan yozilgan; Windows/macOS'da: `cd tools && npm i playwright`, keyin `node -r tools/win-shim.js telegram/tests/tg.js` (boshqa Chrome yo'li bo'lsa `CHROME_PATH`).
+- Remotion (Reel'lar): `cd marketing/reel && npm i`, render: `npx remotion render src/index.ts T1 out/w50/T1.mp4 --browser-executable="<Chrome yo'li>"`. ffmpeg/ffprobe `marketing/reel/node_modules/@remotion/compositor-*` ichida bor.
+- Server deploy: `cd server && npx wrangler login && npx wrangler deploy` (login har bir qurilmada qayta kerak). Sirlar (BOT_TOKEN, WEBHOOK_SECRET, SETUP_KEY, ANTHROPIC_API_KEY) faqat Cloudflare dashboard'da, ularni so'ramang va hech qayerga yozmang.
+- Ilovani chiqarish: testlar o'tgach `telegram/index.html` ni `xarajat` reposiga aynan `index.html` qilib ko'chiring, commit va push. GitHub Pages 1–2 daqiqada yangilanadi. Jonli fayl lokal fayl bilan bir xilligini `curl ... | md5sum` bilan tekshiring.
+
+### Ilova (https://azizbektursunovme.github.io/xarajat/, sayt commit `c40503e`)
+- Ikki dizayn: 1 "Daftar" va 2 "Zamonaviy" (qora va oq fon, Unbounded + Onest shriftlari). Birinchi kirishda "Ilova qanday ko'rinsin?" deb so'raladi, Sozlamalarda o'zgaradi (`settings.design`, sinxronlanadi). CSS: `html[data-design=daftar|zamonaviy]`.
+- Sinxron: Telegram CloudStorage'da uch tomonlama birlashtirish (base `{h,lh,j}` localStorage'da, yozuvlar id bo'yicha, tahrir o'chirishdan ustun). Qurilmalar bir-birining ustidan yozmaydi. "Hammasini o'chirish" davomidagi yozuvlarni kutadi.
+- To'liq ekran: Android/iOS'da Bot API 8.0+ bo'lsa `requestFullscreen`, kompyuter va web'da yo'q. Status bar va Telegram tugmalari ostiga kontent kirmaydi (`--sat/--sab`, `.topband`). Haqiqiy telefonda hali tekshirilmagan.
+- "Bugun mumkin": kun boshidagi limit = (byudjet − bugungacha chiqim) / qolgan kunlar (bugun ham). Bugun sarflangan pul undan to'liq ayiriladi (`calc.dailyLimit(budget, expense, t, todayExp)`).
+- Zamonaviy dizaynda qarz formasining sana maydonlari ekrandan chiqmaydi.
+- Testlar (2026-11-30): design 30, features 163, smoke 43, amount-sheet 13, tg 107 — hammasi o'tadi. qa: 90 o'tadi, 1 ta ma'lum xato: "reload twice → no duplicates". Sabab test sanaga bog'liq: reloaddan keyin `setToday` qayta chaqirilmaydi va takroriy yozuvlar haqiqiy sana bo'yicha qo'shiladi. Testni tuzatish kerak, ilovani emas.
+
+### Bot va foydalanuvchilar
+- `/stats` (2026-11-30): 18 foydalanuvchi, oxirgi 7 kunda faol 1, Premium 1, to'lovlar 0. Hozircha muntazam foydalanuvchi yo'q.
+- Daftar ma'lumoti foydalanuvchining Telegram hisobida saqlanadi. Server faqat kim ilovani ochganini biladi, yozuvlarni emas.
+- Taklif qilingan, hali qilinmagan:
+  1. Manba kuzatuvi (`t.me/xarajatttbot?start=ig` va hokazo), bugun/7/30 kunlik faollik, oxirgi 10 foydalanuvchi. Foydalanuvchi "hozircha yo'q" degan.
+  2. Admin huquqini `OWNER_USERNAMES` (username) o'rniga Telegram ID raqamiga bog'lash: username bo'shab qolsa, boshqa odam admin bo'lib qolishi mumkin.
+  3. `/api/parse` (AI, Premium) uchun kunlik limit (masalan, kuniga 30 ta).
+- Bot eslatmalari Premium funksiya. Ilovaning bosh sahifasidagi "Eslatmalar" bo'limi tekin. Postlarda shunga qarab yozing.
+- `xarajat-server` (private) reposi `server/` bilan 2026-11-18 holatida bir xil. Asosiy manba: shu repodagi `server/`.
+
+### Instagram (@xarajat.app)
+- 30-noyabrgacha 15 ta post chiqqan, 5 obunachi, izoh 0. Insights (23-noyabr, 30 kun): yagona Reel 105 kishiga yetgan, o'rtacha 2 soniya ko'rilgan; oddiy postlar 1–12 kishiga. Xulosa: yangi odamlarga faqat Reel yetadi, birinchi soniya hal qiladi.
+- Metricool'da rejalashtirilgan, har kuni 20:00 (Toshkent):
+  - 1–7-dekabr: `marketing/instagram/reels-49`, `posts-49` (kalendar, annuitet/differensial, transport filtri, daftar Telegram'da, qarz qoldig'i, nasiya, kredit karta).
+  - 8–14-dekabr: `marketing/instagram/w50` (metafora seriyasi: bo'sh benzin baki, uzun chek, aysberg, barmoqdagi ip, jo'mrak, konvertlar, qoqio't).
+  - Dekabrda bepul tarifning 20 ta postidan 14 tasi ishlatilgan.
+- Keyingi ish: 15-dekabrdan keyingi hafta kontenti; 1–14-dekabr natijalarini (qamrov, ko'rish vaqti, saqlash, yuborish) Metricool Analytics'dan o'qish.
+- Foydalanuvchi talabi: bir xil, zerikarli postlar emas, @convertboostai kabi kreativ. Uslub: bitta fotoreal metafora-buyum, 2 qatorli sarlavha, bitta rangli so'z (oq postlarda qalin sans + indigo kursiv, qora postlarda Oswald katta harflar + oltin rang), kichik Xarajat belgisi. Barcha raqamlar ilovaning o'z hisobidan, "Raqamlar misol" deb yoziladi.
+- Rasm va video: **Google Flow** (flow.google.com, foydalanuvchining PRO hisobi), Higgsfield emas. Rasm: Nano Banana 2.1, 3:4 yoki 9:16 (tekin). Video: "Кадры" (birinchi kadr) + Omni 1.2 Flash, 720p, 8 s, har biri 24 bonus. Promptni Enter bilan emas, strelka tugmasi bilan yuboring (aks holda promptlar qo'shilib ketadi). Yuklab olishda saqlash oynasini Claude bosa olmaydi: tayyor fayl Downloads'da `.tmp` bo'lib turadi, `tools/flow/grab.sh` uni ko'chiradi. Video muharririda savat tugmasi yuklab olish tugmasining yonida, ehtiyot bo'ling.
+- Metricool: Xarajat brendi, bepul tarif. Claude'ning Metricool konnektori boshqa akkauntga ulangan, ishlatmang. Postlarni qo'yish: `tools/metricool/README.md` (Playwright MCP brauzeri, foydalanuvchi bir marta login qiladi).
+- Reel quvuri: `marketing/instagram/<hafta>/capture.js` ilovaning haqiqiy ekranlarini oladi → `marketing/reel/src/W48|W49|W50.tsx` → render. Postlar `build.js` bilan HTML'dan JPEG qilinadi. Tayyor fayllar nusxasi: `Desktop\xarajat\instagram\metricool-48/49/50` (OneDrive).
+- Claude'ning shu loyiha bo'yicha eslatmalari: `docs/claude-memory/`.
+
+### Ishlash qoidalari (foydalanuvchi bilan kelishilgan)
+- Javoblar o'zbek tilida, qisqa. Foydalanuvchi ko'pincha telefondan yozadi.
+- Bot tokeni va boshqa sirlar so'ralmaydi va berilmaydi. Parol va kodlarni foydalanuvchi o'zi kiritadi.
+- Instagram'ga faqat foydalanuvchi ko'rib, aniq "ha" degandan keyin joylanadi. Ilova yoki serverni deploy qilish faqat foydalanuvchi so'raganda.
+- Commit muallifi: `azizbektursunovme <295263659+azizbektursunovme@users.noreply.github.com>`.
 
 ## Loyiha nima
 Sardorning shaxsiy xarajat, qarz va kredit daftari. UI o'zbek tilida (lotin), valyuta UZS va ixtiyoriy USD. Dizayn "A — Daftar" uslubida: qog'oz/siyoh ranglar, katta serif raqamlar, chek va daftar elementlari, yorug' va qorong'i rejim.
@@ -44,7 +90,7 @@ Testlarda Linux yo'llari yozilgan (`/opt/npm-tools/node_modules/playwright`, `/u
 ## Qabul qilingan qarorlar
 - Qarzlardagi "Sof" faqat odamlar orasidagi qarzni hisoblaydi, bank kreditlari kirmaydi.
 - Qarz harakati va o'tkazmalar statistikaga kirmaydi. Kredit to'lovlari "Kredit" kategoriyasida xarajat sifatida hisoblanadi.
-- Kunlik limit = (byudjet − oy chiqimi) / qolgan kunlar, bugun ham hisobga olinadi.
+- Kunlik limit (2026-11-24 dan): kun boshida (byudjet − bugungacha chiqim) / qolgan kunlar (bugun ham), bugungi chiqim undan to'liq ayiriladi.
 - Kredit sxemalari: annuitet, differensial, flat (nasiya: ustama bilan jami narx) va kredit karta. Nasiyada jami narx o'rniga "tovar narxi + ustama %" ham kiritish mumkin.
 - Pul ranglari (2026-11-17, foydalanuvchi so'rovi): chiqim doim "−" va qizil (`--exp`), kirim "+" va yashil (`--inc`), kreditdagi qolgan qarz ko'k (`--sig`). Qarz harakatlari neytral rangda qoladi. Qorong'i rejim uchun alohida qiymatlar bor.
 - Birinchi kirish: tanishtiruv (chek ko'rinishida) → ism → hisoblar → byudjet. Ism `settings.name`, o'tganlik `settings.welcomed`. Ilgari ro'yxatdan o'tgan foydalanuvchiga tanishtiruv va ism bir marta ko'rsatiladi. Asosiy ekranda "Xayrli tong, <ism>".
@@ -63,7 +109,7 @@ Testlarda Linux yo'llari yozilgan (`/opt/npm-tools/node_modules/playwright`, `/u
 PIN qulf, haftalik va yillik hisobotlar, USD summada tiyin (keypadda vergul yo'q), CSV import, kredit olingan paytdagi kirim yozuvi. Telegram'ga xos: botdan eslatma xabarlari yuborish (buning uchun backend kerak). AI'ni kalitsiz hamma uchun Claude bilan ishlatish ham backend (kalitni yashiradigan proxy) talab qiladi. `app/index.html` (artifact versiyasi) da summa oynalari xatosi (`openLayer` `onSave` ni tashlab yuborishi) hali tuzatilmagan.
 
 ## Git va repolar
-- `azizbektursunovme/xarajat-project` (yopiq): butun loyiha — hujjatlar, mockuplar, ilova, testlar, server, brend. Ish shu yerda davom etadi.
+- `azizbektursunovme/xarajat-project` (2026-12-01 dan **ochiq**; tarix sirlarga tekshirilgan): butun loyiha — hujjatlar, mockuplar, ilova, testlar, server, brend. Ish shu yerda davom etadi.
 - `azizbektursunovme/xarajat` (ochiq, GitHub Pages): faqat deploy qilingan `index.html` va `brand/xarajat-640.png`.
 - `azizbektursunovme/xarajat-server` (yopiq): Cloudflare Worker kodi (`server/` nusxasi); Cloudflare shu repodan deploy qiladi.
 - Eski `xarajat-toliq.zip` da `.git` yo'q edi — avvalgi commit tarixi saqlanmagan.
